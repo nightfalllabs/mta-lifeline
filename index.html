@@ -6,14 +6,22 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>MTA: LifeLine v0.5.5.4 — First Aid Response Trainer</title>
+<title>MTA: LifeLine v0.6.5 — First Aid Response Trainer</title>
 <style>
 :root{
   /* ---- core surface system (5 tokens) — deep slate, Mini-Motorways "night" ---- */
   --bg:#151a21; --bg2:#10141a; --panel:#1d242d; --panel2:#252d38; --line:#333c48;
   --txt:#e7ecf2; --dim:#94a1b1; --ink:#f3f6fb;
   --paper:#f1e9d6; --paperink:#2c2418;
-  --radius:14px; --radius-sm:10px; --radius-lg:20px;
+  --radius:14px; --radius-sm:10px; --radius-lg:20px; --radius-xs:8px;
+  /* type scale — six steps, nothing off-scale */
+  --fs-2xs:.72rem; --fs-xs:.8rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.2rem; --fs-xl:1.6rem;
+  /* spacing scale */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  /* interactive tokens (themed, never hardcoded) */
+  --btn-hover-bg:#22304a; --btn-hover-line:#3f5170;
+  --primary-bg:#1d4438; --primary-line:#2f7a5c; --primary-txt:#9af0c0; --primary-hover:#256a4e;
+  --focus:#84b6e4;
   --shadow:0 2px 6px rgba(0,0,0,.34), 0 6px 18px rgba(0,0,0,.30);
   --shadow-sm:0 1px 3px rgba(0,0,0,.30);
   --bub:#222a36;          /* log/speech bubble fill */
@@ -28,22 +36,24 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{width:100%;height:100%;background:var(--bg);color:var(--txt);
-  font-family:"Segoe UI","Inter",system-ui,sans-serif;font-size:15px;overflow:hidden;}
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;overflow:hidden;}
 .mono{font-family:"Cascadia Code","SF Mono",Consolas,monospace;}
 button{font-family:inherit;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-  padding:9px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;transition:all .12s;}
-button:hover{border-color:#3f5170;background:#22304a;}
+  padding:9px 14px;border-radius:var(--radius-xs);cursor:pointer;font-size:var(--fs-sm);transition:all .14s ease;}
+button:hover{border-color:var(--btn-hover-line);background:var(--btn-hover-bg);}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
 button:disabled{opacity:.35;cursor:not-allowed;}
-button.primary{background:#1d4438;border-color:#2f7a5c;color:#9af0c0;}
-button.primary:hover{background:#256a4e;}
+button.primary{background:var(--primary-bg);border-color:var(--primary-line);color:var(--primary-txt);}
+button.primary:hover{background:var(--primary-hover);}
 button.danger{border-color:#7a3030;color:#ff9d9d;}
 h1{font-weight:600;letter-spacing:.12em;}
-h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+h2{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);
   border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px;}
 .screen{position:absolute;inset:0;display:none;overflow-y:auto;}
-.screen.on{display:block;}
+.screen.on{display:block;animation:scrIn .16s ease;}
+@keyframes scrIn{from{opacity:.35;}to{opacity:1;}}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:30px;gap:14px;}
-.tagchip{display:inline-block;padding:3px 12px;border-radius:4px;font-size:.72rem;letter-spacing:.18em;font-weight:600;}
+.tagchip{display:inline-block;padding:3px 12px;border-radius:6px;font-size:var(--fs-2xs);letter-spacing:.13em;font-weight:600;}
 .tagchip.g{background:var(--tg);color:#06270f;} .tagchip.y{background:var(--ty);color:#2e2606;}
 .tagchip.r{background:var(--tr);color:#2e0606;} .tagchip.b{background:var(--tb);color:#cfd6e2;border:1px solid #555f70;}
 .note{color:var(--dim);font-size:.8rem;line-height:1.6;}
@@ -190,7 +200,7 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 .apr{display:flex;gap:10px;font-size:.78rem;line-height:1.7;}
 .apt{color:#7a5a5a;flex:none;width:42px;}
 .aplesson{font-size:.84rem;color:#cdb38a;line-height:1.65;margin:8px 0 0;border-top:1px solid rgba(226,85,95,.2);padding-top:8px;}
-.apnote{font-size:.74rem;color:#6a7a90;margin:6px 0 0;font-style:italic;}
+.apnote{font-size:.74rem;color:var(--dim);margin:6px 0 0;font-style:italic;}
 .scorebig{font-size:2.2rem;letter-spacing:.06em;}
 #rewindbox{display:none;align-items:center;gap:10px;margin-top:10px;}
 #rewindbox.on{display:flex;}
@@ -259,7 +269,7 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 .btop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
 .blabel{font-weight:600;color:#d3dce8;font-size:.82rem;}
 .bband{font-weight:800;letter-spacing:.05em;font-size:.74rem;}
-.bclaim{color:#8a9ab0;font-size:.7rem;font-style:italic;}
+.bclaim{color:var(--dim);font-size:.7rem;font-style:italic;}
 .bbar{display:flex;align-items:center;gap:8px;}
 .bval{font-size:.72rem;color:#9fb0c6;white-space:nowrap;}
 .bnote{font-size:.66rem;color:var(--dim);}
@@ -269,10 +279,49 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 .drillcard{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:8px;border:1px solid #3a5170;background:linear-gradient(90deg,rgba(58,81,112,.22),rgba(58,81,112,.04));margin:4px 0 14px;}
 .drillcard .dot{font-size:1.1rem;color:#7fb0e6;}
 .drillcard b{color:#bcd0ea;}
-.drillcard .sub{color:#8a9ab0;font-size:.74rem;line-height:1.5;}
+.drillcard .sub{color:var(--dim);font-size:.74rem;line-height:1.5;}
 .entkey{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px;}
 .entkey span{font-size:.6rem;border:1px solid var(--line);border-radius:10px;padding:2px 8px;}
 @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important;} }
+
+.bagtabs button.tabico{display:inline-flex;align-items:center;justify-content:center;gap:5px;}
+.bagtabs button.tabico svg{flex:none;opacity:.9;}
+
+.probadge{display:inline-block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;margin-left:6px;
+  vertical-align:1px;opacity:.85;}
+
+#aarReflect{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-xs);
+  color:var(--txt);font-family:inherit;font-size:var(--fs-xs);padding:8px 10px;resize:vertical;}
+
+/* ============ TITLE HERO (v0.6.5) ============ */
+.hero-brand{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.overline{font-size:var(--fs-2xs);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);}
+.wordmark{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:650;letter-spacing:-.015em;line-height:1.05;}
+.pulse{width:min(420px,82vw);height:36px;margin-top:-4px;}
+.pulsepath{stroke-dasharray:520;stroke-dashoffset:520;animation:pulsedraw 1.1s ease-out .15s forwards;}
+@keyframes pulsedraw{to{stroke-dashoffset:0;}}
+.tagline{color:var(--dim);font-size:var(--fs-md);max-width:38ch;text-align:center;line-height:1.5;}
+.hero-cta{font-size:var(--fs-md);padding:14px 44px;letter-spacing:.04em;font-weight:600;}
+.hero-note{font-size:var(--fs-2xs);color:var(--dim);letter-spacing:.05em;}
+.disc-min{max-width:620px;font-size:var(--fs-xs);text-align:center;background:transparent;
+  border:1px solid var(--line);color:var(--dim);}
+.disc-min b{color:var(--txt);}
+.disc-min a{color:var(--info);text-decoration:underline;text-underline-offset:2px;}
+details.instr{max-width:620px;width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:10px 16px;}
+details.instr summary{cursor:pointer;font-size:var(--fs-xs);color:var(--dim);letter-spacing:.05em;
+  list-style-position:inside;}
+details.instr[open] summary{color:var(--txt);margin-bottom:2px;}
+.hero-foot{font-size:var(--fs-2xs);color:var(--dim);opacity:.75;margin-top:6px;}
+
+#scenesafe{position:absolute;top:118px;left:50%;transform:translateX(-50%) translateY(-12px);
+  z-index:60;background:linear-gradient(180deg,#1b2436,#141b29);border:1px solid #3a4a64;
+  border-radius:var(--radius-sm);padding:10px 16px;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;box-shadow:var(--shadow);}
+#scenesafe.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+#scenesafe #btnSceneSafe{margin-top:6px;}
+body.light #scenesafe{background:linear-gradient(180deg,#ffffff,#f6f8fa);}
 
 /* ============ MCI TRIAGE MODE (v0.4.0) ============ */
 #scr-mci{flex-direction:column;padding:0;gap:0;}
@@ -392,16 +441,23 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 .opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
 .optcard{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
   padding:12px 14px 12px 38px;position:relative;cursor:pointer;transition:border-color .12s,background .12s;}
-.optcard:hover{border-color:#3f5170;}
+.optcard:hover{border-color:var(--btn-hover-line);}
 .optcard input{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;cursor:pointer;accent-color:#3fae62;}
 .optcard .optt{display:block;font-size:.86rem;font-weight:600;color:var(--txt);}
+.optcard .optd{display:block;font-size:var(--fs-2xs);color:var(--dim);margin-top:2px;line-height:1.4;}
 .optcard.on{border-color:#2f7a5c;background:#16241c;}
 .optcard.on .optt{color:#9af0c0;}
 #optPedsCard.on{border-color:#a8643c;background:#241a12;}
 #optPedsCard.on .optt{color:#f0c59a;}
-#optHardcoreCard.on{border-color:#b5485a;background:#27141a;}
-#optHardcoreCard.on .optt{color:#f0a0ad;}
-.opts-foot{margin-top:10px;font-size:.72rem;color:#6a7a90;line-height:1.5;}
+.opts-guidance{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;}
+.opts-glabel{font-size:var(--fs-2xs);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);}
+.gseg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+.gseg button{border:none;background:transparent;border-radius:999px;padding:7px 16px;font-size:var(--fs-xs);color:var(--dim);}
+.gseg button:hover{background:var(--btn-hover-bg);color:var(--txt);}
+.gseg button.sel{background:var(--primary-bg);color:var(--primary-txt);font-weight:600;}
+.gseg button[data-g="3"].sel{background:#27141a;color:#f0a0ad;box-shadow:inset 0 0 0 1px #b5485a;}
+body.light .gseg button[data-g="3"].sel{background:#f4e2e2;color:#a23a3a;box-shadow:inset 0 0 0 1px #c0544c;}
+.opts-foot{margin-top:10px;font-size:.72rem;color:var(--dim);line-height:1.5;}
 /* ---- v0.5.0: MOI flash banner (non-blind runs) ---- */
 #moiflash{position:absolute;top:64px;left:50%;transform:translateX(-50%) translateY(-12px);
   z-index:60;background:linear-gradient(180deg,#1b2436,#141b29);border:1px solid #3a4a64;
@@ -409,7 +465,7 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
   box-shadow:0 8px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;
   transition:opacity .4s ease,transform .4s ease;}
 #moiflash.show{opacity:1;transform:translateX(-50%) translateY(0);}
-#moiflash .mf-k{font-size:.62rem;letter-spacing:.3em;color:var(--bp);text-transform:uppercase;display:block;margin-bottom:3px;}
+#moiflash .mf-k{font-size:.62rem;letter-spacing:.18em;color:var(--bp);text-transform:uppercase;display:block;margin-bottom:3px;}
 #moiflash .mf-v{font-size:1rem;color:var(--txt);line-height:1.35;}
 /* ---- v0.5.0: pediatric badge + blind chip on the patient ---- */
 .pedbadge{display:inline-flex;align-items:center;gap:7px;background:#241a12;border:1px solid #a8643c;
@@ -418,10 +474,10 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 .blindchip{display:inline-block;background:#1a1f2c;border:1px solid #44506a;color:#9fb0c8;
   border-radius:6px;padding:3px 10px;font-size:.7rem;letter-spacing:.12em;margin:0 0 6px 6px;}
 /* ---- v0.5.0: self-assess placeholder when MARCH criteria hidden ---- */
-.march-hidden{color:#6a7a90;font-size:.76rem;line-height:1.55;font-style:italic;
+.march-hidden{color:var(--dim);font-size:.76rem;line-height:1.55;font-style:italic;
   border:1px dashed #34405a;border-radius:6px;padding:8px 10px;}
 /* ---- v0.5.2: MARCH prompt mode — steps shown, status withheld ---- */
-.march-prompt-h{color:#6a7a90;font-size:.66rem;line-height:1.45;font-style:italic;margin-bottom:6px;}
+.march-prompt-h{color:var(--dim);font-size:.66rem;line-height:1.45;font-style:italic;margin-bottom:6px;}
 .march-prompt{color:#9fb0c6;font-size:.72rem;line-height:1.75;letter-spacing:.01em;}
 /* ---- v0.5.0: operator / cohort ID field ---- */
 .idrow{display:flex;flex-direction:column;align-items:center;gap:5px;}
@@ -504,34 +560,31 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim
 /* Soft, warm, low-contrast palette inspired by Mini Motorways.
    Applied by default; the lobby "Minimalist look" toggle removes it. */
 body.light{
-  --bg:#f2ece0; --bg2:#e9e0d0; --panel:#fbf7ee; --panel2:#f2ebdc; --line:#d3c6ad;
-  --txt:#2c2820; --dim:#615847; --ink:#241f18;
-  --bad:#c0544c; --warn:#a9781b; --ok:#3f8f63; --info:#3f6e9e; --med:#7d5fb0;
-  --tg:#5aa67c; --ty:#d2b24f; --tr:#d2756a; --tb:#a59a7c;
-  --shadow:0 2px 6px rgba(120,98,60,.10), 0 8px 22px rgba(120,98,60,.12);
-  --shadow-sm:0 1px 3px rgba(120,98,60,.12);
-  --bub:#f4eee1;
+  /* clinical neutral — the light of a well-lit training room, not parchment */
+  --bg:#f3f5f7; --bg2:#eaedf1; --panel:#ffffff; --panel2:#f6f8fa; --line:#d9e0e8;
+  --txt:#1d242e; --dim:#5a6673; --ink:#141a22;
+  --bad:#c0544c; --warn:#a07316; --ok:#2f8560; --info:#3f6e9e; --med:#7d5fb0;
+  --tg:#4d9e73; --ty:#c9a83e; --tr:#cf6c61; --tb:#9aa4b1;
+  --shadow:0 1px 3px rgba(28,40,58,.08), 0 8px 24px rgba(28,40,58,.10);
+  --shadow-sm:0 1px 2px rgba(28,40,58,.10);
+  --bub:#f2f5f8;
+  --btn-hover-bg:#eef2f6; --btn-hover-line:#b9c4d0;
+  --primary-bg:#e2f2e8; --primary-line:#7cc59b; --primary-txt:#1e5c3d; --primary-hover:#d2eadc;
 }
 body.light{ background:var(--bg); color:var(--txt); }
-body.light button:hover{ border-color:#c9b48f; background:#efe6d3; }
-body.light button.primary{ background:#dcefe0; border-color:#7cc59b; color:#27613f; }
-body.light button.primary:hover{ background:#cfe8d6; }
 body.light button.danger{ border-color:#d8a3a0; color:#b5564f; }
-body.light .bagtabs button.sel{ background:#eadfca; border-color:#c9b48f; color:#46413a; }
-body.light .bagitem:hover{ border-color:#c9b48f; }
-body.light #centerstage{ background:radial-gradient(720px 520px at 50% 35%, #fffaf0 0%, var(--bg) 78%); }
-body.light .vit{ border-bottom:1px dashed #d8cdb6; }
+body.light .bagtabs button.sel{ background:#e8eef4; border-color:#b9c4d0; color:#2a3340; }
+body.light .bagitem:hover{ border-color:#b9c4d0; }
+body.light #centerstage{ background:radial-gradient(720px 520px at 50% 35%, #ffffff 0%, var(--bg) 78%); }
+body.light .vit{ border-bottom:1px dashed #dde3ea; }
 body.light .mono{ color:inherit; }
-body.light .runrow span[style*="5a6c84"],
-body.light .runrow span[style*="8a9ab0"],
-body.light .runrow span[style*="6a7a90"]{ color:var(--dim) !important; }
 
 /* ---- light-theme text legibility: dark-theme accents/grays remapped for cream ---- */
 body.light .lchip{ color:var(--txt); }
 body.light .lchip.done{ color:#2c7a52; }
 body.light .lchip.cur{ color:#946012; }
 body.light .lchip.locked{ opacity:.6; }
-body.light .lchip:hover{ border-color:#c9b48f; }
+body.light .lchip:hover{ border-color:#b9c4d0; }
 body.light .nextlesson{ border-color:#7cc59b; }
 body.light .nextlesson:hover{ background:var(--panel2); }
 body.light .nextlesson .ln{ color:#2c7a52; }
@@ -685,8 +738,7 @@ body.light #diagbtns button.attached,body.light .toolbtns button.attached{ backg
 /* selected option cards → soft tint in Light (instead of a dark patch) */
 body.light .optcard.on{ background:#e6f0e8; box-shadow:inset 0 0 0 2px var(--ok), var(--shadow-sm); }
 body.light .optcard.on .optt{ color:#27613f; }
-body.light #optHardcoreCard.on{ background:#f4e2e2; box-shadow:inset 0 0 0 2px #c0544c, var(--shadow-sm); }
-body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
+
 
 /* ============================================================
    v0.5.5 — mobile / small-screen layout
@@ -728,29 +780,29 @@ body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
     <button class="theme-opt" data-theme="light">Light</button>
     <button class="theme-opt" data-theme="dark">Dark</button>
   </div>
-  <div class="center">
-    <div class="mono" style="font-size:.7rem;letter-spacing:.4em;color:var(--dim);">MEDICAL TRAINING AID · EDUCATIONAL USE</div>
-    <h1 style="font-size:2.4rem;">MTA<span style="color:var(--dim);">:</span><span style="color:var(--hr);">LIFE</span>LINE</h1>
-    <div class="mono" style="color:var(--dim);letter-spacing:.3em;font-size:.7rem;margin-top:-2px;">v0.5.5.4 · FIELD-TEST ALPHA</div>
-    <div class="note" style="letter-spacing:.25em;text-transform:uppercase;">First Aid Response Trainer</div>
-    <div style="height:8px;"></div>
-    <div class="disc"><b>Training aid — not a medical device.</b> LifeLine is an educational simulation for
-      classroom, academy, and self-study use. Its mechanics are <i>inspired by</i> publicly taught doctrine
-      — TCCC, PHTLS, the Canadian Red Cross Emergency Medical Responder curriculum, and Stop&nbsp;the&nbsp;Bleed.
-      It simplifies real physiology and is <b>not a medical device, not for clinical decision-making, and not a
-      substitute for a certified course with hands-on instruction</b>. It collects no patient information and is
-      not a record of competency on its own. If it gets you into a real class — that's the win condition.</div>
-    <div class="disc" style="background:#101a14;border-color:#2c4a38;color:#bfe6cf;max-width:680px;">
-      <b style="color:#9af0c0;">For instructors.</b> The lobby's <b>Scenario Options</b> calibrate difficulty for a cohort:
-      pediatric patients, blind (undifferentiated) presentation, and a no-scaffold mode that hides the handoff
-      checklist. Each run produces a copyable session record for your own gradebook. Set an optional operator or
-      cohort ID below so those records are attributable.</div>
-    <div style="height:2px;"></div>
-    <div class="idrow"><label for="opId">Operator / cohort ID <span>(optional)</span></label>
-      <input type="text" id="opId" maxlength="40" placeholder="e.g. EMR-101 · Cohort B · trainee 14" autocomplete="off"></div>
-    <div style="height:4px;"></div>
-    <button class="primary" style="font-size:1rem;padding:14px 40px;letter-spacing:.2em;" id="btnEnter">ENTER THE BAY</button>
-    <div class="note">Best on desktop · mouse-driven · audio on</div>
+  <div class="center" style="gap:14px;">
+    <div class="hero-brand">
+      <div class="overline">MTA · Medical training aid</div>
+      <h1 class="wordmark">LifeLine</h1>
+      <svg class="pulse" viewBox="0 0 340 36" aria-hidden="true">
+        <path class="pulsepath" d="M2,20 H96 l7,-5 7,9 9,-26 9,30 7,-13 5,5 H338"
+              fill="none" stroke="var(--hr)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="tagline">Training Aid for stabilizing a casuality until emergency services arrive.</div>
+    </div>
+    <button class="primary hero-cta" id="btnEnter">Start training</button>
+    <div class="hero-note">Free · works offline</div>
+    <div class="disc disc-min"><b>Training aid — not a medical device</b>, and not a substitute for a certified
+      hands-on course. <a href="#" id="discLink">Read the full disclaimer</a></div>
+    <details class="instr">
+      <summary>For instructors</summary>
+      <div class="note" style="text-align:left;margin:8px 0 10px;">The lobby’s <b>Scenario Options</b> calibrate difficulty for a cohort:
+        pediatric patients, blind (undifferentiated) presentation, and a no-scaffold Assessment mode. Each run
+        produces a copyable session record for your gradebook. Set an optional operator or cohort ID so records are attributable.</div>
+      <div class="idrow"><label for="opId">Operator / cohort ID <span>(optional)</span></label>
+        <input type="text" id="opId" maxlength="40" placeholder="e.g. EMR-101 · Cohort B · trainee 14" autocomplete="off"></div>
+    </details>
+    <div class="hero-foot">v0.6.5 · field-test build · best on desktop · audio on</div>
   </div>
 </div>
 
@@ -761,7 +813,7 @@ body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
     <div class="note">One patient. One algorithm. The clock only moves as fast as they're dying.</div>
     <div id="rankstrip"></div>
     <h2 class="secthead">CAMPAIGN — THE COMPETENCY LADDER</h2>
-    <div class="note" style="max-width:760px;text-align:center;">Thirteen lessons from bystander basics to the lethal triad, sequenced the way the real curricula sequence them — IFRC first aid → Stop the Bleed → TCCC tiers. Each lesson briefs you, then grades you. Your first pass credits your mastery profile and can unlock the matching free-play tier.</div>
+    <div class="note" style="max-width:760px;text-align:center;">Seventeen lessons — the trauma ladder (IFRC first aid → Stop the Bleed → TCCC tiers) plus the everyday medical emergencies a modern responder actually faces: overdose, anaphylaxis, drowning, heat stroke. Each lesson briefs you, then grades you. Your first pass credits your mastery profile and can unlock the matching free-play tier.</div>
     <div id="campNext"></div>
     <div id="lessonGrid"></div>
     <h2 class="secthead">FREE PLAY — DRILL &amp; CHECK-RIDE</h2>
@@ -771,17 +823,23 @@ body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
       <div class="opts-head">SCENARIO OPTIONS <span class="opts-sub">— apply to your next drill or check-ride (not scripted lessons)</span></div>
       <div class="opts-grid">
         <label class="optcard" id="optPedsCard"><input type="checkbox" id="optPeds">
-          <span class="optt">Pediatric patient</span></label>
+          <span class="optt">Pediatric patient</span><span class="optd">Child physiology — smaller margins, faster falls</span></label>
         <label class="optcard" id="optBlindCard"><input type="checkbox" id="optBlind">
-          <span class="optt">Go in blind</span></label>
-        <label class="optcard" id="optMarchCard"><input type="checkbox" id="optHideMarch">
-          <span class="optt">Hide MARCH criteria</span></label>
-        <label class="optcard" id="optMarchPromptCard"><input type="checkbox" id="optMarchPrompt">
-          <span class="optt">MARCH — steps, no status</span></label>
-        <label class="optcard" id="optHardcoreCard"><input type="checkbox" id="optHardcore">
-          <span class="optt">Assessment</span></label>
+          <span class="optt">Go in blind</span><span class="optd">No mechanism given — you figure out what happened</span></label>
       </div>
-      <div class="opts-foot" id="hardcoreNote">Assessment strips the words away: no mechanism, no narration, no status read-out, no checklist — only the monitor, the patient, your kit, and the evac button. Because you work from your own knowledge, the result counts <b>double</b> — toward your readiness, and against it.</div>
+      <div class="opts-guidance">
+        <span class="opts-glabel">Guidance</span>
+        <div class="gseg" id="guideSeg">
+          <button type="button" data-g="0" class="sel">Full</button>
+          <button type="button" data-g="1">Steps only</button>
+          <button type="button" data-g="2">No checklist</button>
+          <button type="button" data-g="3">Assessment</button>
+        </div>
+      </div>
+      <div class="opts-foot" id="guideNote"></div>
+      <input type="checkbox" id="optHideMarch" hidden>
+      <input type="checkbox" id="optMarchPrompt" hidden>
+      <input type="checkbox" id="optHardcore" hidden>
     </div>
     <div id="mciLobbyCard">
       <div class="mci-lc-head">
@@ -828,6 +886,7 @@ body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
 <!-- ============ GAME ============ -->
 <div class="screen" id="scr-game">
   <div id="moiflash"><span class="mf-k">Mechanism of injury</span><span class="mf-v" id="moiflashV"></span></div>
+  <div id="scenesafe"><span class="mf-k">Before you approach</span><button id="btnSceneSafe">Scene is safe — approaching</button></div>
   <div id="game-grid">
     <div id="topbar">
       <span id="tb-title" class="mono">SCENARIO</span><span id="tb-tag" class="tagchip g">GREEN</span>
@@ -906,6 +965,8 @@ body.light #optHardcoreCard.on .optt{ color:#a23a3a; }
         &nbsp;·&nbsp; markers = your interventions · hover the list to read them</div>
       <div id="aarGoals" style="display:none;margin:10px 0;"></div>
       <div class="verdict" id="aarVerdict"></div>
+      <div id="aarReflectBox"><div class="note" style="margin:10px 0 4px;"><b>Debrief — one question:</b> next time, what would you do <i>first</i>?</div>
+        <textarea id="aarReflect" rows="2" maxlength="280" placeholder="One or two sentences. This goes into your session record when you copy it."></textarea></div>
       <div class="aarevents" id="aarEvents"></div>
       <div id="rewindbox"><span class="note">REWIND (training):</span>
         <input type="range" id="rwSlider" min="0" max="0" value="0">
@@ -1164,7 +1225,7 @@ const DOM_BY_K={}; DOMAINS.forEach(d=>DOM_BY_K[d.k]=d);
 // Standing is DERIVED from the mastery profile (mean of all six,
 // so the top title genuinely requires breadth across MARCH+arrest).
 const STANDINGS=[
- {lo:0, hi:0,  stage:'Uncalibrated',      scope:'no rated reps yet',                  col:'#5a6c84',
+ {lo:0, hi:0,  stage:'Uncalibrated',      scope:'no rated reps yet',                  col:'var(--dim)',
   entrust:'Take a rated check-ride to calibrate',
   d:'Readiness is scored only on rated check-rides and lessons. Run one to put a baseline on the board.'},
  {lo:1, hi:24, stage:'Novice',            scope:'Bystander / Stop-the-Bleed scope',   col:'#cf6a6a',
@@ -1247,12 +1308,12 @@ const ENTRUST=[
  {min:45, band:'COMPETENT',     claim:'manages it under supervision',    col:'#e8c364'},
  {min:25, band:'ADV. BEGINNER', claim:'works the algorithm with prompting',col:'#e8a14d'},
  {min:1,  band:'NOVICE',        claim:'needs step-by-step direction',    col:'#cf6a6a'},
- {min:0,  band:'UNTESTED',      claim:'no rated reps yet',               col:'#5a6c84'},
+ {min:0,  band:'UNTESTED',      claim:'no rated reps yet',               col:'var(--dim)'},
 ];
 function entrustOf(v){ return ENTRUST.find(e=>v>=e.min)||ENTRUST[ENTRUST.length-1]; }
 // currency is a SEPARATE axis from capability: are the reps recent enough to still be trusted?
 function currencyOf(k){
-  const m=META.mastery&&META.mastery[k]; if(!m||!m.v) return {s:'UNTESTED',col:'#5a6c84'};
+  const m=META.mastery&&META.mastery[k]; if(!m||!m.v) return {s:'UNTESTED',col:'var(--dim)'};
   const days=(Date.now()-(m.ts||0))/86400000;
   if(days<=DECAY_GRACE_DAYS) return {s:'CURRENT',col:'#67e08a'};
   const eff=effMastery(k), decayable=m.v*(1-DECAY_FLOOR)||1, lostFrac=(m.v-eff)/decayable;
@@ -1279,8 +1340,22 @@ function drillRecommendation(){
 
 let META={unlocked:1, records:{}, mastery:blankMastery(), history:[], campaign:{next:1, done:{}}, checkrides:{}, opId:'', theme:'light', inputMode:'type'};
 let storageOK=false;
-async function metaLoad(){ try{ if(window.storage&&window.storage.get){
-  const r=await window.storage.get('mta_save'); if(r&&r.value){ const d=JSON.parse(r.value);
+// v0.6: portable persistence. window.storage exists only inside the claude.ai artifact sandbox;
+// opened as a local file or on GitHub Pages it is absent, so fall back to localStorage.
+// One code path reads/writes through these shims regardless of host.
+function lsAvailable(){ try{ const k='__mta_t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ return false; } }
+async function storeGet(key){
+  if(window.storage&&window.storage.get) return await window.storage.get(key);
+  if(lsAvailable()){ const v=localStorage.getItem(key); return v!=null?{value:v}:null; }
+  return null;
+}
+async function storeSet(key,val){
+  if(window.storage&&window.storage.set) return await window.storage.set(key,val);
+  if(lsAvailable()){ localStorage.setItem(key,val); return true; }
+  return false;
+}
+async function metaLoad(){ try{ {
+  const r=await storeGet('mta_save'); if(r&&r.value){ const d=JSON.parse(r.value);
     META.records=d.records??{}; META.history=d.history??[]; META.campaign=d.campaign??{next:1,done:{}};
     META.mastery=sanitizeMastery(d.mastery); META.checkrides=(d.checkrides&&typeof d.checkrides==='object')?d.checkrides:{};
     META.unlocked=clamp(Math.round(+d.unlocked||1),1,4);
@@ -1292,8 +1367,7 @@ async function metaLoad(){ try{ if(window.storage&&window.storage.get){
     unlockFromCampaign();
   } storageOK=true; } }
   catch(e){ storageOK=!!(e&&e.message&&/not found|404/i.test(e.message)); } }
-async function metaSave(){ try{ if(window.storage&&window.storage.set)
-  await window.storage.set('mta_save',JSON.stringify(META)); }catch(e){} }
+async function metaSave(){ try{ await storeSet('mta_save',JSON.stringify(META)); }catch(e){} }
 
 function sanitizeMastery(m){ const o=blankMastery(); if(m&&typeof m==='object')
   for(const d of DOMAINS){ const e=m[d.k]; if(e&&isFinite(e.v)) o[d.k]={v:clamp(Math.round(e.v),0,100),ts:Math.max(0,+e.ts||0)}; }
@@ -1382,13 +1456,27 @@ const INJ={
    fix:'Immobilize in the position of comfort, analgesia. Reduction is in-hospital unless trained and protocol allows.'},
  burnExtremity:{id:'burnExtremity',site:'legR',name:'Partial-thickness burn, ~15% TBSA',vessel:null,burnTBSA:15,
    fix:'Stop the burning, brief cooling, cover. Parkland fluids for the surface burned. Analgesia. Do not over-cool into hypothermia.'},
+ odResp:{id:'odResp',site:'head',name:'Opioid toxidrome — respiratory depression, pinpoint pupils',vessel:null,
+   fix:'Support breathing FIRST (rescue breaths / BVM), then naloxone. It wears off before the opioid does \u2014 re-dose and keep ventilating.'},
+ anaphylaxis:{id:'anaphylaxis',site:'head',name:'Anaphylaxis — laryngeal edema, bronchospasm, distributive shock',vessel:null,
+   fix:'Intramuscular epinephrine (auto-injector, mid-outer thigh) is the ONLY first-line drug. Lie them flat. No response in 5 min \u2192 second dose.'},
+ heatStroke:{id:'heatStroke',site:'chestL',name:'Exertional heat stroke — core >40.5°C, CNS dysfunction',vessel:null,
+   fix:'Cool FIRST, transport second. Aggressive whole-body cooling (water immersion/dousing) until ~38.5°C, then STOP to avoid overshoot into hypothermia.'},
+ drowning:{id:'drowning',site:'head',name:'Drowning — asphyxial (hypoxic) arrest, water aspiration',vessel:null,
+   fix:'A hypoxic arrest: ventilation is the priority. Rescue breaths WITH compressions (not hands-only). Get air in and the heart follows.'},
  inhalation:{id:'inhalation',site:'head',name:'Smoke inhalation — airway swelling, minimal cutaneous burn',vessel:null,burnTBSA:5,inhalation:true,
    fix:'High-flow oxygen. The danger is the airway swelling shut — secure it before it does. Suspect CO and cyanide.'},
 };
 
 const SCEN={
  1:[
-     {moi:'Warehouse — deep forearm laceration, steady ooze',inj:['venForearm'],vol:4900,temp:36.6,env:{},pain:0.4},
+     {moi:'Warehouse \u2014 deep forearm laceration, steady ooze',inj:['venForearm'],vol:4900,temp:36.6,env:{},pain:0.4},
+     {moi:'Found unresponsive, shallow gasps \u2014 pinpoint pupils, a capped needle nearby',inj:['odResp'],vol:4950,temp:36.3,od:true,opioid:0.85,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+      bag:{naloxone:2,bvm:1,shears:1,blanket:1}},
+     {moi:'Ate at a food stall \u2014 lips and tongue swelling, wheeze, hives spreading',inj:['anaphylaxis'],vol:4900,temp:36.7,ana:0.5,anaProg:1.1,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.2,
+      bag:{epipen:2,bvm:1,shears:1,blanket:1}},
+     {moi:'Pulled from the lake \u2014 not breathing, blue at the lips',inj:['drowning'],vol:4850,temp:35.0,drown:true,spo2:52,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+      bag:{bvm:1,shears:1,blanket:1,heat:1}},
      {moi:'Fall onto an outstretched hand — deformed wrist',inj:['fxWrist'],vol:4980,temp:36.6,env:{},pain:0.5},
      {moi:'Skateboard fall — scalp laceration, bloody scene',inj:['scalpLac'],vol:4850,temp:36.5,env:{}},
      {moi:'Ladder slip — inverted ankle, cannot weight-bear',inj:['fxAnkle'],vol:4970,temp:36.5,env:{},pain:0.6},
@@ -1404,6 +1492,8 @@ const SCEN={
      {moi:'Fall from ladder',inj:['fxLegOpen'],vol:4950,temp:36.6,env:{}} ],
  2:[
      {moi:'Knife wound to the right chest, sucking',inj:['openChest'],vol:4650,temp:36.3,env:{},diaphoretic:true,decay:{seal:[50,70]}},
+     {moi:'Collapsed at a summer race \u2014 hot, dry skin, confused and staggering',inj:['heatStroke'],vol:4600,temp:41.2,heat:true,heatGain:0.0045,gag:false,skullFx:false,spineRisk:false,pain:0.2,
+      bag:{cooldouse:1,iv:2,saline:3,blanket:1,shears:1,nrb:1}},
      {moi:'Upper-arm stab — pulsatile bleeding',inj:['artBrachial'],vol:4500,temp:36.3,env:{}},
      {moi:'Roof fall — thigh deformed, pale and tachycardic',inj:['fxFemurClosed'],vol:4400,temp:36.2,env:{},pain:0.8},
      {moi:'Assault — facial trauma, blood in the mouth, gagging',inj:['faceTrauma'],vol:4700,temp:36.3,env:{},gag:true,avpuCap:'V'},
@@ -1538,7 +1628,9 @@ function newScenario(tier, training, cfg, assessment){
   // free-play: promote the picked template to a cfg so its optional modifiers apply
   if(!cfg){ cfg={ gag:tpl.gag, skullFx:tpl.skullFx, diaphoretic:tpl.diaphoretic, spineRisk:tpl.spineRisk,
     avpuCap:tpl.avpuCap, decay:tpl.decay, acidosis:tpl.acidosis, pain:tpl.pain,
-    startArrest:tpl.startArrest, rhythm:tpl.rhythm }; }
+    startArrest:tpl.startArrest, rhythm:tpl.rhythm,
+    opioid:tpl.opioid, od:tpl.od, ana:tpl.ana, anaProg:tpl.anaProg, heat:tpl.heat, heatGain:tpl.heatGain,
+    drown:tpl.drown, spo2:tpl.spo2, bag:tpl.bag }; }
   const injuries=tpl.inj.map(k=>{
     const a=Object.assign({},INJ[k]);
     a.exposed = a.internal? true : false;  // internal: nothing to expose
@@ -1562,7 +1654,12 @@ function newScenario(tier, training, cfg, assessment){
     HR:AB.hr0, SBP:AB.sbp0, RR:AB.rr0,
     // respiratory
     tensionP: 0, airwayBloodLvl: injuries.some(j=>j.airwayBlood)?0.7:0,
-    adjunct:null, recovery:false, suctionedT:-99, fiO2:0.21, opioid:0, respDep:0,
+    adjunct:null, recovery:false, suctionedT:-99, fiO2:0.21,
+    // v0.6 medical emergencies: opioid OD \u00b7 anaphylaxis \u00b7 heat stroke \u00b7 drowning
+    opioid:(cfg&&cfg.opioid!==undefined)?+cfg.opioid:0, respDep:0, naloxT:0, od:!!(cfg&&cfg.od),
+    ana:(cfg&&cfg.ana!==undefined)?+cfg.ana:0, anaProg:(cfg&&cfg.anaProg)||1, epiT:0, epiDoses:0, anaDoseT:0,
+    hyper:!!(cfg&&cfg.heat), heatGain:(cfg&&cfg.heatGain!==undefined)?+cfg.heatGain:0.0045, heatDmg:0, coolingActive:false, _coolTargetLog:false,
+    drown:!!(cfg&&cfg.drown), apnea:!!(cfg&&cfg.drown), breathsActive:false, hypoxArrest:false, _renarcLog:false, _hypoxNudged:false,
     // metabolic
     temp:tpl.temp, acidosis: cfg&&cfg.acidosis!==undefined? cfg.acidosis : (tier===4?0.35:0.05), blanket:false, heatpacks:false,
     pain: cfg&&cfg.pain!==undefined? cfg.pain : (injuries.some(j=>j.fract||j.vessel)?0.7:0.3), ketamine:0, txa:false,
@@ -1572,6 +1669,7 @@ function newScenario(tier, training, cfg, assessment){
     skullFx, gag, diaphoretic, spineRisk: cfg&&cfg.spineRisk!==undefined? cfg.spineRisk : tier>=2,
     avpuCap: cfg&&cfg.avpuCap||null, decay: cfg&&cfg.decay||{}, lesson: cfg&&cfg.lesson||null,
     env:tpl.env||{}, scarce:!!tpl.scarce, supine:true,
+    spo2:(cfg&&cfg.spo2!==undefined)? +cfg.spo2 : undefined,
     // tools attached
     cuff:false, pox:false, leads:false, lastBP:null, lastBPt:-999, lastTemp:null, lastTempT:-999, lastGlu:null,
     // book-keeping
@@ -1585,6 +1683,7 @@ function newScenario(tier, training, cfg, assessment){
     seqErrors:[], events:[], hist:[], snaps:[],
     flashlight:false, sealWipeNeeded:false,
     bag:{}, attachRipT: tier===4? rnd(25,40):1e9,
+    bystanderView: (tier===1 && freeform), // a lay bystander reads signs, not numbers — no cuff/pox/leads in a real bystander kit
     handoff:null, score:null, paused:false,
   };
   // bag inventory by tier (scope-of-practice) — distractors included on purpose
@@ -1716,7 +1815,7 @@ function engineTick(dt){
   if(!p.decomp && (volFrac<0.55 || p.snsFatigue>1)){ p.decomp=true;
     logEv('phys','Compensation has failed — pressure is collapsing.','bad'); if(phase==='game') sfx.alarm(); }
   if(p.decomp && volFrac>0.72 && p.snsFatigue<0.6) p.decomp=false; // resuscitated back over the line
-  const svr = 1 + (p.decomp? -0.35 : snsDrive*0.45) - p.opioid*0.12 - (p.nitroT>0?0.25:0);
+  const svr = 1 + (p.decomp? -0.35 : snsDrive*0.45) - p.opioid*0.12 - (p.nitroT>0?0.25:0) - p.ana*0.38 + (p.epiT>0?0.22:0);
   if(p.nitroT>0) p.nitroT-=dt;
   const contract = 1 - 0.35*p.acidosis - (p.temp<34?(34-p.temp)*0.06:0);
   /* ---- pressure / rate ---- */
@@ -1754,6 +1853,8 @@ function engineTick(dt){
   if(p.airwayBloodLvl>0.2 && (p.t-p.suctionedT>0)) patency=Math.min(patency,1-p.airwayBloodLvl*0.8);
   if(p.adjunct==='npa'||p.adjunct==='opa') patency=Math.max(patency,0.9*(1-p.airwayBloodLvl*0.5));
   if(p.vomitT>0){ p.vomitT-=dt; patency=Math.min(patency,0.2); }
+  // anaphylaxis: the airway is swelling shut from the inside \u2014 no adjunct threads laryngeal edema; only epinephrine opens it
+  if(p.ana>0.12) patency=Math.min(patency, 1-p.ana*0.85);
   p.patency=patency;
   // airway blood slowly re-accumulates if face wound uncontrolled
   const face=p.injuries.find(j=>j.airwayBlood);
@@ -1781,11 +1882,23 @@ function engineTick(dt){
         logEv('phys','The chest seal has peeled off the diaphoretic skin.','warn'); }
     }
   }
+  /* ---- anaphylaxis kinetics: swells until epinephrine reverses it; wears back if under-dosed ---- */
+  if(p.ana>0 || p.epiT>0){
+    if(p.epiT>0){ p.epiT-=dt; p.ana=Math.max(0, p.ana - dt*0.02); }
+    else if(p.ana>0){ p.ana=clamp(p.ana + dt*0.0016*p.anaProg, 0, 1);
+      if(p.epiDoses>0){ p.anaDoseT+=dt;
+        if(p.anaDoseT>300 && !p._ana2Log && p.ana>0.3){ p._ana2Log=true;
+          logEv('phys','Five minutes since the epinephrine and the swelling is winning again \u2014 this is what the second dose is for.','warn'); } } }
+  }
   /* ---- breathing & SpO2 (NOTE: sat does NOT track blood volume) ---- */
   const chestComp = clamp((p.chestBlood-300)/1600, 0, 0.85);   // a hemothorax physically restricts the lung
-  const vent = clamp(1 - 0.55*p.tensionP - p.respDep*0.7 - chestComp*0.7, 0.05, 1) * (p.bvmActive?1.15:1);
+  let vent = clamp(1 - 0.55*p.tensionP - p.respDep*0.7 - chestComp*0.7, 0.05, 1) * (p.bvmActive?1.15: p.breathsActive?1.0:1);
+  if(p.apnea && !p.bvmActive && !p.breathsActive) vent=0.05; // no drive and nobody breathing for them
   let rr = p.arrest?0: clamp(p.rr0 + snsDrive*14 - p.respDep*18 + p.acidosis*8, 0, 60);
   if(p.respDep>0.8 && !p.arrest) rr=Math.min(rr,4);
+  if(p.apnea && !p.arrest){ rr=0;
+    if(p.spo2>90 && (p.bvmActive||p.breathsActive)){ p.apnea=false;
+      logEv('phys','A cough \u2014 water, then air. Spontaneous breathing returns. Keep watching it.','good'); } }
   if(headInj && p.icp>30 && !p.arrest) rr=Math.min(rr,8);       // Cushing: slow, irregular respirations
   p.RR=rr;
   let spo2T = 99 * Math.pow(patency,0.6) * Math.pow(vent,0.7);
@@ -1800,12 +1913,24 @@ function engineTick(dt){
   /* ---- temperature ---- */
   let cool = (0.0035 + (1-volFrac)*0.010 + (p.exposedCount||0)*0.0012 + (p.burnCool||0))*(p.heatLossK||1);
   if(p.blanket) cool*= p.heatpacks? -0.25 : 0.05;
-  p.temp=clamp(p.temp-cool*dt,31,37.2);
+  if(p.hyper){
+    // heat stroke: the environment keeps loading heat in until the patient is actively cooled
+    if(p.coolingActive) cool += 0.055;                    // water dousing/immersion \u2014 the only intervention that moves the number
+    else if(p.temp<42.4) cool -= p.heatGain;              // still cooking
+    if(p.coolingActive && p.temp<=38.5 && !p._coolTargetLog){ p._coolTargetLog=true;
+      logEv('phys','Core near 38.5\u00b0 \u2014 target reached. STOP cooling: past here you are trading heat stroke for hypothermia.','warn'); }
+    if(p.temp>40.5){ p.heatDmg += dt*(p.temp-40.5)*0.65;
+      if(p.heatDmg>=100) die('Heat stroke \u2014 sustained core temperature above 40.5\u00b0C cooked the brain and the organs. Cooling was the treatment, and it had to start immediately.'); }
+    else p.heatDmg=Math.max(0,p.heatDmg-dt*0.5);
+  }
+  p.temp=clamp(p.temp-cool*dt,31,p.hyper?42.5:37.2);
   /* ---- pharmacology decay ---- */
   if(p.opioid>0){ p.opioid=Math.max(0,p.opioid-dt*0.0015);
     p.respDep=clamp(p.opioid*(p.decomp?1.4:0.9) - (p.naloxT>0?2:0),0,1); }
   else p.respDep=Math.max(0,p.respDep-dt*(p.naloxT>0?0.4:0.05)); // naloxone claws it back fast
-  if(p.naloxT>0) p.naloxT-=dt;
+  if(p.naloxT>0){ p.naloxT-=dt;
+    if(p.naloxT<=0 && p.opioid>0.45 && !p._renarcLog){ p._renarcLog=true;
+      logEv('phys','They\u2019re sinking again \u2014 the naloxone wore off before the opioid did. This is re-narcotization: dose again, keep breathing for them.','bad'); } }
   if(p.ketamine>0) p.ketamine=Math.max(0,p.ketamine-dt*0.0012);
   p.pain=clamp(p.pain - p.ketamine*0.02*dt - p.opioid*0.02*dt + dt*0.0006,0.05,1);
   /* ---- TQ loosening (intervention decay) ---- */
@@ -1819,6 +1944,7 @@ function engineTick(dt){
   else if(perf>80 && oxBrain>0.85 && p.ketamine<0.5) av='A';
   else if(perf>65 && oxBrain>0.7) av='V';
   else if(perf>48) av='P'; else av='U';
+  if(p.hyper && !p.arrest){ if(p.temp>41){ if(av==='A'||av==='V') av='P'; } else if(p.temp>39.8){ if(av==='A') av='V'; } }
   if(p.avpuCap&&!p.arrest){ const ord=['A','V','P','U'];
     if(ord.indexOf(av)<ord.indexOf(p.avpuCap)) av=p.avpuCap; }
   if(av!==p.avpu){ p.avpu=av; logEv('phys','Mental status: now responds to '+({A:'— alert',V:'voice',P:'pain only',U:'nothing (unresponsive)'}[av]),'warn');
@@ -1838,6 +1964,7 @@ function engineTick(dt){
     if(p.spo2<45) p.spo2LowT=(p.spo2LowT||0)+dt; else p.spo2LowT=0;
     if((p.sbpLowT||0)>6 || (p.spo2LowT||0)>10){
       p.arrest=true; p.rhythm = (p.spo2LowT>10)?'asystole': (Math.random()<0.2?'vf':'pea');
+      if(p.spo2LowT>10) p.hypoxArrest=true; // asphyxial arrest \u2014 the reversible cause is oxygen
       logEv('phys','CARDIAC ARREST — '+p.rhythm.toUpperCase()+'. Start compressions.','bad');
       if(phase==='game'){ sfx.flat(); sfx.alarm(); }
     }
@@ -1864,13 +1991,15 @@ function engineTick(dt){
       // Traumatic-arrest reality (the HOT algorithm): the heart cannot be restarted
       // while a reversible cause is uncorrected. Compressing an empty tank, or pumping
       // against a tension pneumothorax, achieves nothing — fix the cause first.
-      const hotUncorrected = externalBleedUncontrolled() || p.tensionP>0.4 || p.TBV < p.TBVnorm*0.55;
-      const fixed = (!externalBleedUncontrolled()?1:0) + (p.tensionP<0.3?1:0) + (p.TBV>p.TBVnorm*0.64?1:0);
+      const ventNow = p.bvmActive || p.breathsActive;
+      const hotUncorrected = externalBleedUncontrolled() || p.tensionP>0.4 || p.TBV < p.TBVnorm*0.55 || (p.hypoxArrest && !ventNow);
+      const fixed = (!externalBleedUncontrolled()?1:0) + (p.tensionP<0.3?1:0) + (p.TBV>p.TBVnorm*0.64?1:0) + ((p.hypoxArrest&&ventNow)?1:0);
       let pr = hotUncorrected ? 0 : ((p.cprQ>0?0.10:0.0) + fixed*0.12 + (p.epiBoost?0.15:0) - p.acidosis*0.12);
       if(p.rhythm==='vf' && p.shocked){ if(!hotUncorrected) pr+=0.35; p.shocked=false; }
       p.epiBoost=false;
       if(hotUncorrected && p.cprQ>0 && !p._hotNudged){ p._hotNudged=true;
-        logEv('phys','Compressions alone are not bringing this heart back. In traumatic arrest you fix the cause first — stop the bleeding, decompress the chest, fill the tank. Then the heart has something to pump.','warn'); }
+        if(p.hypoxArrest && !ventNow) logEv('phys','This arrest is hypoxic \u2014 compressions circulate blood that is carrying nothing. Get air IN: rescue breaths with the compressions. Hands-only does not fit a drowned patient.','warn');
+        else logEv('phys','Compressions alone are not bringing this heart back. In traumatic arrest you fix the cause first \u2014 stop the bleeding, decompress the chest, fill the tank. Then the heart has something to pump.','warn'); }
       if(p.cprQ>0 && Math.random()<clamp(pr,0,0.85)){
         p.arrest=false; p.rhythm='sinus'; p.brain=Math.min(p.brain+20,120);
         p.cprQ=0; releaseHands('CPR');
@@ -1999,6 +2128,8 @@ function speak(){
     if(p.tensionP>0.25) c.push('"Can\u2019t… can\u2019t get a breath in."');
     if(p.TBV<4200) c.push('"I\u2019m so thirsty… feel sick."');
     if(p.temp<35.6) c.push('"Freezing. Why is it so cold?"');
+    if(p.ana>0.25) c.push('"My throat\u2014 it\u2019s closing\u2014 I can\u2019t\u2014"');
+    if(p.hyper&&p.temp>39.5) c.push(pick(['"So hot\u2026 where am I? Who are you?"','Words slur out of order \u2014 the heat has the brain.']));
     if(!c.length) c.push('"I\u2019m okay— I think? What happened?"');
     line=pick(c);
   }
@@ -2104,7 +2235,7 @@ const BAG=[
      logEv('tx','Skin wiped dry, old seal burnished back down. Holding — for now.','good'); return; }
    useItem(key); j.ctl.sealOK=true; j.ctl.sealWiped=true; j.ctl.sealT=0; S.sealWipeNeeded=false;
    logEv('tx','Skin dried, fresh seal applied. It\u2019s holding.','good'); }},
- {id:'decomp',tab:'R',nm:'Needle decompression',ds:'14 g, 3.25". Vent the tension. Needles can clog — reassess.',hands:1,secs:5,item:'decomp',
+ {id:'decomp',pro:true,tab:'R',nm:'Needle decompression',ds:'14 g, 3.25". Vent the tension. Needles can clog — reassess.',hands:1,secs:5,item:'decomp',
   act(){ const j=S.injuries.find(x=>x.chest);
    if(!j||S.tensionP<0.12){ if(needItem('decomp')){useItem('decomp');} seqError('decompNoInd','Needle decompression without tension physiology — that\u2019s a new hole in a chest that didn\u2019t need one.');
      logEv('phys','No hiss. Nothing to vent. You\u2019ve added a wound.','bad'); return; }
@@ -2115,17 +2246,20 @@ const BAG=[
   act(){ if(!needItem('nrb'))return; useItem('nrb'); S.fiO2=0.9; logEv('tx','NRB on at 15 L/min.','good'); }},
  {id:'bvm',tab:'R',nm:'BVM ventilation (hold)',ds:'TWO hands. Breathes for them when drive fails.',hands:0,secs:0,item:'bvm',cnt:true,
   act(){ if(!S.bag.bvm){ toast('No BVM in this bag.','bad'); return; }
-   if(!S.bvmActive && S.respDep<0.4 && S.RR>8 && !S.arrest){ logEv('dx','They\u2019re breathing on their own — bagging now fights them. Save your hands.','warn'); return; }
+   if(!S.bvmActive && !S.apnea && S.respDep<0.4 && S.RR>8 && !S.arrest){ logEv('dx','They\u2019re breathing on their own — bagging now fights them. Save your hands.','warn'); return; }
    if(S.bvmActive){ toggleSustained('bvmActive','BVM',2); S.fiO2=Math.min(S.fiO2,0.9); return; }
    toggleSustained('bvmActive','BVM',2); if(S.bvmActive) S.fiO2=1.0; }},
+ {id:'breaths',tab:'R',nm:'Rescue breaths (hold)',ds:'Mouth-to-mouth or pocket mask \u2014 one breath every 5 s. When they can\u2019t breathe, the oxygen is you.',hands:2,secs:0,cnt:true,
+  act(){ if(!S.breathsActive && !S.apnea && S.respDep<0.4 && S.RR>8 && !S.arrest){ logEv('dx','They\u2019re moving air on their own \u2014 rescue breaths would fight them.','warn'); return; }
+   toggleSustained('breathsActive','Rescue breaths',2); }},
  // ---- C ----
- {id:'iv',tab:'C',nm:'IV catheter',ds:'A line is a prerequisite, not a treatment. Harder when they\u2019re shut down.',hands:2,secs:8,item:'iv',
+ {id:'iv',pro:true,tab:'C',nm:'IV catheter',ds:'A line is a prerequisite, not a treatment. Harder when they\u2019re shut down.',hands:2,secs:8,item:'iv',
   act(){ if(S.ivLine||S.ioLine){ logEv('dx','You already have access.'); return; }
    if(!needItem('iv'))return; useItem('iv');
    const p= S.SBP>90?0.95: S.SBP>70?0.7:0.4;
    if(Math.random()<p){ S.ivLine=true; logEv('tx','IV established. Access secured.','good'); }
    else logEv('phys','The vein is flat and rolls away — collapsed from shock. Missed.','warn'); }},
- {id:'io',tab:'C',nm:'IO drill (EZ-IO)',ds:'When the veins are gone, the bone is always there.',hands:2,secs:6,item:'io',
+ {id:'io',pro:true,tab:'C',nm:'IO drill (EZ-IO)',ds:'When the veins are gone, the bone is always there.',hands:2,secs:6,item:'io',
   act(){ if(S.ivLine||S.ioLine){ logEv('dx','You already have access.'); return; }
    if(!needItem('io'))return; useItem('io'); S.ioLine=true;
    logEv('tx','IO seated in the proximal tibia. Access secured.','good'); }},
@@ -2137,29 +2271,29 @@ const BAG=[
    if(S.SBP>=88 && !S.decomp) seqError('overResus','Bolus on top of an adequate pressure — permissive hypotension exists for a reason (pop the clot, dilute the blood).');
    S.infusion={left:500, kind:'saline', hct:0};
    logEv('tx','Saline running wide.'); }},
- {id:'blood',tab:'C',nm:'Whole blood (unit)',ds:'Volume that carries oxygen AND clotting factors. The right answer in hemorrhagic shock — blood over crystalloid.',hands:1,secs:4,item:'blood',
+ {id:'blood',pro:true,tab:'C',nm:'Whole blood (unit)',ds:'Volume that carries oxygen AND clotting factors. The right answer in hemorrhagic shock — blood over crystalloid.',hands:1,secs:4,item:'blood',
   act(){ if(!S.ivLine&&!S.ioLine){ toast('Blood needs a line. Establish IV/IO access first.','warnc'); return; }
    if(S.infusion){ toast('A line is already running.','warnc'); return; }
    if(!needItem('blood'))return; useItem('blood');
    S.infusion={left:500, kind:'blood', hct:1.0};
    logEv('tx','Whole blood running — it restores the volume, the oxygen-carrying, and the clotting factors that bleeding took. The resuscitation that works.','good'); }},
- {id:'hts',tab:'C',nm:'Hypertonic saline 3% (TBI)',ds:'Pulls fluid out of the swollen brain. For raised intracranial pressure — buys time to the OR.',hands:1,secs:4,item:'hts',
+ {id:'hts',pro:true,tab:'C',nm:'Hypertonic saline 3% (TBI)',ds:'Pulls fluid out of the swollen brain. For raised intracranial pressure — buys time to the OR.',hands:1,secs:4,item:'hts',
   act(){ if(!S.ivLine&&!S.ioLine){ toast('Needs a line.','warnc'); return; }
    if(!needItem('hts'))return; useItem('hts');
    const head=S.injuries.find(j=>j.tbi);
    if(!head){ logEv('dx','No head injury here — osmotic therapy does nothing, and the sodium load is not free.','warn'); return; }
    S.icp=Math.max(8, S.icp-10); S.htsT=240; S.TBV=Math.min(5200,S.TBV+120);
    logEv('tx','Hypertonic saline in — the swelling eases and the brain gets its perfusion back. Temporary; fly them.','good'); }},
- {id:'txa',tab:'C',nm:'TXA — tranexamic acid',ds:'Stabilizes the clots you make. Early (<3 h), slow push.',hands:1,secs:6,item:'txa',
+ {id:'txa',pro:true,tab:'C',nm:'TXA — tranexamic acid',ds:'Stabilizes the clots you make. Early (<3 h), slow push.',hands:1,secs:6,item:'txa',
   act(){ if(!S.ivLine&&!S.ioLine){ toast('TXA needs a line.','warnc'); return; }
    if(S.txa){ logEv('dx','Already on board.'); return; }
    if(!needItem('txa'))return; useItem('txa'); S.txa=true;
    logEv('tx','TXA in, slow. Every clot you build holds a little better now.','good'); }},
  // ---- meds ----
- {id:'ketamine',tab:'MED',nm:'Ketamine (analgesic dose)',ds:'Pain control that does not drop the pressure. The shock-safe choice.',hands:1,secs:4,item:'ketamine',
+ {id:'ketamine',pro:true,tab:'MED',nm:'Ketamine (analgesic dose)',ds:'Pain control that does not drop the pressure. The shock-safe choice.',hands:1,secs:4,item:'ketamine',
   act(){ if(!needItem('ketamine'))return; useItem('ketamine'); S.ketamine=1;
    logEv('tx','Ketamine on board — the screaming stops, the pressure holds.','good'); }},
- {id:'morphine',tab:'MED',nm:'Morphine',ds:'Strong analgesia. Dampens respiratory drive and vascular tone.',hands:1,secs:4,item:'morphine',
+ {id:'morphine',pro:true,tab:'MED',nm:'Morphine',ds:'Strong analgesia. Dampens respiratory drive and vascular tone.',hands:1,secs:4,item:'morphine',
   act(){ if(!needItem('morphine'))return; useItem('morphine'); S.opioid=(S.opioid||0)+1; // doses STACK
    if(S.opioid>=2.5){ seqError('opioidOD','Iatrogenic opioid overdose — doses stacked past the toxic threshold. Respiratory drive abolished. Reverse it: naloxone, now.');
      logEv('phys','Massive opioid load. The breathing stops.','bad'); S.respDep=1.0; return; }
@@ -2169,8 +2303,15 @@ const BAG=[
    else logEv('tx','Morphine in. Watch the respiratory rate.','warn'); }},
  {id:'naloxone',tab:'MED',nm:'Naloxone (Narcan)',ds:'Reverses opioids. Does nothing for anything else.',hands:1,secs:3,item:'naloxone',
   act(){ if(!needItem('naloxone'))return; useItem('naloxone');
-   if(S.opioid>0.1){ S.opioid=0; S.naloxT=20; logEv('tx','Naloxone in — the breathing claws back.','good'); }
+   if(S.od && S.opioid>0.1){ S.naloxT=95; S._renarcLog=false;
+     logEv('tx','Naloxone in \u2014 the breathing claws back. It outlasts nothing: the opioid is still on board, so stay, watch, and be ready to dose again.','good'); }
+   else if(S.opioid>0.1){ S.opioid=0; S.naloxT=20; logEv('tx','Naloxone in \u2014 the breathing claws back.','good'); }
    else { logEv('dx','No opioid on board. Nothing to reverse.','warn'); } }},
+ {id:'epipen',tab:'MED',nm:'Epi auto-injector (EpiPen)',ds:'For anaphylaxis: mid-outer thigh, hold 10 s. Lie them FLAT. No better in 5 min \u2192 second dose.',hands:1,secs:5,item:'epipen',
+  act(){ if(!needItem('epipen'))return; useItem('epipen');
+   if(S.ana>0.05){ S.epiT=95; S.epiDoses++; S.anaDoseT=0; S._ana2Log=false;
+     logEv('tx','Epinephrine in the thigh \u2014 the swelling starts to lose. Keep them lying flat; standing a shocked patient up can kill them.','good'); }
+   else { logEv('dx','No allergic reaction on board \u2014 the epi buys a racing heart and nothing else.','warn'); S.pain=Math.min(1,S.pain+0.05); } }},
  {id:'epi',tab:'MED',nm:'Epinephrine (arrest)',ds:'For cardiac arrest. With no pump, the drug pools where you push it.',hands:1,secs:3,item:'epi',
   act(){ if(!needItem('epi'))return;
    if(!S.arrest){ useItem('epi'); seqError('epiNoArrest','Epinephrine pushed into a beating, bleeding heart — squeezing a pump that\u2019s already redlining.');
@@ -2182,7 +2323,7 @@ const BAG=[
  {id:'aspirin',tab:'MED',nm:'Aspirin',ds:'Antiplatelet. For chest-pain protocols — not for people who are bleeding.',hands:1,secs:2,item:'aspirin',
   act(){ useItem('aspirin'); seqError('aspirinTrauma','Aspirin given to a hemorrhaging trauma patient — an antiplatelet, working against every clot you need.');
    logEv('phys','You just made their blood slipperier.','bad'); S.dilution+=0.1; }},
- {id:'nitro',tab:'MED',nm:'Nitroglycerin',ds:'Vasodilator for cardiac chest pain. Poison to a shocked patient.',hands:1,secs:2,item:'nitro',
+ {id:'nitro',pro:true,tab:'MED',nm:'Nitroglycerin',ds:'Vasodilator for cardiac chest pain. Poison to a shocked patient.',hands:1,secs:2,item:'nitro',
   act(){ useItem('nitro');
    const volFrac=S.TBV/S.TBVnorm;
    if(S.SBP<(S.sbp0||118)*0.85||S.decomp||volFrac<0.85){ seqError('nitroShock','Nitro given to a shocked patient \u2014 even with a BP near normal, that vasculature is clamped down to survive, and a vasodilator pulls the floor out from under it.');
@@ -2192,6 +2333,8 @@ const BAG=[
   act(){ useItem('glucose'); logEv('dx','Glucose given. The trauma does not care.','warn');
    if(S.avpu!=='A') seqError('poGlucoseAMS','Anything by mouth in a patient who can\u2019t protect their airway is an aspiration waiting to happen.'); }},
  // ---- H ----
+ {id:'cooldouse',tab:'H',nm:'Cold-water dousing (hold)',ds:'Heat stroke: cool FIRST, transport second. Water over everything, keep it running \u2014 stop near 38.5\u00b0.',hands:2,secs:0,cnt:true,show:()=>!!(S&&S.hyper),
+  act(){ toggleSustained('coolingActive','Cooling \u2014 water dousing',2); }},
  {id:'blanket',tab:'H',nm:'Thermal blanket',ds:'Heat loss is hemorrhage control — cold blood doesn\u2019t clot.',hands:1,secs:4,item:'blanket',
   act(){ if(!needItem('blanket'))return; useItem('blanket'); S.blanket=true;
    logEv('tx','Wrapped. Heat loss halted — the clotting chemistry survives.','good'); }},
@@ -2254,14 +2397,22 @@ function handoffCriteria(){
   ].filter(c=>c.only!==false);
 }
 function callEvac(){
-  if(S.evac){ toast('Bird is already inbound — '+Math.ceil(S.evac.eta)+' s.','warnc'); return; }
-  if(S.lesson&&S.lesson.minT&&S.t<S.lesson.minT){
-    toast('Dispatch: \u201cBird is tasked elsewhere — hold for '+Math.ceil(S.lesson.minT-S.t)+' s. Stay with your patient.\u201d','warnc');
-    logEv('act','EVAC requested early — dispatch holds you on scene. Keep reassessing.','warn'); return; }
-  S.evac={eta:10};
-  logEv('act','EVAC requested. ETA 10 seconds. The patient keeps being a patient until the skids hit.','warn');
+  if(S.evac){ toast((S.tier<=2?'911 already called — ':'Bird already inbound — ')+Math.ceil(S.evac.eta)+' s.','warnc'); return; }
+  // v0.6.5: the call ALWAYS succeeds immediately — never refused, never held. Civilian doctrine is
+  // call first, treat while help travels. A lesson that needs time to unfold (e.g. a reassessment
+  // complication) gets that time baked silently into the ETA, not by refusing the call.
+  const early = S.t<25;
+  if(S.calledAt===undefined) S.calledAt=S.t;
+  let eta=10;
+  if(S.lesson&&S.lesson.minT) eta=Math.max(eta, S.lesson.minT-S.t+8);
+  S.evac={eta};
+  const msg = S.tier<=2
+    ? (early? '911 called — good call, and early. Help is on the way. Stay on the line if you can, and keep treating; the patient is still yours until they physically arrive.'
+             : '911 called. Help is on the way — keep treating; the patient is still yours until they physically arrive.')
+    : 'EVAC requested. ETA '+Math.ceil(eta)+'s. The patient keeps being a patient until the skids hit.';
+  logEv('act', msg, 'warn');
   const unmet=handoffCriteria().filter(c=>!c.ok);
-  if(unmet.length) logEv('act','You called it with '+unmet.length+' criteria unmet. Use every second.','warn');
+  if(unmet.length) logEv('act','Called with '+unmet.length+' criteria unmet. Use every second before they arrive.','warn');
 }
 function handoff(){
   if(S.over) return;
@@ -2277,6 +2428,8 @@ function handoff(){
   }
   if(S.arrest) score=Math.min(score,15);
   if(S.avpu==='A') score+=5;
+  if(S.tier<=2 && S.calledAt!==undefined && S.calledAt<25) score+=5; // called early — the highest-value bystander action
+  if(S.tier===1 && S.sceneChecked) score+=3; // practiced the Danger check before approaching
   score=clamp(score,0,100);
   S.score=score; S.handoff={met,total:crit.length};
   logEv('end','HANDOFF — crew takes over. '+met+'/'+crit.length+' criteria met.', met===crit.length?'good':'warn');
@@ -2339,7 +2492,7 @@ function finishRun(outcome){
    ============================================================ */
 const CODEX=[
  {id:'disc',t:'Read me first',b:'<p>LifeLine is a <b>study aid</b>. Its physiology engine is a simplification built to teach <i>decision sequencing</i> — what to do, and crucially <b>when</b> — referencing concepts taught in <b>TCCC</b> (Tactical Combat Casualty Care), <b>PHTLS</b>, and <b>Stop the Bleed</b>. It is not medical training. A game cannot teach the force a real tourniquet needs or the feel of a landing zone for a needle. If this game makes you curious, take a certified course — that is the real unlock.</p>'},
- {id:'scope',t:'What this build simulates',b:'<p>This release models the <b>MARCH trauma core</b> in depth: massive hemorrhage (pressure, packing, tourniquets, junctional wounds, pelvic binder), airway (positioning, suction, NPA/OPA), respiration (chest seals, tension, needle decompression), circulation (IV/IO access, permissive resuscitation, TXA), and the hypothermia/metabolic loop (the lethal triad). Cardiac arrest covers CPR, the AED, and epinephrine. <b>Not yet simulated</b> from the wider field roster: advanced airway beyond adjuncts (intubation, supraglottics, cricothyrotomy), 12-lead/ischemia interpretation, the full drug formulary, capnography as a tracked value, and multi-casualty triage \u2014 those are honest gaps, not modeled depth. Treat it as a sequencing trainer for trauma, not a complete clinical reference.</p>'},
+ {id:'scope',t:'What this build simulates',b:'<p>This release models the <b>MARCH trauma core</b> in depth: massive hemorrhage (pressure, packing, tourniquets, junctional wounds, pelvic binder), airway (positioning, suction, NPA/OPA), respiration (chest seals, tension, needle decompression), circulation (IV/IO access, permissive resuscitation, TXA), and the hypothermia/metabolic loop (the lethal triad). Cardiac arrest covers CPR, the AED, and epinephrine. <b>Not yet simulated</b> from the wider field roster: advanced airway beyond adjuncts (intubation, supraglottics, cricothyrotomy), 12-lead/ischemia interpretation, the full drug formulary, and capnography as a tracked value \u2014 those are honest gaps, not modeled depth. So are these simplifications: patients waking from naloxone don\u2019t vomit here (they often do \u2014 recovery position matters), anaphylaxis never rebounds hours later (biphasic reactions are real \u2014 hospital anyway), cooling and rewarming run faster than physics, and no screen can teach your hands how tight a tourniquet really gets. The interface is also visual-first and does not yet work with screen readers. Multi-casualty START triage has its own mode, and v0.6 adds the everyday medical core: opioid overdose/naloxone, anaphylaxis/epinephrine, drowning (2024 ventilation-first doctrine), and exertional heat stroke. Treat it as a sequencing trainer for trauma, not a complete clinical reference.</p>'},
  {id:'march',t:'MARCH — the spine',b:'<p><b>M</b>assive hemorrhage → <b>A</b>irway → <b>R</b>espiration → <b>C</b>irculation → <b>H</b>ypothermia/Head. Trauma kills in this order, so you work in this order. The classic hospital sequence (ABCDE) starts at the airway — but a patient can lose a fatal volume of blood from an artery faster than any airway problem kills. In this game, as in TCCC doctrine, <b>the bleeding comes first</b>.</p><p class="cite">Doing the right thing at the wrong time is the same as doing the wrong thing.</p>'},
  {id:'bleed',t:'M — Hemorrhage control',b:'<p>Limb arterial bleed → <b>tourniquet</b>, high and tight, then <b>reassess</b>: windlasses slip as tissue compresses. Junctional wounds (groin, axilla) are too proximal for a TQ → <b>pack</b> the cavity with hemostatic gauze, <b>hold pressure ~60 s</b>, then convert to a <b>pressure dressing</b> to free your hands. Internal bleeding (pelvis) cannot be packed — a <b>binder</b> closes the volume and TXA helps the clots hold. Bleeding is pressure-driven: as their BP falls, the bleed slows. Do not mistake that for control.</p>'},
  {id:'airway',t:'A — Airway',b:'<p>A talking patient has an open airway — <b>talking is a diagnostic</b>. Unresponsive and on their back, the tongue relaxes into the throat. Options: <b>recovery position</b> (gravity), <b>NPA</b> (tolerated with a gag reflex, but never with basilar skull fracture signs — raccoon eyes, fluid from the ears), <b>OPA</b> (only if no gag reflex — otherwise they vomit, and now you have two problems). Blood or vomit in the airway → <b>suction first</b>. Level of consciousness is <b>AVPU</b> (Alert / responds to Voice / responds to Pain / Unresponsive; some services add <b>C</b> for new Confusion \u2014 ACVPU). Check a pain response by the trapezius pinch, not a sternal rub.</p>'},
@@ -2379,39 +2532,88 @@ function codexInterject(code,msg){
 /* ============================================================
    UI RENDERING
    ============================================================ */
-const REGIONS={head:[68,21],chestL:[60,84],chestR:[76,84],abd:[68,122],
-  pelvis:[68,160],armL:[37,140],armR:[99,140],legL:[60,216],legR:[76,216]};
-const HIT={head:[68,21,13,16],chestL:[61,90,12,28],chestR:[75,90,12,28],abd:[68,124,16,22],
-  pelvis:[68,162,18,20],armL:[37,132,9,54],armR:[99,132,9,54],legL:[60,218,11,50],legR:[76,218,11,50]};
-function _figParts(){
-  return {
-    torso:'<path d="M35.0,53.0 C32.8,55.5 32.7,59.5 33.0,64.0 C33.3,68.5 35.5,74.3 37.0,80.0 C38.5,85.7 40.5,92.8 42.0,98.0 C43.5,103.2 45.7,106.2 46.0,111.0 C46.3,115.8 43.8,121.7 44.0,127.0 C44.2,132.3 45.5,139.0 47.0,143.0 C48.5,147.0 50.8,150.3 53.0,151.0 C55.2,151.7 57.7,147.0 60.0,147.0 C62.3,147.0 64.8,151.7 67.0,151.0 C69.2,150.3 71.5,147.0 73.0,143.0 C74.5,139.0 75.8,132.3 76.0,127.0 C76.2,121.7 73.7,115.8 74.0,111.0 C74.3,106.2 76.5,103.2 78.0,98.0 C79.5,92.8 81.5,85.7 83.0,80.0 C84.5,74.3 86.7,68.5 87.0,64.0 C87.3,59.5 87.2,55.5 85.0,53.0 C82.8,50.5 78.2,50.0 74.0,49.0 C69.8,48.0 64.7,47.0 60.0,47.0 C55.3,47.0 50.2,48.0 46.0,49.0 C41.8,50.0 37.2,50.5 35.0,53.0 Z"/>',
-    arm:'<path d="M35.0,55.0 C33.7,55.7 31.2,57.2 30.0,60.0 C28.8,62.8 28.2,66.2 28.0,72.0 C27.8,77.8 28.7,88.5 29.0,95.0 C29.3,101.5 29.7,105.0 30.0,111.0 C30.3,117.0 30.5,124.7 31.0,131.0 C31.5,137.3 32.5,144.3 33.0,149.0 C33.5,153.7 33.2,157.8 34.0,159.0 C34.8,160.2 37.2,157.7 38.0,156.0 C38.8,154.3 39.0,153.2 39.0,149.0 C39.0,144.8 38.3,137.3 38.0,131.0 C37.7,124.7 37.2,117.0 37.0,111.0 C36.8,105.0 36.8,101.5 37.0,95.0 C37.2,88.5 37.5,77.7 38.0,72.0 C38.5,66.3 40.0,63.7 40.0,61.0 C40.0,58.3 38.8,57.0 38.0,56.0 C37.2,55.0 36.3,54.3 35.0,55.0 Z"/>',
-    leg:'<path d="M46.0,150.0 C43.7,154.0 44.2,166.7 44.0,176.0 C43.8,185.3 44.5,196.3 45.0,206.0 C45.5,215.7 46.5,225.8 47.0,234.0 C47.5,242.2 48.0,250.5 48.0,255.0 C48.0,259.5 47.5,259.0 47.0,261.0 C46.5,263.0 43.7,265.8 45.0,267.0 C46.3,268.2 53.0,268.7 55.0,268.0 C57.0,267.3 56.7,265.2 57.0,263.0 C57.3,260.8 57.2,259.8 57.0,255.0 C56.8,250.2 55.8,242.2 56.0,234.0 C56.2,225.8 57.5,215.3 58.0,206.0 C58.5,196.7 59.0,187.0 59.0,178.0 C59.0,169.0 60.2,156.7 58.0,152.0 C55.8,147.3 48.3,146.0 46.0,150.0 Z"/>'
-  };
+const REGIONS={head:[68,26,22],chestL:[58,88,19],chestR:[78,88,19],abd:[68,121,30],
+  pelvis:[68,144,36],armL:[36,115,14],armR:[100,115,14],legL:[56,205,20],legR:[80,205,20]};
+const HIT={head:[68,25,15,21],chestL:[58,86,11,25],chestR:[78,86,11,25],abd:[68,121,13,17],
+  pelvis:[68,144,18,13],armL:[36,113,11,60],armR:[100,113,11,60],legL:[56,206,13,60],legR:[80,206,13,60]};
+function _sil(ped){
+  // Approved v0.6.5 casualty model (draft v8): one continuous silhouette in relaxed anatomical
+  // stance. The RIGHT half is authored as a bezier chain from crown to crotch; the LEFT half is
+  // mirror-reversed around x=60 \u2014 symmetry is a theorem, not an aspiration. Audited proportions:
+  // shoulders 2.56\u00d7 head, bicep 46%, thigh 74%, calf wider than knee, hand-thigh clearance +0.33.
+  const y0=ped?4:6;
+  const R=[
+    [68,6, 74,13, 74,22],            // skull
+    [74,30, 69.5,38, 64.5,41.5],     // cheek \u2192 jaw
+    [65,43, 65.7,44.5, 66,47],       // jaw \u2192 neck
+    [66.2,49.5, 66.1,51, 66,52.5],   // neck side
+    [73,54.5, 84,56.5, 92,60],       // trapezius \u2192 shoulder point
+    [94.8,62.5, 96,66.5, 96,71],     // deltoid cap
+    [97.6,80, 98.4,88, 97.2,98],     // triceps swell
+    [96.2,103, 95.6,106, 95.4,109],  // elbow outer
+    [97.7,114, 97.8,120, 96.6,128],  // forearm swell (arm angled out)
+    [95,137, 93.6,142, 93,147],      // taper \u2192 wrist outer
+    [94.1,151, 94.3,155, 93.7,159],  // hand back \u2192 knuckles
+    [92.9,163.5, 91.7,167.2, 90.3,169.4], // finger taper
+    [89.1,170.6, 87.7,170.4, 87,168.9],   // fingertips
+    [86.5,165.5, 86.1,161.5, 85.9,158.5], // finger inner
+    [85.1,156.9, 84.5,155.9, 84.4,154.2], // thumb wedge (medial)
+    [84.6,151.7, 85.4,149.3, 86.4,146.5], // thumb \u2192 wrist inner
+    [86.6,136, 87.1,126, 87.5,114],  // forearm inner
+    [87.2,109, 86.95,106, 86.7,102], // elbow inner
+    [85.4,93, 84.5,84, 83.6,76],     // biceps inner \u2192 axilla
+    [82.6,74.6, 81.9,75.3, 81.4,77], // axilla crease (closed)
+    [80.8,84, 80.4,96, 79.9,108],    // chest wall
+    [79.8,113, 80.6,119, 81.8,125],  // waist ease (no pinch)
+    [82.9,130, 83.9,135, 84.3,140],  // flank flows to trochanter
+    [84.5,144, 84.5,146, 84.4,147.5],// \u2192 thigh origin (no shelf)
+    [84,156, 83,172, 80.4,188],      // outer thigh
+    [78.6,197, 77.2,201.5, 76.8,206],// \u2192 knee outer
+    [77.1,210, 77.7,214, 78.2,219],  // knee \u2192 calf rise
+    [78.6,224, 77.8,231, 75.8,238],  // calf belly (wider than knee)
+    [73.6,244, 71.9,247.5, 71.3,251],// \u2192 ankle outer
+    [71.6,253.8, 72.6,256.5, 73.4,259.5], // lateral foot flare
+    [73.9,262, 73.8,264.3, 72.6,265.4],   // little-toe corner
+    [70.8,266.8, 68.6,267.6, 67,267.7],   // toe line
+    [65.4,267.8, 64.2,267, 63.9,265.2],   // big toe
+    [63.5,262.5, 64.1,258.5, 63.9,255.5], // medial arch
+    [63.7,253.8, 63.6,252.5, 63.6,251],   // \u2192 medial ankle
+    [63.5,249.5, 63.5,248, 63.6,246],     // ankle inner rise
+    [63.1,236, 63.3,226, 64.1,216],  // calf inner
+    [64.3,211, 64.4,208, 64.6,205],  // knee inner
+    [64.7,196, 64.6,182, 64.4,168],  // inner thigh (thick, nearly meeting)
+    [64,160, 63,153.5, 60,150.5],    // \u2192 crotch (centerline)
+  ];
+  if(ped){ R[0]=[69,4, 75.5,10.5, 75.5,21]; R[1]=[75.5,29, 70.5,37, 65,41.2]; } // child: proportionally larger head
+  let d='M60,'+y0;
+  R.forEach(g=>{ d+=' C'+g[0]+','+g[1]+' '+g[2]+','+g[3]+' '+g[4]+','+g[5]; });
+  for(let i=R.length-1;i>=0;i--){ const g=R[i];
+    const px=i? R[i-1][4]:60, py=i? R[i-1][5]:y0;
+    d+=' C'+(120-g[2])+','+g[3]+' '+(120-g[0])+','+g[1]+' '+(120-px)+','+py; }
+  return d+' Z';
 }
-// builds one figure (anterior or posterior). The silhouette group carries id sil-<suffix> so updateBody can recolor it.
+// builds one figure. The silhouette group carries id sil-<suffix> so updateBody can recolor it
+// (pallor / cyanosis / gray are exam findings \u2014 the fill IS the skin exam).
 function figureSVG(suffix, detail){
-  const f=_figParts();
-  let s='<g id="sil-'+suffix+'" fill="#c9a98a" stroke="#0f1726" stroke-width="0.6">';
-  s+=f.torso;
-  // pediatric figures carry a proportionally larger head (the most recognizable child proportion)
   const ped = !!(typeof S!=='undefined' && S && S.peds);
-  if(ped) s+='<ellipse cx="60" cy="18.5" rx="15.5" ry="19.5"/>';
-  else    s+='<ellipse cx="60" cy="20" rx="13" ry="16.5"/>';
-  s+='<path d="M55,33 C55,39 54,44 53,48 L67,48 C66,44 65,39 65,33 Z"/>';
-  s+=f.arm+f.leg;
-  s+='<g transform="matrix(-1,0,0,1,120,0)">'+f.arm+f.leg+'</g>';
+  let s='<g id="sil-'+suffix+'" fill="#c9a98a" stroke="#22303f" stroke-width="0.9" stroke-linejoin="round">';
+  s+='<path d="'+_sil(ped)+'"/>';
   s+='</g>';
   if(detail==='ant'){
-    s+='<g class="anat" pointer-events="none" fill="none" stroke="#0f1726" stroke-width="0.9" opacity="0.4">'
-      +'<path d="M47,53 Q60,58 73,53"/><line x1="60" y1="58" x2="60" y2="104"/>'
-      +'<path d="M52,104 Q60,109 68,104"/><circle cx="60" cy="116" r="1.2" fill="#0f1726" stroke="none"/>'
-      +'<path d="M50,143 Q60,148 70,143"/></g>';
-  } else {
-    s+='<g class="anat" pointer-events="none" fill="none" stroke="#0f1726" stroke-width="0.9" opacity="0.4">'
-      +'<line x1="60" y1="52" x2="60" y2="146"/><path d="M46,60 Q53,67 53,76 M74,60 Q67,67 67,76"/>'
-      +'<path d="M50,128 Q60,133 70,128"/></g>';
+    // faint anatomy, wound-chart style: clavicles, sternum, costal margin, umbilicus, inguinal,
+    // patella hints, finger and toe separators
+    s+='<g class="anat" pointer-events="none" fill="none" stroke="#22303f" stroke-width="0.7" opacity="0.32">'
+      +'<path d="M46,54 Q53,57.5 60,57.5 Q67,57.5 74,54"/>'
+      +'<line x1="60" y1="59.5" x2="60" y2="105"/>'
+      +'<path d="M52,105 Q60,111 68,105"/>'
+      +'<circle cx="60" cy="118" r="1" fill="#22303f" stroke="none"/>'
+      +'<path d="M50.5,138 L58.5,148 M69.5,138 L61.5,148"/>'
+      +'<path d="M67.5,204 Q70.7,207 73.9,204 M52.5,204 Q49.3,207 46.1,204"/>'
+      +'<path d="M91,160.5 L90.3,168.4 M89,161 L88.6,169.1"/>'
+      +'<path d="M29,160.5 L29.7,168.4 M31,161 L31.4,169.1"/>'
+      +'<path d="M70.6,264.6 L70.3,266.9 M68.5,265.6 L68.3,267.4"/>'
+      +'<path d="M49.4,264.6 L49.7,266.9 M51.5,265.6 L51.7,267.4"/>'
+      +'</g>';
   }
   return s;
 }
@@ -2442,25 +2644,25 @@ function updateBody(){
   const marks=document.getElementById('marks'); if(!marks) return;
   let m='';
   S.injuries.forEach(j=>{
-    const r=REGIONS[j.site]; if(!r) return; const [cx,cy]=r;
+    const r=REGIONS[j.site]; if(!r) return; const cx=r[0], cy=r[1], w=r[2]||24;
     if(!j.exposed && !j.internal && !j.airwayBlood){
-      m+='<rect x="'+(cx-12)+'" y="'+(cy-8)+'" width="24" height="16" fill="#3a4456" opacity="0.9" rx="3"/>'; return; }
+      m+='<rect x="'+(cx-w/2)+'" y="'+(cy-7)+'" width="'+w+'" height="14" fill="#3a4456" opacity="0.9" rx="3"/>'; return; }
     if(j.found||j.exposed){
       const rate=bleedRateOf(j);
       const colr= rate>2?'#e23030': rate>0.3?'#b03434':'#6a4a4a';
       if(!j.internal) m+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(4+Math.min(rate,8)*0.7)+'" fill="'+colr+'"/>';
       else m+='<path d="M'+(cx-10)+' '+cy+' l20 0 m-10 -10 l0 20" stroke="#e2a030" stroke-width="2.5" fill="none"/>';
-      if(j.ctl.tq) m+='<rect x="'+(cx-12)+'" y="'+(cy-16)+'" width="24" height="5" fill="#2f7a5c"/>';
-      if(j.ctl.dressed||j.ctl.packed) m+='<rect x="'+(cx-9)+'" y="'+(cy-4)+'" width="18" height="8" fill="#e8e2d0" opacity="'+(j.ctl.dressed?0.95:0.6)+'" rx="2"/>';
+      if(j.ctl.tq) m+='<rect x="'+(cx-w/2-2)+'" y="'+(cy-16)+'" width="'+(w+4)+'" height="5" rx="2" fill="#2f7a5c"/>';
+      if(j.ctl.dressed||j.ctl.packed) m+='<rect x="'+(cx-w*0.45)+'" y="'+(cy-4)+'" width="'+(w*0.9)+'" height="8" fill="#e8e2d0" opacity="'+(j.ctl.dressed?0.95:0.6)+'" rx="2"/>';
       if(j.ctl.sealed) m+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="none" stroke="'+(j.ctl.sealOK?'#5fd2e8':'#ff5d5d')+'" stroke-width="2" stroke-dasharray="'+(j.ctl.sealed==='vented'?'':'3 2')+'"/>';
-      if(j.ctl.binder) m+='<rect x="'+(cx-20)+'" y="'+(cy-3)+'" width="40" height="7" fill="#7a5c2f" rx="3"/>';
+      if(j.ctl.binder) m+='<rect x="'+(cx-w/2-6)+'" y="'+(cy-3)+'" width="'+(w+12)+'" height="7" fill="#7a5c2f" rx="3"/>';
       if(j.ctl.splint) m+='<rect x="'+(cx-4)+'" y="'+(cy-14)+'" width="8" height="28" fill="#9aa7b5" opacity="0.8" rx="2"/>';
     }
   });
-  if(S.needleIn) m+='<line x1="84" y1="76" x2="78" y2="66" stroke="#e8e2d0" stroke-width="2"/><circle cx="78" cy="66" r="1.6" fill="#e8e2d0"/>';
-  if(S.adjunct) m+='<rect x="65" y="27" width="6" height="9" fill="#5fd2e8" opacity="0.85" rx="1.5"/>';
-  if(S.blanket) m+='<rect x="40" y="88" width="56" height="182" fill="#7a5c2f" opacity="0.30" rx="12"/>';
-  if(S.diaphoretic&&!S.over) m+='<circle cx="62" cy="9" r="1.5" fill="#9adcf0"/><circle cx="74" cy="11" r="1.3" fill="#9adcf0"/>';
+  if(S.needleIn) m+='<line x1="88" y1="81" x2="81" y2="71" stroke="#e8e2d0" stroke-width="2"/><circle cx="81" cy="71" r="1.6" fill="#e8e2d0"/>';
+  if(S.adjunct) m+='<rect x="65.5" y="34" width="5" height="7.5" fill="#5fd2e8" opacity="0.85" rx="1.5"/>';
+  if(S.blanket) m+='<rect x="42" y="60" width="52" height="212" fill="#7a5c2f" opacity="0.30" rx="12"/>';
+  if(S.diaphoretic&&!S.over) m+='<circle cx="84.5" cy="21" r="1.3" fill="#9adcf0"/><circle cx="56.5" cy="47" r="1.1" fill="#9adcf0"/>';
   marks.innerHTML=m;
   const pool=document.getElementById('bloodpool');
   if(pool){ const r=Math.min(70, Math.sqrt(S.extLoss)*2.1);
@@ -2509,16 +2711,28 @@ function renderVitals(){
       '<div class="vv" style="color:'+(off?'#3a4862':color)+';">'+val+(unit?'<span class="vu">'+unit+'</span>':'')+'</div>'+
       '<div class="vsub">'+sub+'</div></div>');
   }
-  tile('hr','HR', p.leads?Math.round(p.HR):'—','', !p.leads, p.leads?'bpm':'attach leads','#67e08a');
-  let poxV='—', poxU='', poxA='attach ox';
-  if(p.pox){ if(p.SBP<70||p.arrest){ poxV='NO SIG'; poxA='no perfusion at finger'; } else { poxV=Math.round(p.spo2); poxU='%'; poxA='SpO₂'; } }
-  tile('spo2','SpO₂', poxV, poxU, !p.pox, poxA, poxV==='NO SIG'?'#ff5d5d':'#5fd2e8');
-  let bpV='—', bpU='', bpA='attach cuff';
-  if(p.cuff){ if(p.t-p.lastBPt>45){ takeBP(); } bpV=p.lastBP?(p.lastBP.s+'/'+p.lastBP.d):'…'; bpA=Math.round(p.t-p.lastBPt)+'s ago'; }
-  tile('bp','NIBP', bpV, bpU, !p.cuff, bpA, '#ff8d5a');
-  tile('rr','RR', (p.leads||p.pox)?Math.round(p.RR):'—','', !(p.leads||p.pox), '/min', '#d7e0ea');
-  tile('temp','TEMP', p.lastTemp!==null?p.lastTemp.toFixed(1):'—','°', p.lastTemp===null, p.lastTemp!==null?Math.round(p.t-p.lastTempT)+'s ago':'thermometer', '#e8e2d0');
-  tile('avpu','AVPU', p.avpu,'', false, p.avpu==='A'?'alert':p.avpu==='U'?'unresponsive':'altered', p.avpu==='A'?'#67e08a':p.avpu==='U'?'#ff5d5d':'#ffc24d');
+  if(p.bystanderView){
+    // v0.6.5: what a bystander pouch actually has is your own hands and eyes — not a monitor.
+    // Same gating (must still check), but the readout is what you'd genuinely be able to report.
+    const pulseQ = p.arrest?'ABSENT':(p.SBP<58?'very weak':p.HR>120?'fast, hard to count':p.HR<50?'slow':'steady');
+    tile('hr','PULSE', pulseQ,'', false, 'feel the wrist','#67e08a',true);
+    const skinQ = p.temp<35.6?'cool, pale':p.hyper&&p.temp>39.5?'hot, dry':p.diaphoretic?'cool, clammy':'normal';
+    tile('skin','SKIN', skinQ,'', false, 'color & temp to touch','#e8e2d0',true);
+    const breathQ = p.arrest?'NONE':p.RR===0?'NONE':p.RR>28?'fast, shallow':p.RR<10?'slow':'normal, even';
+    tile('rr','BREATHING', breathQ,'', false, 'watch the chest','#d7e0ea',true);
+    tile('avpu','RESPONSIVE', p.avpu==='A'?'Alert':p.avpu==='V'?'Voice only':p.avpu==='P'?'Pain only':'Unresponsive','', false, 'talk to them', p.avpu==='A'?'#67e08a':p.avpu==='U'?'#ff5d5d':'#ffc24d', true);
+  } else {
+    tile('hr','HR', p.leads?Math.round(p.HR):'—','', !p.leads, p.leads?'bpm':'attach leads','#67e08a');
+    let poxV='—', poxU='', poxA='attach ox';
+    if(p.pox){ if(p.SBP<70||p.arrest){ poxV='NO SIG'; poxA='no perfusion at finger'; } else { poxV=Math.round(p.spo2); poxU='%'; poxA='SpO₂'; } }
+    tile('spo2','SpO₂', poxV, poxU, !p.pox, poxA, poxV==='NO SIG'?'#ff5d5d':'#5fd2e8');
+    let bpV='—', bpU='', bpA='attach cuff';
+    if(p.cuff){ if(p.t-p.lastBPt>45){ takeBP(); } bpV=p.lastBP?(p.lastBP.s+'/'+p.lastBP.d):'…'; bpA=Math.round(p.t-p.lastBPt)+'s ago'; }
+    tile('bp','NIBP', bpV, bpU, !p.cuff, bpA, '#ff8d5a');
+    tile('rr','RR', (p.leads||p.pox)?Math.round(p.RR):'—','', !(p.leads||p.pox), '/min', '#d7e0ea');
+    tile('temp','TEMP', p.lastTemp!==null?p.lastTemp.toFixed(1):'—','°', p.lastTemp===null, p.lastTemp!==null?Math.round(p.t-p.lastTempT)+'s ago':'thermometer', '#e8e2d0');
+  }
+  if(!p.bystanderView) tile('avpu','AVPU', p.avpu,'', false, p.avpu==='A'?'alert':p.avpu==='U'?'unresponsive':'altered', p.avpu==='A'?'#67e08a':p.avpu==='U'?'#ff5d5d':'#ffc24d');
   if(p.rhythm!=='sinus'&&p.leads&&!p.arrest) tile('rhythm','RHYTHM', p.rhythm.toUpperCase(),'', false, 'non-sinus', '#ff5d5d', true);
   if(p.arrest) tile('rhythm','RHYTHM', (p.rhythm||'arrest').toUpperCase(),'', false, 'NO PULSE — CPR', '#ff5d5d', true);
   vb.innerHTML='<div class="vgrid">'+T.join('')+'</div>';
@@ -2527,6 +2741,7 @@ function renderDiag(){
   const db=$('diagbtns'); db.innerHTML='';
   DIAG.forEach(d=>{
     if(d.env && !S.env[d.env]) return;
+    if(S.bystanderView && (d.id==='cuff'||d.id==='pox'||d.id==='leads')) return; // no monitor in a bystander pouch
     const b=document.createElement('button'); b.textContent=d.nm;
     if((d.id==='cuff'&&S.cuff)||(d.id==='pox'&&S.pox)||(d.id==='leads'&&S.leads)||(d.id==='light'&&S.flashlight)) b.className='attached';
     b.onclick=()=>{ sfx.ui();
@@ -2537,6 +2752,15 @@ function renderDiag(){
 }
 let bagTab='M';
 const TABS=[['M','M'],['A','A'],['R','R'],['C','C'],['H','H'],['MED','Rx']];
+// v0.6.5 iconography \u2014 one 16px stroke set, currentColor, drawn from the doctrine itself
+const TAB_ICON={
+ M:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 C8 2 3.5 7.2 3.5 10.2 a4.5 4.5 0 0 0 9 0 C12.5 7.2 8 2 8 2 Z"/></svg>',
+ A:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C4 9 5 7.5 5 5.5 a3 3 0 0 1 6 0 C11 8 12 9.5 12 11"/><path d="M8 5.5 v3"/></svg>',
+ R:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 v5"/><path d="M6.5 6 C4 7 3 9 3 11.5 c0 1.5 2.5 1.5 3 0 L6.5 8"/><path d="M9.5 6 C12 7 13 9 13 11.5 c0 1.5 -2.5 1.5 -3 0 L9.5 8"/></svg>',
+ C:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5 h3 l1.5-3 2 6 1.5-4 1 1 h3"/></svg>',
+ H:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 a1.5 1.5 0 0 1 3 0 v6 a3 3 0 1 1 -3 0 Z"/><circle cx="8.5" cy="11.5" r="1"/></svg>',
+ MED:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="11" height="8" rx="2"/><path d="M6 5 V3.5 a1 1 0 0 1 1-1 h2 a1 1 0 0 1 1 1 V5"/><path d="M8 7.5 v3 M6.5 9 h3"/></svg>'
+};
 // apply a bag item, optionally targeted to a specific body region (from a drag-drop)
 function applyBagItem(it, site){
   if(S.over||S.paused) return;
@@ -2599,7 +2823,8 @@ function renderBag(force){
   renderBag._sig=sig;
   const bt=$('bagtabs'); bt.innerHTML='';
   const TAB_COL={M:'#e2555f',A:'#5fd2e8',R:'#67e08a',C:'#e8c364',H:'#7ab8ff',MED:'#b98df0'};
-  TABS.forEach(([k,lbl])=>{ const b=document.createElement('button'); b.textContent=lbl;
+  TABS.forEach(([k,lbl])=>{ const b=document.createElement('button');
+    b.innerHTML=(TAB_ICON[k]||'')+'<span>'+lbl+'</span>'; b.classList.add('tabico');
     const c=TAB_COL[k]||'#7a8aa0'; b.style.borderBottom='2px solid '+c;
     if(bagTab===k){ b.className='sel'; b.style.borderBottomColor=c; b.style.color=c; }
     b.onclick=()=>{ bagTab=k; sfx.ui(); renderBag(); }; bt.appendChild(b); });
@@ -2613,7 +2838,7 @@ function renderBag(force){
     if(it.item && S.bag[it.item]===undefined) return; // not in this tier's bag
     const d=document.createElement('div'); d.className='bagitem';
     const cnt = it.item? (S.bag[it.item]||0): '';
-    d.innerHTML='<div class="nm"><span>'+it.nm+'</span><span class="ct">'+(it.item?('×'+cnt):'')+'</span></div>'+
+    d.innerHTML='<div class="nm"><span>'+it.nm+(it.pro?' <span class="probadge">licensed scope</span>':'')+'</span><span class="ct">'+(it.item?('×'+cnt):'')+'</span></div>'+
       '<div class="ds">'+it.ds+'</div>';
     if(it.item && (S.bag[it.item]||0)<=0 && !['wipe'].includes(it.id)) d.className+=' disabled';
     addDrag(d, it);
@@ -2638,7 +2863,7 @@ function renderCrit(){
     handoffCriteria().forEach(c=>{ const d=document.createElement('div');
       d.className=c.ok?'met':'unmet'; d.textContent=(c.ok?'✓ ':'✗ ')+c.k; cl.appendChild(d); });
   }
-  $('btnEvac').textContent = S.evac? ('EVAC INBOUND — '+Math.ceil(S.evac.eta)+'s') : 'REQUEST EVAC';
+  $('btnEvac').textContent = S.evac? ((S.tier<=2?'HELP INBOUND — ':'EVAC INBOUND — ')+Math.ceil(S.evac.eta)+'s') : (S.tier<=2?'Call 911 / EMS':'REQUEST EVAC');
 }
 // overall acuity: one strong signal derived from the existing physiology flags
 function patientAcuity(){
@@ -2669,6 +2894,10 @@ function renderStatus(){
   if(p.spo2<78&&p.pox) s.push('<span style="color:var(--spo2)">cyanotic</span>');
   else if(p.TBV < p.TBVnorm*0.74) s.push('pale');
   if(p.diaphoretic) s.push('diaphoretic');
+  if(p.ana>0.2) s.push('<span style="color:var(--warn)">hives \u00b7 face and lips swelling</span>');
+  if(p.hyper&&p.temp>39.5) s.push('<span style="color:var(--warn)">skin hot and dry</span>');
+  if(p.od&&p.avpu!=='A') s.push('pinpoint pupils');
+  if(p.drown) s.push('soaked through');
   if(p.RR>(p.rr0||14)*1.5) s.push('breathing fast'); if(p.RR>0&&p.RR<(p.peds?Math.max(8,p.rr0*0.5):8)) s.push('<span style="color:var(--bad)">barely breathing</span>');
   if(p.patency<0.6&&!p.arrest) s.push('<span style="color:var(--warn)">gurgling airway</span>');
   if(p.arrest) s.push('<span style="color:var(--bad)">NO PULSE</span>');
@@ -2840,6 +3069,10 @@ function buildAutopsy(p){
   else if(/airway|aspir|vomit|obstruct/.test(cause)) lesson='An unprotected airway in an unconscious patient is a countdown. Position, suction, adjunct \u2014 before the next intervention, not after.';
   else if(/tension|chest|pneumo|hypox|sat|oxygen|breath/.test(cause)) lesson='SpO\u2082 and blood pressure falling together is tension until proven otherwise. A seal buys nothing if the pressure behind it keeps climbing \u2014 the needle is the answer.';
   else if(/arrest|rhythm|asystole|vf|pulseless/.test(cause)) lesson='Arrest from trauma is usually the end of an untreated cause \u2014 the blood, the chest, the airway. CPR alone cannot out-run a problem you never fixed.';
+  else if(/opioid|overdose|narcot/i.test(cause)) lesson='An opioid overdose is a breathing problem before it is anything else. Ventilate first, naloxone second \u2014 and stay: the antidote wears off before the drug does.';
+  else if(/anaphyla|allerg|laryngeal/i.test(cause)) lesson='Anaphylaxis has one first-line drug and it is not an antihistamine. Early intramuscular epinephrine, patient flat, second dose at five minutes \u2014 hesitation is the fatal pattern.';
+  else if(/drown/i.test(cause)) lesson='A drowning arrest is hypoxic. The 2024 guidance is explicit: rescue breaths with compressions \u2014 hands-only CPR circulates blood that carries nothing.';
+  else if(/heat stroke|hyperther|cooked/i.test(cause)) lesson='Heat stroke is treated where they fall: cool first, transport second. Every minute above 40.5\u00b0 is organ damage \u2014 and stop near 38.5\u00b0 before you overshoot.';
   else if(/cold|hypotherm|coagul|acid/.test(cause)) lesson='The lethal triad is silent until it is not. The blanket is not comfort care; cold blood will not clot.';
   else lesson='Trace the chain back from the moment it ended \u2014 the fatal decision is almost always earlier and quieter than the moment of death.';
   let rows='';
@@ -2875,6 +3108,7 @@ function showAAR(){
   if(p.marchPrompt) modeBits.push('MARCH-PROMPT');
   if(p.hardcore) modeBits.push('ASSESSMENT · 2×');
   $('aarSub').innerHTML=(p.lesson? 'LESSON '+p.lesson.n+' \u2014 '+p.lesson.title : p.T.chip)+' \u00b7 '+p.tpl.moi+' \u00b7 '+fmtT(p.t)+' elapsed'+(p.assessment===false&&!p.lesson?' \u00b7 DRILL (unrated practice)':'')+(modeBits.length?' \u00b7 <b style="color:#f0c59a;">'+modeBits.join(' \u00b7 ')+'</b>':'')+(p.blind?' <span class="note">(mechanism revealed at debrief)</span>':'');
+  const rf=$('aarReflect'); if(rf) rf.value='';
   const pills=$('aarPills'); pills.innerHTML='';
   [['Time on patient',fmtT(p.t)],['Sequencing errors',p.seqErrors.length],['Saline given',p.salineGiven+' mL'],
    ['Arrests',countArrests()],['Final temp',p.temp.toFixed(1)+'°C']].forEach(([k,v])=>{
@@ -2942,7 +3176,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.5.5.4 (field-test alpha) · training simulation, not a clinical record');
+  L.push('Build v0.6.5 (field-test alpha) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -3052,10 +3286,16 @@ function startGame(tier, cfg, opts){
   } else {
     $('tb-moi').textContent='MOI: '+S.tpl.moi;
   }
+  // v0.6.5: scene safety as a practiced beat, not narration — bystander-tier only, never blocks the clock
+  const ssEl=$('scenesafe');
+  if(ssEl){ if(S.tier===1 && !S.lesson){ ssEl.classList.add('show'); } else { ssEl.classList.remove('show'); } }
   $('game-grid').classList.toggle('hc', !!S.hardcore);
   $('logbox').innerHTML='';
   buildBody(); wireBody();
   phase='game'; show('scr-game');
+  // v0.6.5 prebrief: before the very first patient ever, set expectations once (INACSL-style)
+  if(!META.prebrief){ META.prebrief=true; metaSave(); S.paused=true;
+    gameConfirm('<b>Before your first patient</b><br><br>Three things to know.<br><br><b>This is practice.</b> Patients here can die \u2014 that is the simulator doing its job. Every loss is a lesson with a rewind button, not a verdict on you.<br><br><b>Time is compressed.</b> Minutes of real physiology pass in seconds, so vitals move faster than real life. Do not let the speed rattle you.<br><br><b>Screens don\u2019t teach hands.</b> How tight a tourniquet really gets, how hard compressions push \u2014 that lives in a hands-on course. This trainer exists to make that course stick.','Begin').then(()=>{ if(S) S.paused=false; }); }
   // v0.5.3.1: first time a player reaches the treatment screen, walk them through it once
   if(typeof META==='object' && META && !META.hudSeen){
     setTimeout(()=>{ try{ if(phase==='game' && S && !S.over) openHudGuide(); }catch(e){} }, 650);
@@ -3124,7 +3364,7 @@ const evAt=(s,sub)=>{const e=s.events.find(e=>e.msg.includes(sub));return e?e.t:
 const CAMPAIGN=[
  {n:1,title:'The Primary Survey',org:'IFRC International First Aid Guidelines · Red Cross / St John "DR-ABC"',
   W:0.8,fb:'guide',cls:'g',tierEq:1,kit:'Bystander pouch',
-  brief:'<p>Every curriculum on Earth opens the same way: <b>Danger — Response — Airway — Breathing — Circulation</b> (you may know it as DRABC or DRSABCD). The scene is safe; your survey starts with <b>Response</b>: talk to them. A patient who answers has just certified their own airway and breathing — that is a diagnostic, free of charge. Then find the bleeding: <b>expose the wound</b> (you treat what you can see), put <b>direct pressure</b> on it, and convert that pressure to a <b>dressing</b> so your hands come back.</p>',
+  brief:'<p>Every first-aid course starts the same way: <b>Danger \u2014 Response \u2014 Airway \u2014 Breathing \u2014 Circulation</b>. First, check the scene is safe \u2014 you can\u2019t help anyone if you get hurt too. Then <b>talk to them</b>. If they answer you, that tells you a lot for free: their airway is open and they are breathing. Next, find the bleeding. <b>Cut or move clothing away</b> so you can see the wound \u2014 you can only treat what you can see. Press on it, <b>hard, with both hands</b>. Then swap your hands for a <b>dressing</b> tied firmly in place, so your hands are free for the next problem.</p>',
   cfg:{moi:'Kitchen accident — deep forearm laceration',injuries:['venForearm'],vol:4900,temp:36.6,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.5,
    bag:{shears:1,dressing:2,hemo:1,blanket:1}},
   goals:[
@@ -3267,6 +3507,51 @@ const CAMPAIGN=[
    {txt:'Chest managed — no tension at handoff',ok:s=>s.tensionP<0.3},
    {txt:'TXA through the line',ok:s=>s.txa},
    {txt:'Alive at handoff',ok:s=>!s.arrest},
+  ]},
+ // ---- v0.6: Everyday Medical Emergencies (the high-frequency, non-trauma calls a modern bystander/lifeguard faces) ----
+ {n:14,title:'The Opioid Emergency',org:'Red Cross · SAMHSA · Ontario take-home naloxone',
+  W:1.3,fb:'guide',cls:'g',tierEq:1,kit:'Naloxone + barrier',
+  brief:'<p>The overdose that defines this decade. An opioid overdose kills by <b>stopping the breathing</b> \u2014 the person goes quiet, shallow, then still, while the heart keeps going for a while on the oxygen that\u2019s left. So the order matters: <b>get air in first</b>. Rescue breaths (one every 5 seconds) or a BVM buy the brain time; <b>naloxone</b> reverses the drug. The catch nobody expects: naloxone <b>wears off before the opioid does</b> \u2014 often in 30\u201390 minutes \u2014 so they can sink again. You dose, you ventilate, you stay, and you dose again if they slide. Call for help early; this is not a one-and-done \u2014 in the real world you stay with them for <b>hours</b>, not minutes. Two more things the real call needs: in Canada, the <b>Good Samaritan Drug Overdose Act</b> protects you and the patient from simple-possession charges when you call 911 \u2014 the law wants you to make that call. And people waking from naloxone often <b>vomit</b>: if they\u2019re breathing but not awake, put them in the <b>recovery position</b> so they don\u2019t choke.</p>',
+  cfg:{moi:'Unresponsive, shallow gasps \u2014 pinpoint pupils, a capped syringe nearby',injuries:['odResp'],vol:4950,temp:36.3,od:true,opioid:0.85,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+   bag:{naloxone:2,bvm:1,shears:1,blanket:1}},
+  goals:[
+   {txt:'Supported breathing (rescue breaths / BVM), not compressions-only',ok:s=>evHas(s,'Rescue breaths')||evHas(s,'BVM')},
+   {txt:'Naloxone administered',ok:s=>evHas(s,'Naloxone in')},
+   {txt:'Stayed for the wear-off — second dose or sustained ventilation',ok:s=>s.epiDoses>=0 && (s.naloxT>0 || evHas(s,'wore off') || s.bvmActive || s.breathsActive)},
+   {txt:'Breathing on their own at handoff (RR \u2265 10)',ok:s=>!s.arrest && s.RR>=10},
+  ]},
+ {n:15,title:'Anaphylaxis — The Auto-Injector',org:'Food Allergy Canada · AAAAI · ASCIA action plan',
+  W:1.4,fb:'guide',cls:'g',tierEq:1,kit:'Epinephrine auto-injector',
+  brief:'<p>Minutes, not hours. A severe allergic reaction swells the airway shut and drops the blood pressure at the same time \u2014 two killers on one clock. There is exactly one first-line answer, and it is not an antihistamine: <b>intramuscular epinephrine</b>, auto-injector into the <b>mid-outer thigh</b>. Give it early; hesitation is what the fatal cases have in common. Then <b>lie them flat</b> (raise the legs) \u2014 standing an anaphylactic patient up has caused arrest by dropping an already-empty heart. If they\u2019re no better <b>5 minutes</b> later, that\u2019s what the second dose is for. Adjuncts don\u2019t thread a swollen larynx; only the epi opens it.</p>',
+  cfg:{moi:'Minutes after eating \u2014 lip and tongue swelling, wheeze, hives, faint',injuries:['anaphylaxis'],vol:4900,temp:36.7,ana:0.55,anaProg:1.1,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.2,
+   bag:{epipen:2,bvm:1,shears:1,blanket:1}},
+  goals:[
+   {txt:'Epinephrine auto-injector given',ok:s=>evHas(s,'Epinephrine in the thigh')},
+   {txt:'Reaction reversed — airway opened (swelling controlled)',ok:s=>s.ana<0.2},
+   {txt:'Conscious and breathing at handoff',ok:s=>!s.arrest && s.avpu!=='U' && s.RR>=10},
+   {txt:'No fatal delay — reversed before collapse',ok:s=>!s.everArrest},
+  ]},
+ {n:16,title:'Drowning — Air First',org:'2024 AHA/AAP Focused Update on Resuscitation Following Drowning',
+  W:1.8,fb:'pause',cls:'y',tierEq:2,kit:'BVM + barrier',
+  brief:'<p>The 2024 guidelines rewrote this one, and it matters: a drowning arrest is a <b>hypoxic</b> arrest, not a cardiac one. The heart stopped because it ran out of oxygen \u2014 so compression-only CPR, the right call for a collapsed adult, is the <b>wrong</b> call here. You start with <b>ventilation</b>: rescue breaths, then breaths <i>with</i> compressions. Get air in and the heart often follows. Cool detail from the science \u2014 <b>AED-first is out</b> for drowning; oxygen and compressions beat shocking a hypoxic heart. Pull them out, get breaths going immediately, and keep them warm \u2014 wet and cold is the next problem.</p>',
+  cfg:{moi:'Pulled from the water \u2014 unresponsive, not breathing, blue',injuries:['drowning'],vol:4850,temp:34.6,drown:true,spo2:48,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+   bag:{bvm:1,shears:1,blanket:1,heat:1}},
+  goals:[
+   {txt:'Ventilated — rescue breaths / BVM (not hands-only)',ok:s=>evHas(s,'Rescue breaths')||evHas(s,'BVM')},
+   {txt:'Oxygenation restored (SpO\u2082 back above 90)',ok:s=>s.spo2>90},
+   {txt:'Spontaneous breathing or ROSC achieved',ok:s=>!s.apnea && !s.arrest},
+   {txt:'Rewarming started — cold addressed',ok:s=>s.blanket||s.heatpacks},
+  ]},
+ {n:17,title:'Heat Stroke — Cool First',org:'NATA / NAEMSP consensus · Korey Stringer Institute',
+  W:2.0,fb:'pause',cls:'y',tierEq:2,kit:'Cooling + fluids',
+  brief:'<p>A climate-era emergency, and the one where instinct fails people. Exertional heat stroke is a <b>core temperature over 40.5\u00b0C with the brain going offline</b> \u2014 confused, staggering, collapsing. The organs are cooking in real time, so the rule is blunt: <b>cool first, transport second</b>. Aggressive whole-body cooling \u2014 water immersion or continuous dousing \u2014 is the treatment, and every minute above 40.5\u00b0 does damage. The mistake that kills is loading them in an ambulance and driving; the mistake that hurts is the opposite overshoot \u2014 <b>stop cooling near 38.5\u00b0</b>, or you drive them straight into hypothermia. Cool hard, then stop on time.</p>',
+  cfg:{moi:'Down at a summer race \u2014 hot, dry skin, confused, staggering',injuries:['heatStroke'],vol:4600,temp:41.4,heat:true,heatGain:0.0045,gag:false,skullFx:false,spineRisk:false,pain:0.2,
+   bag:{cooldouse:1,iv:2,saline:3,blanket:1,shears:1,nrb:1}},
+  goals:[
+   {txt:'Active cooling started (cool first, transport second)',ok:s=>evHas(s,'Cooling')||s.coolingActive},
+   {txt:'Core brought down below 39\u00b0C',ok:s=>s.temp<39},
+   {txt:'Did not overshoot into hypothermia (stopped ≥ 37\u00b0C)',ok:s=>s.temp>=37},
+   {txt:'Mental status recovering at handoff',ok:s=>!s.arrest && (s.avpu==='A'||s.avpu==='V')},
   ]},
 ];
 
@@ -3419,8 +3704,8 @@ function openStats(){
       : (x.m[0]==='L'?'Lesson '+x.m.slice(1):'Free \u00b7 '+['','GRN','YLW','RED','BLK'][+x.m.slice(1)]);
     const d=document.createElement('div'); d.className='runrow';
     d.innerHTML='<span class="mono" style="color:var(--dim);">'+when+'</span>'+
-      '<span'+(x.rated?'':' style="color:#6a7a90;"')+'>'+mode+(x.rated?'':' \u00b7 unrated')+'</span>'+
-      '<span style="color:#8a9ab0;">'+esc(x.moi)+'</span>'+
+      '<span'+(x.rated?'':' style="color:var(--dim);"')+'>'+mode+(x.rated?'':' \u00b7 unrated')+'</span>'+
+      '<span style="color:var(--dim);">'+esc(x.moi)+'</span>'+
       '<span class="'+outCls+'">'+outTxt+'</span>'+
       '<span class="mono">'+x.sc+'</span>'+
       '<span class="mono"'+(typeof x.thc==='number'&&x.thc<=60?' style="color:#9fe6b4;"':'')+'>'+(typeof x.thc==='number'?fmtT(x.thc):'\u2014')+'</span>';
@@ -3552,8 +3837,9 @@ async function importProfileFile(file){
 /* ============================================================
    WIRING & MAIN LOOP
    ============================================================ */
+$('discLink').onclick=(e)=>{ e.preventDefault(); openCodex('disc'); };
 $('btnEnter').onclick=()=>{ aInit(); sfx.ui(); phase='lobby'; renderLobby(); show('scr-lobby');
-  // v0.5.5.4: first time through the door, walk them around the menu once
+  // v0.6: first time through the door, walk them around the menu once
   if(typeof META==='object' && META && !META.lobbySeen){
     setTimeout(()=>{ try{ if(phase==='lobby') openLobbyGuide(); }catch(e){} }, 480);
   }
@@ -3563,7 +3849,8 @@ if($('opId')){
   $('opId').addEventListener('input',()=>{ META.opId=$('opId').value.slice(0,40); metaSave(); });
 }
 if($('btnCopyRec')){
-  $('btnCopyRec').onclick=()=>{ const txt=$('srBox').textContent||'';
+  $('btnCopyRec').onclick=()=>{ let txt=$('srBox').textContent||'';
+    const rf=$('aarReflect'); if(rf&&rf.value.trim()) txt+='\nREFLECTION: '+rf.value.trim();
     const done=()=>{ const b=$('btnCopyRec'); const o=b.textContent; b.textContent='Copied'; setTimeout(()=>b.textContent=o,1400); sfx.ok(); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,()=>{ fallbackCopy(txt); done(); }); }
     else { fallbackCopy(txt); done(); } };
@@ -3593,14 +3880,14 @@ const HG_STEPS=[
   {el:'rightpanel',t:'Your kit',        d:'Your treatments, sorted by <b>MARCH</b>. Tap a tool to use it, or drag it onto a wound to target. The <b>How to read your kit</b> tutorial covers this menu in detail.'},
   {el:'channelbox',t:'The action bar',  d:'A timed action in progress \u2014 packing a wound, starting a line. <b>Tap anywhere to abort</b> it if you change your mind.'},
   {el:'critlist',  t:'Handoff criteria',d:'The <b>MARCH checklist</b> for a patient ready to travel \u2014 met items turn green. Shown as prompts, or hidden, depending on the options you picked.'},
-  {el:'btnEvac',   t:'Call for evac',   d:'When they are stable enough to move, request transport. The goal was never to cure them here \u2014 only to <b>keep them alive to handoff</b>.'},
+  {el:'btnEvac',   t:'Call for help',    d:'Call this <b>early</b> — real doctrine says call first, then treat while help travels. Calling never ends the scenario by itself; you keep working until they physically arrive. The goal was never to cure them here — only to <b>keep them alive to handoff</b>.'},
 ];
-// v0.5.5.4: main-menu (lobby) tour — runs once after the intro, replayable from "? Tour the menu"
+// v0.6: main-menu (lobby) tour — runs once after the intro, replayable from "? Tour the menu"
 const LG_STEPS=[
   {el:'rankstrip', t:'Your standing',      d:'Everything you do here feeds one read: your <b>readiness</b>. This strip is your current standing and the skills you\u2019ve drilled. It climbs as you train \u2014 and quietly decays where you go silent, so it reflects what you can do <i>now</i>.'},
-  {el:'lessonGrid',t:'Start with the campaign', d:'Thirteen lessons, ordered the way the real curricula are: <b>bystander first aid \u2192 Stop the Bleed \u2192 the TCCC tiers</b>. Each one briefs you, then grades you. If you\u2019re new, walk these in order \u2014 they build on each other.'},
+  {el:'lessonGrid',t:'Start with the campaign', d:'Seventeen lessons: the trauma ladder plus everyday medical emergencies (overdose, anaphylaxis, drowning, heat stroke). Ordered the way the real curricula are: <b>bystander first aid \u2192 Stop the Bleed \u2192 the TCCC tiers</b>. Each one briefs you, then grades you. If you\u2019re new, walk these in order \u2014 they build on each other.'},
   {el:'tierCards', t:'Free play',           d:'Once you\u2019ve unlocked a tier, drill it here as much as you like \u2014 <b>unrated practice</b>, with a rewindable timeline in the after-action review so you can see exactly where a run turned.'},
-  {el:'optsPanel', t:'Scenario options',    d:'Modifiers for your next drill or check-ride: a <b>pediatric</b> patient, going in <b>blind</b>, hiding the MARCH checklist, or full <b>Assessment</b> \u2014 monitor and patient only. They don\u2019t touch the scripted lessons.'},
+  {el:'optsPanel', t:'Scenario options',    d:'Two toggles \u2014 <b>pediatric</b> patient and going in <b>blind</b> \u2014 plus a <b>Guidance</b> ladder: from the full MARCH checklist down to <b>Assessment</b>, the rated check-ride that counts double. None of it touches the scripted lessons.'},
   {el:'trainRow',  t:'Rated check-ride',    d:'Flip this on to make a free-play run <b>count</b>: it credits your mastery profile, and clearing the next locked tier (score \u2265 70) unlocks it. Leave it off to just practise.'},
   {el:'mciLobbyCard',t:'The capstone \u2014 triage', d:'When you can run one patient cold, take on many. <b>Mass-casualty triage</b> is about <i>sorting</i> with START/SALT, not treating \u2014 the discipline that decides who gets the first hands. The hardest thing here.'},
   {el:'btnKitTut', t:'Reference, any time',  d:'Not sure what a tool does? <b>How to read your kit</b> walks the treatment menu. Beside it, <b>Profile &amp; History</b> is your record, and <b>the Codex</b> is the doctrine library \u2014 all here whenever you need them.'},
@@ -3657,20 +3944,33 @@ $('btnCodexX').onclick=()=>{ sfx.ui(); closeCodex(); };
 $('btnExport').onclick=()=>{ sfx.ui(); downloadProfile(); };
 $('btnImport').onclick=()=>{ sfx.ui(); $('fileImport').click(); };
 // v0.5.0: scenario-option toggles — reflect checked state on the card
-[['optPeds','optPedsCard'],['optBlind','optBlindCard'],['optHideMarch','optMarchCard'],['optMarchPrompt','optMarchPromptCard'],['optHardcore','optHardcoreCard']].forEach(([cb,card])=>{
+[['optPeds','optPedsCard'],['optBlind','optBlindCard']].forEach(([cb,card])=>{
   const c=$(cb), k=$(card); if(!c||!k) return;
   const sync=()=>{ k.classList.toggle('on',c.checked); };
   c.addEventListener('change',()=>{ sfx.ui(); sync(); }); sync();
 });
-// the three MARCH scaffold levels are mutually exclusive: full ✓/✗ (none) · steps-only · hidden (and hardcore forces hidden)
-(function(){
-  const hide=$('optHideMarch'), prompt=$('optMarchPrompt'), hard=$('optHardcore');
-  function refresh(){ [['optHideMarch','optMarchCard'],['optMarchPrompt','optMarchPromptCard'],['optHardcore','optHardcoreCard']]
-    .forEach(([cb,card])=>{ const e=$(cb),k=$(card); if(e&&k)k.classList.toggle('on',e.checked); }); }
-  if(hide) hide.addEventListener('change',()=>{ if(hide.checked&&prompt)prompt.checked=false; refresh(); });
-  if(prompt) prompt.addEventListener('change',()=>{ if(prompt.checked){ if(hide)hide.checked=false; if(hard)hard.checked=false; } refresh(); });
-  if(hard) hard.addEventListener('change',()=>{ if(hard.checked&&prompt)prompt.checked=false; refresh(); });
+// v0.6.5: the three scaffold checkboxes were one axis wearing three costumes.
+// One Guidance ladder now drives them; the hidden inputs keep the engine reader unchanged.
+const GUIDE_LEVELS=[
+ {t:'Full',        note:'MARCH checklist with live status — the steps, and whether each is met. Training wheels: use them, then shed them.'},
+ {t:'Steps only',  note:'The checklist names the MARCH steps but hides their status — a memory prompt, not an answer key. You judge what\u2019s done.'},
+ {t:'No checklist',note:'No MARCH panel at all. Narration and vitals stay; the sequence lives in your head now.'},
+ {t:'Assessment',  note:'The rated check-ride. No mechanism, no narration, no status read-out, no checklist — monitor, patient, kit, evac. Counts <b>double</b> — toward your readiness, and against it.'}
+];
+function setGuidance(g){
+  const P=$('optMarchPrompt'), H=$('optHideMarch'), A=$('optHardcore');
+  if(P) P.checked=(g===1); if(H) H.checked=(g===2); if(A) A.checked=(g===3);
+  const seg=$('guideSeg');
+  if(seg&&seg.querySelectorAll) seg.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.g===g));
+  const n=$('guideNote'); if(n) n.innerHTML=GUIDE_LEVELS[g].note;
+}
+(function(){ const seg=$('guideSeg');
+  if(seg&&seg.querySelectorAll) seg.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ sfx.ui(); setGuidance(+b.dataset.g); }; });
+  setGuidance(0);
 })();
+$('btnSceneSafe').onclick=()=>{ if(!S||S.sceneChecked) return; S.sceneChecked=true; sfx.ui();
+  logEv('act','Scene checked \u2014 no traffic, no fire, no crowd threat. Safe to approach.','good');
+  $('scenesafe').classList.remove('show'); };
 $('fileImport').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) importProfileFile(f); };
 $('btnWipe').onclick=async()=>{ sfx.ui();
   const ok=await gameConfirm('<b>Reset everything?</b><br><br>Your mastery profile, run history, campaign progress and tier unlocks all go back to zero. Export first if you want a backup.','Reset it all');
@@ -3787,6 +4087,9 @@ const CMD_SYN=[
   {kind:'bag', id:'nitro',   ph:['nitroglycerin','nitro','gtn']},
   {kind:'bag', id:'glucose', ph:['oral glucose','give sugar','glucose gel']},
   {kind:'bag', id:'blanket', ph:['blanket','keep them warm','keep warm','cover them','warm them','prevent heat loss','wrap them up']},
+  {kind:'bag', id:'breaths', ph:['rescue breaths','rescue breathing','mouth to mouth','breathe for them','give breaths','pocket mask','ventilations']},
+  {kind:'bag', id:'epipen',  ph:['epipen','epi pen','auto injector','auto-injector','epinephrine autoinjector','allergy pen','adrenaline pen']},
+  {kind:'bag', id:'cooldouse',ph:['cool them','cooling','douse','cold water','pour water','immerse','ice water','cool them down']},
   {kind:'bag', id:'heat',    ph:['heat packs','heat pack','warm packs','active warming']},
   {kind:'bag', id:'splint',  ph:['splint','splint the leg','splint the arm','immobilize','sam splint']},
   {kind:'bag', id:'cpr',     ph:['cpr','compressions','chest compressions','start cpr','do cpr','pump the chest']},
@@ -3858,10 +4161,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   applyTheme();
   if($('opId') && META.opId) $('opId').value=META.opId;
   renderLobby();
-  // v0.5.3: first-time players get the kit tutorial once; it's always available from the lobby afterward
-  if(typeof META==='object' && META && !META.tutSeen && (!META.history || META.history.length===0)){
-    setTimeout(()=>{ try{ openKitTutorial(); }catch(e){} }, 450);
-  }
+  // v0.6.5: the kit tutorial no longer pops on launch \u2014 it lives behind the lobby's \u201cHow to read your kit\u201d button.
   requestAnimationFrame(frame);
 })();
 
