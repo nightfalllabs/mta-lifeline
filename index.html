@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>MTA: LifeLine v0.6.5 — First Aid Response Trainer</title>
+<title>MTA: LifeLine v0.7.0 — First Aid Response Trainer</title>
 <style>
 :root{
   /* ---- core surface system (5 tokens) — deep slate, Mini-Motorways "night" ---- */
@@ -294,7 +294,7 @@ h2{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim
 #aarReflect{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-xs);
   color:var(--txt);font-family:inherit;font-size:var(--fs-xs);padding:8px 10px;resize:vertical;}
 
-/* ============ TITLE HERO (v0.6.5) ============ */
+/* ============ TITLE HERO (v0.6.6) ============ */
 .hero-brand{display:flex;flex-direction:column;align-items:center;gap:6px;}
 .overline{font-size:var(--fs-2xs);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);}
 .wordmark{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:650;letter-spacing:-.015em;line-height:1.05;}
@@ -659,6 +659,13 @@ details.adv>summary::-webkit-details-marker{display:none;}
 details.adv>summary::before{content:'\25B8 ';color:var(--ok);}
 details.adv[open]>summary::before{content:'\25BE ';}
 details.adv .adv-body{padding:4px 14px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+details.adv .adv-sub{padding:10px 14px 0;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);
+  border-top:1px solid var(--line);margin-top:2px;}
+details.adv .adv-note{padding:4px 14px 0;font-size:.78rem;color:var(--dim);line-height:1.45;max-width:640px;}
+details.adv .feedback-box{margin:6px 14px 14px;padding:11px 14px;border:1px dashed var(--line);border-radius:9px;
+  background:var(--bg);font-size:.82rem;color:var(--dim);line-height:1.5;}
+details.adv .feedback-box a{color:var(--ac);text-decoration:none;font-weight:600;}
+details.adv .feedback-box a:hover{text-decoration:underline;}
 .theme-toggle-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
 .theme-toggle-row .ttl{font-size:.8rem;color:var(--dim);}
 .intro-theme{position:absolute;top:16px;right:16px;width:auto;max-width:180px;margin:0;z-index:6;box-shadow:var(--shadow-sm);}
@@ -788,10 +795,10 @@ body.light .optcard.on .optt{ color:#27613f; }
         <path class="pulsepath" d="M2,20 H96 l7,-5 7,9 9,-26 9,30 7,-13 5,5 H338"
               fill="none" stroke="var(--hr)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div class="tagline">Training Aid for stabilizing a casuality until emergency services arrive.</div>
+      <div class="tagline">Learn to make the right call in the worst ten minutes of someone’s day.</div>
     </div>
     <button class="primary hero-cta" id="btnEnter">Start training</button>
-    <div class="hero-note">Free · works offline</div>
+    <div class="hero-note">Free · works offline · nothing leaves this file</div>
     <div class="disc disc-min"><b>Training aid — not a medical device</b>, and not a substitute for a certified
       hands-on course. <a href="#" id="discLink">Read the full disclaimer</a></div>
     <details class="instr">
@@ -802,7 +809,7 @@ body.light .optcard.on .optt{ color:#27613f; }
       <div class="idrow"><label for="opId">Operator / cohort ID <span>(optional)</span></label>
         <input type="text" id="opId" maxlength="40" placeholder="e.g. EMR-101 · Cohort B · trainee 14" autocomplete="off"></div>
     </details>
-    <div class="hero-foot">v0.6.5 · field-test build · best on desktop · audio on</div>
+    <div class="hero-foot">v0.7.0 · field-test build · best on desktop · audio on</div>
   </div>
 </div>
 
@@ -813,7 +820,7 @@ body.light .optcard.on .optt{ color:#27613f; }
     <div class="note">One patient. One algorithm. The clock only moves as fast as they're dying.</div>
     <div id="rankstrip"></div>
     <h2 class="secthead">CAMPAIGN — THE COMPETENCY LADDER</h2>
-    <div class="note" style="max-width:760px;text-align:center;">Seventeen lessons — the trauma ladder (IFRC first aid → Stop the Bleed → TCCC tiers) plus the everyday medical emergencies a modern responder actually faces: overdose, anaphylaxis, drowning, heat stroke. Each lesson briefs you, then grades you. Your first pass credits your mastery profile and can unlock the matching free-play tier.</div>
+    <div class="note" style="max-width:760px;text-align:center;">Eighteen lessons — the trauma ladder (IFRC first aid → Stop the Bleed → TCCC tiers) plus the everyday medical emergencies a modern responder actually faces: overdose, anaphylaxis, drowning, heat stroke, choking. Each lesson briefs you, then grades you. Your first pass credits your mastery profile and can unlock the matching free-play tier.</div>
     <div id="campNext"></div>
     <div id="lessonGrid"></div>
     <h2 class="secthead">FREE PLAY — DRILL &amp; CHECK-RIDE</h2>
@@ -871,6 +878,15 @@ body.light .optcard.on .optt{ color:#27613f; }
         <button id="btnWipe" class="danger" title="Erase your mastery profile, run history, campaign progress and tier unlocks">Reset Everything</button>
         <input type="file" id="fileImport" accept=".json,application/json" style="display:none;">
       </div>
+      <div class="adv-sub">Instructor scenarios</div>
+      <div class="adv-note">Author a case locally, hand the file to a class. Import runs it as an unrated drill — it never touches a student's mastery profile.</div>
+      <div class="adv-body">
+        <button id="btnScenTemplate" title="Download an editable scenario template">Get scenario template</button>
+        <button id="btnScenImport" title="Load and run an instructor scenario file">Import &amp; run scenario</button>
+        <input type="file" id="fileScenImport" accept=".json,application/json" style="display:none;">
+      </div>
+      <div class="adv-sub">Improve this project</div>
+      <div class="feedback-box">Any points to improve this project please send to <a href="mailto:nightfalllabs@gmail.com">nightfalllabs@gmail.com</a></div>
     </details>
     <div class="theme-toggle-row" id="themeRow">
       <span class="ttl">Look:</span>
@@ -992,8 +1008,8 @@ body.light .optcard.on .optt{ color:#27613f; }
       <h1 style="font-size:1.2rem;">SERVICE RECORD</h1>
       <div class="note" style="margin:4px 0 12px;">Every run, every save, every patient lost. Readiness is a snapshot of what you can do <i>right now</i> — it decays when a skill goes undrilled, and it does not equate to real-world qualification or the feel of holding pressure on a real wound.</div>
       <div id="statsRank"></div>
-      <h2 style="margin-top:16px;">Readiness Board</h2>
-      <div class="note" style="margin:2px 0 8px;">What you can be trusted to do <i>right now</i>, domain by domain. The <b>band</b> is your demonstrated capability; <b>currency</b> is whether the reps are recent enough to still count. A skill drops a band and flags as lapsing when it rusts — capability and currency are not the same thing.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;"><h2 style="margin:0;">Readiness Board</h2><div class="gseg" id="gradeSeg"><button type="button" data-v="civ">Civilian</button><button type="button" data-v="tac">MARCH</button></div></div>
+      <div class="note" style="margin:2px 0 8px;">What you can be trusted to do <i>right now</i>, domain by domain. The <b>band</b> is your demonstrated capability; <b>currency</b> is whether the reps are recent enough to still count. A skill drops a band and flags as lapsing when it rusts — capability and currency are not the same thing. This board measures <b>screen-based decision readiness</b>; hands-on skills still require hands-on verification by an instructor.</div>
       <div id="drillCard" class="drillcard"></div>
       <div id="statsMastery" class="board"></div>
       <div class="entkey" id="entKey"></div>
@@ -1214,14 +1230,30 @@ const sfx={ ui:()=>blip(820,.05,'sine',.05,640), ok:()=>blip(520,.12,'sine',.07,
    disuse, and gates tiers; drills are unrated practice.
    ============================================================ */
 const DOMAINS=[
- {k:'hem', L:'M', label:'Hemorrhage',     col:'#e2555f'},
- {k:'air', L:'A', label:'Airway',         col:'#5fd2e8'},
- {k:'resp',L:'R', label:'Respiration',    col:'#67e08a'},
- {k:'circ',L:'C', label:'Circulation',    col:'#e8c364'},
- {k:'hypo',L:'H', label:'Hypothermia',    col:'#7ab8ff'},
- {k:'arr', L:'+', label:'Cardiac Arrest', col:'#b98df0'},
+ {k:'hem', L:'M', label:'Hemorrhage',     civ:'Severe Bleeding',      col:'#e2555f'},
+ {k:'air', L:'A', label:'Airway',         civ:'Airway',               col:'#5fd2e8'},
+ {k:'resp',L:'R', label:'Respiration',    civ:'Breathing',            col:'#67e08a'},
+ {k:'circ',L:'C', label:'Circulation',    civ:'Circulation & Shock',  col:'#e8c364'},
+ {k:'hypo',L:'H', label:'Hypothermia',    civ:'Heat & Cold',          col:'#7ab8ff'},
+ {k:'arr', L:'+', label:'Cardiac Arrest', civ:'CPR & Cardiac Arrest', col:'#b98df0'},
 ];
 const DOM_BY_K={}; DOMAINS.forEach(d=>DOM_BY_K[d.k]=d);
+// v0.6.6: two label packs over one dataset. Civilian (default) speaks Stop-the-Bleed / ABC / CPR;
+// MARCH is the tactical pack. Same domains, same numbers \u2014 the toggle changes language, never data.
+function domLabel(d){ return (META&&META.gradeView==='tac')? d.label : (d.civ||d.label); }
+// evidence-log sanitizer (import path): fixed domain keys, capped, field whitelist
+function sanitizeRepLog(src){
+  const out={}; if(!src||typeof src!=='object') return out;
+  const strip=v=>String(v==null?'':v).replace(/[<>&"']/g,'').slice(0,60);
+  DOMAINS.forEach(d=>{ const a=src[d.k];
+    if(Array.isArray(a)) out[d.k]=a.slice(0,6).map(e=>({
+      t:Math.max(0,Math.round(+ (e&&e.t)||0)),
+      s:strip(e&&e.s),
+      m:(['lesson','assessment','check-ride'].indexOf(e&&e.m)>=0)?e.m:'lesson',
+      sc:clamp(Math.round(+(e&&e.sc)||0),0,100),
+      o:strip(e&&e.o).slice(0,12) })); });
+  return out;
+}
 // Standing is DERIVED from the mastery profile (mean of all six,
 // so the top title genuinely requires breadth across MARCH+arrest).
 const STANDINGS=[
@@ -1270,20 +1302,28 @@ function domainPerf(){
       else if(S.hadExtHem) b-=0.3; // never controlled
       s=clamp(b,0,1); } P.hem={rel,score:s}; }
   // A — airway
-  { const rel=S.everUnconscious||inj.some(j=>j.airwayBlood); let s=0;
-    if(rel){ let b=ok('airway patent'); b=(b==null?1:b)-0.3*errN(['opaGag','npaSkull']); s=clamp(b,0,1); }
+  { const rel=S.everUnconscious||inj.some(j=>j.airwayBlood)||S.hadAna||S.hadFbao; let s=0;
+    if(rel){ let b=ok('airway patent'); b=(b==null?1:b)-0.3*errN(['opaGag','npaSkull','thrustsNoInd']);
+      if(S.hadAna){ if(S.ana>0.25) b-=0.5; if(!S.epiDoses) b-=0.3; } // v0.6.6: the swelling only loses to epinephrine
+      if(S.hadFbao){ if(S.fbao>0.15) b-=0.6; if(S.spo2<90) b-=0.2; } // v0.7: the object out and the sats back is the standard
+      s=clamp(b,0,1); }
     P.air={rel,score:s}; }
   // R — respiration
-  { const rel=inj.some(j=>j.chest); let s=0;
-    if(rel){ let b=ok('no tension'); b=(b==null?1:b)-0.2*errN(['decompNoInd']); s=clamp(b,0,1); }
+  { const rel=inj.some(j=>j.chest)||S.od||S.drown; let s=0;
+    if(rel){ let b=ok('no tension'); b=(b==null?1:b)-0.2*errN(['decompNoInd']);
+      if(S.od||S.drown){ if(S.spo2<90) b-=0.35; if(S.apnea) b-=0.35; if(S.od&&S.respDep>0.6) b-=0.3; } // v0.6.6: oxygenation restored is the standard
+      s=clamp(b,0,1); }
     P.resp={rel,score:s}; }
   // C — circulation
   { const rel=S.everShock||S.salineGiven>0||inj.some(j=>j.vessel); let s=0;
     if(rel){ let b=ok('radial pulse'); b=(b==null?1:b)-Math.min(0.3,S.fluidWhileBleeding/2000)-0.25*errN(['opioidShock','nitroShock','aspirinTrauma']); s=clamp(b,0,1); }
     P.circ={rel,score:s}; }
   // H — hypothermia / triad
-  { const rel=S.everCold||S.hadExtHem; let s=0;
-    if(rel){ let b=ok('heat loss'); s=clamp(b==null?1:b,0,1); } P.hypo={rel,score:s}; }
+  { const rel=S.everCold||S.hadExtHem||S.hyper; let s=0;
+    if(rel){ let b;
+      if(S.hyper){ b=(S.temp<39?1:(S.temp<40.5?0.5:0.15)); if(S.temp<36) b=Math.min(b,0.6); } // cooled to target; overshoot into cold costs
+      else { const c=ok('heat loss'); b=(c==null?1:c); }
+      s=clamp(b,0,1); } P.hypo={rel,score:s}; }
   // arrest
   { const rel=S.everArrest; let s=0;
     if(rel) s=(!S.arrest&&survived)?1:(!S.arrest?0.7:0); P.arr={rel,score:s}; }
@@ -1304,10 +1344,10 @@ function applyMastery(perf, now, boost){
 /* ---- entrustment bands: translate a 0..100 mastery into a real-world capability claim ---- */
 const ENTRUST=[
  {min:85, band:'EXPERT',        claim:'could instruct it',                col:'#b98df0'},
- {min:65, band:'PROFICIENT',    claim:'handles it unsupervised',         col:'#67e08a'},
- {min:45, band:'COMPETENT',     claim:'manages it under supervision',    col:'#e8c364'},
- {min:25, band:'ADV. BEGINNER', claim:'works the algorithm with prompting',col:'#e8a14d'},
- {min:1,  band:'NOVICE',        claim:'needs step-by-step direction',    col:'#cf6a6a'},
+ {min:65, band:'INDEPENDENT',       claim:'handles it unsupervised',        col:'#67e08a'},
+ {min:45, band:'NEEDS SUPERVISION', claim:'manages it with someone checking',col:'#e8c364'},
+ {min:25, band:'NEEDS PROMPTING',   claim:'works the sequence when prompted',col:'#e8a14d'},
+ {min:1,  band:'NEEDS DIRECTION',   claim:'follows step-by-step direction', col:'#cf6a6a'},
  {min:0,  band:'UNTESTED',      claim:'no rated reps yet',               col:'var(--dim)'},
 ];
 function entrustOf(v){ return ENTRUST.find(e=>v>=e.min)||ENTRUST[ENTRUST.length-1]; }
@@ -1322,11 +1362,11 @@ function currencyOf(k){
 }
 const DRILL_HINT={
  hem:'any tier \u2014 limb and junctional bleeds run through the Red tag',
- air:'a casualty who goes unconscious (Yellow tag up) for positioning and adjuncts',
- resp:'a penetrating-chest run \u2014 seals, tension, decompression (Red tag)',
+ air:'a casualty who goes unconscious (Yellow tag up) \u2014 the anaphylaxis case, where only epinephrine opens the airway, or the choking case, where your hands are the treatment',
+ resp:'a penetrating-chest run \u2014 or the overdose and drowning cases, where breathing IS the problem',
  circ:'a shock scenario where fluid discipline decides it (Red / Black)',
- hypo:'the Black tag \u2014 the lethal triad punishes every bit of heat loss',
- arr:'a scenario that codes \u2014 CPR, the AED, and epinephrine',
+ hypo:'the Black tag for cold \u2014 or the heat-stroke collapse, where cooling is the treatment',
+ arr:'a scenario that codes \u2014 CPR, the AED, epinephrine; the drowned patient teaches breaths-first',
 };
 // the adaptive nudge: name the one domain most worth a rep right now
 function drillRecommendation(){
@@ -1338,7 +1378,7 @@ function drillRecommendation(){
   return {pick,reason:pick.raw===0?'untested':'weakest'};
 }
 
-let META={unlocked:1, records:{}, mastery:blankMastery(), history:[], campaign:{next:1, done:{}}, checkrides:{}, opId:'', theme:'light', inputMode:'type'};
+let META={unlocked:1, records:{}, mastery:blankMastery(), history:[], campaign:{next:1, done:{}}, checkrides:{}, opId:'', theme:'light', inputMode:'type', gradeView:'civ', repLog:{}};
 let storageOK=false;
 // v0.6: portable persistence. window.storage exists only inside the claude.ai artifact sandbox;
 // opened as a local file or on GitHub Pages it is absent, so fall back to localStorage.
@@ -1363,6 +1403,8 @@ async function metaLoad(){ try{ {
     if(typeof d.theme==='string') META.theme=d.theme;                 // restore chosen look (was silently resetting on reload)
     if(d.inputMode==='tap'||d.inputMode==='type') META.inputMode=d.inputMode;
     META.hudSeen=!!d.hudSeen; META.lobbySeen=!!d.lobbySeen; META.tutSeen=!!d.tutSeen;  // onboarding "already shown" flags
+    META.gradeView=(d.gradeView==='tac')?'tac':'civ';
+    META.repLog=sanitizeRepLog(d.repLog);
     if(d.mastery===undefined && isFinite(d.elo)) seedMasteryFromElo(d.elo); // migrate legacy saves
     unlockFromCampaign();
   } storageOK=true; } }
@@ -1464,6 +1506,8 @@ const INJ={
    fix:'Cool FIRST, transport second. Aggressive whole-body cooling (water immersion/dousing) until ~38.5°C, then STOP to avoid overshoot into hypothermia.'},
  drowning:{id:'drowning',site:'head',name:'Drowning — asphyxial (hypoxic) arrest, water aspiration',vessel:null,
    fix:'A hypoxic arrest: ventilation is the priority. Rescue breaths WITH compressions (not hands-only). Get air in and the heart follows.'},
+ choking:{id:'choking',site:'head',name:'Foreign-body airway obstruction — complete, silent',vessel:null,
+   fix:'Conscious: 5 back blows, then 5 abdominal thrusts, repeat. If they go unconscious: lower them, start CPR, and look in the mouth between cycles \u2014 compressions expel it.'},
  inhalation:{id:'inhalation',site:'head',name:'Smoke inhalation — airway swelling, minimal cutaneous burn',vessel:null,burnTBSA:5,inhalation:true,
    fix:'High-flow oxygen. The danger is the airway swelling shut — secure it before it does. Suspect CO and cyanide.'},
 };
@@ -1477,6 +1521,8 @@ const SCEN={
       bag:{epipen:2,bvm:1,shears:1,blanket:1}},
      {moi:'Pulled from the lake \u2014 not breathing, blue at the lips',inj:['drowning'],vol:4850,temp:35.0,drown:true,spo2:52,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
       bag:{bvm:1,shears:1,blanket:1,heat:1}},
+     {moi:'Grabbing their throat at dinner \u2014 can\u2019t speak, can\u2019t cough, going blue',inj:['choking'],vol:4980,temp:36.6,fbao:1,spo2:88,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+      bag:{bvm:1,shears:1,blanket:1}},
      {moi:'Fall onto an outstretched hand — deformed wrist',inj:['fxWrist'],vol:4980,temp:36.6,env:{},pain:0.5},
      {moi:'Skateboard fall — scalp laceration, bloody scene',inj:['scalpLac'],vol:4850,temp:36.5,env:{}},
      {moi:'Ladder slip — inverted ankle, cannot weight-bear',inj:['fxAnkle'],vol:4970,temp:36.5,env:{},pain:0.6},
@@ -1657,9 +1703,11 @@ function newScenario(tier, training, cfg, assessment){
     adjunct:null, recovery:false, suctionedT:-99, fiO2:0.21,
     // v0.6 medical emergencies: opioid OD \u00b7 anaphylaxis \u00b7 heat stroke \u00b7 drowning
     opioid:(cfg&&cfg.opioid!==undefined)?+cfg.opioid:0, respDep:0, naloxT:0, od:!!(cfg&&cfg.od),
-    ana:(cfg&&cfg.ana!==undefined)?+cfg.ana:0, anaProg:(cfg&&cfg.anaProg)||1, epiT:0, epiDoses:0, anaDoseT:0,
+    ana:(cfg&&cfg.ana!==undefined)?+cfg.ana:0, hadAna:!!(cfg&&cfg.ana!==undefined&&+cfg.ana>0), anaProg:(cfg&&cfg.anaProg)||1, epiT:0, epiDoses:0, anaDoseT:0,
     hyper:!!(cfg&&cfg.heat), heatGain:(cfg&&cfg.heatGain!==undefined)?+cfg.heatGain:0.0045, heatDmg:0, coolingActive:false, _coolTargetLog:false,
     drown:!!(cfg&&cfg.drown), apnea:!!(cfg&&cfg.drown), breathsActive:false, hypoxArrest:false, _renarcLog:false, _hypoxNudged:false,
+    // v0.7 choking / foreign-body airway obstruction
+    fbao:(cfg&&cfg.fbao!==undefined)?+cfg.fbao:0, hadFbao:!!(cfg&&cfg.fbao!==undefined&&+cfg.fbao>0), fbaoT:0, fbaoFatigue:0, fbaoCPRt:0,
     // metabolic
     temp:tpl.temp, acidosis: cfg&&cfg.acidosis!==undefined? cfg.acidosis : (tier===4?0.35:0.05), blanket:false, heatpacks:false,
     pain: cfg&&cfg.pain!==undefined? cfg.pain : (injuries.some(j=>j.fract||j.vessel)?0.7:0.3), ketamine:0, txa:false,
@@ -1855,7 +1903,22 @@ function engineTick(dt){
   if(p.vomitT>0){ p.vomitT-=dt; patency=Math.min(patency,0.2); }
   // anaphylaxis: the airway is swelling shut from the inside \u2014 no adjunct threads laryngeal edema; only epinephrine opens it
   if(p.ana>0.12) patency=Math.min(patency, 1-p.ana*0.85);
+  // v0.7 choking (FBAO): a foreign body is the mechanical block. No adjunct threads it \u2014 thrusts/back blows expel it, or on the floor CPR compressions do.
+  // fbao ranges 0..1 (fraction of the lumen occluded). A complete block (>0.85) is silent: no air, so no cough, no voice.
+  if(p.fbao>0){ patency=Math.min(patency, 1-p.fbao*0.92); }
   p.patency=patency;
+  /* ---- FBAO kinetics: the obstruction only clears when you act on it ---- */
+  if(p.fbao>0){
+    // an unconscious choking patient: chest compressions generate the expulsive pressure (2020 BLS), so count CPR as a dislodging force
+    if(p.arrest && p.cprQ>0){ p.fbaoCPRt=(p.fbaoCPRt||0)+dt;
+      if(p.fbaoCPRt>8 && !p._fbaoCPRlog){ p._fbaoCPRlog=true;
+        logEv('phys','A compression drives air up the trachea and the object shifts \u2014 keep going, check the mouth between cycles.','good'); p.fbao=Math.max(0, p.fbao-0.55); if(p.fbao<=0.15){ p.fbao=0; p.apnea=true; logEv('phys','The airway is clear. Now it is a breathing problem: get air in.','warn'); } } }
+    p.fbaoT=(p.fbaoT||0)+dt;
+    // a conscious complete obstruction fatigues fast \u2014 they tire, drop, and go unconscious if not relieved
+    if(p.fbao>0.85 && p.avpu!=='U'){ p.fbaoFatigue=(p.fbaoFatigue||0)+dt;
+      if(p.fbaoFatigue>50 && !p._fbaoDropLog){ p._fbaoDropLog=true;
+        logEv('phys','They can no longer stand \u2014 they slump, unconscious. Now the airway is yours to open: lower them, start compressions, look in the mouth.','bad'); p.avpuCap='U'; } }
+  }
   // airway blood slowly re-accumulates if face wound uncontrolled
   const face=p.injuries.find(j=>j.airwayBlood);
   if(face && bleedRateOf(face)>0.1) p.airwayBloodLvl=clamp(p.airwayBloodLvl+dt*0.004,0,0.8);
@@ -2220,6 +2283,17 @@ const BAG=[
   act(){ S.recovery=true; S.supine=false;
    if(S.spineRisk) logEv('tx','Rolled to recovery position — accepted spine risk against a closing airway. Defensible.','warn');
    else logEv('tx','Recovery position — the tongue can\u2019t fall back now.','good'); }},
+ {id:'thrusts',tab:'A',nm:'Back blows & abdominal thrusts',ds:'For a choking, conscious patient: 5 sharp back blows between the shoulder blades, then 5 abdominal thrusts. Repeat until it clears.',hands:2,secs:5,
+  act(){ if(!(S.fbao>0)){ logEv('dx','Nothing obstructing the airway — thrusts would only injure them. This is not a choking patient.','warn'); seqError('thrustsNoInd','Abdominal thrusts on a patient who is not choking.'); return; }
+   if(S.avpu==='U'){ logEv('phys','They\u2019re unconscious — thrusts need a standing patient. On the floor, chest compressions are what expels it now: start CPR and look in the mouth between cycles.','warn'); return; }
+   S.fbaoThrusts=(S.fbaoThrusts||0)+1;
+   // each cycle has a rising chance to expel; a partial obstruction clears faster than a complete one
+   const p= S.fbao>0.85? 0.45 : 0.75;
+   if(Math.random()<p*Math.min(1,0.6+S.fbaoThrusts*0.18)){
+     S.fbao=0; S.fbaoFatigue=0;
+     logEv('tx','A hard thrust — the object flies clear. They gasp, cough, then breathe. Stay with them; a rib may be bruised and the airway watched.','good'); }
+   else { S.fbao=Math.max(0.5, S.fbao-0.12);
+     logEv('phys','Blows land, thrusts drive up — not yet. Keep the cycle going: back blows, then thrusts, without stopping.','warn'); } }},
  // ---- R ----
  {id:'sealV',tab:'R',nm:'Chest seal — VENTED',ds:'Occludes the hole, vents trapped air. The default.',hands:1,secs:4,item:'sealV',
   act(){ sealApply('vented'); }},
@@ -2398,7 +2472,7 @@ function handoffCriteria(){
 }
 function callEvac(){
   if(S.evac){ toast((S.tier<=2?'911 already called — ':'Bird already inbound — ')+Math.ceil(S.evac.eta)+' s.','warnc'); return; }
-  // v0.6.5: the call ALWAYS succeeds immediately — never refused, never held. Civilian doctrine is
+  // v0.6.6: the call ALWAYS succeeds immediately — never refused, never held. Civilian doctrine is
   // call first, treat while help travels. A lesson that needs time to unfold (e.g. a reassessment
   // complication) gets that time baked silently into the ETA, not by refusing the call.
   const early = S.t<25;
@@ -2465,7 +2539,15 @@ function finishRun(outcome){
   else if(S.assessment){ rated=true; }
   let deltas=null;
   if(rated){
-    deltas = applyMastery(domainPerf(), Date.now(), S.hardcore?2:1);
+    const _perf=domainPerf();
+    deltas = applyMastery(_perf, Date.now(), S.hardcore?2:1);
+    // v0.6.6 evidence log: the last rated reps per credited domain \u2014 what an evaluator cites
+    if(!META.repLog||typeof META.repLog!=='object') META.repLog={};
+    for(const k in _perf){ if(!_perf[k].rel) continue;
+      const src=S.lesson?('L'+S.lesson.n+' \u00b7 '+S.lesson.title):((S.tpl&&S.tpl.moi)||'check-ride');
+      (META.repLog[k]=META.repLog[k]||[]).unshift({t:Date.now(), s:String(src).slice(0,60),
+        m:S.hardcore?'assessment':(S.lesson?'lesson':'check-ride'), sc:Math.round(_perf[k].score*100), o:String(outcome)});
+      if(META.repLog[k].length>6) META.repLog[k].length=6; }
     // tier unlock via check-ride: clear any locked tier as an assessment (score≥70) and everything through it opens — this is the test-out
     if(!S.lesson && handed && P>=70 && S.tier>META.unlocked){
       META.unlocked=S.tier; META.checkrides['t'+S.tier]={ts:Date.now(),score:Math.round(P)};
@@ -2492,7 +2574,7 @@ function finishRun(outcome){
    ============================================================ */
 const CODEX=[
  {id:'disc',t:'Read me first',b:'<p>LifeLine is a <b>study aid</b>. Its physiology engine is a simplification built to teach <i>decision sequencing</i> — what to do, and crucially <b>when</b> — referencing concepts taught in <b>TCCC</b> (Tactical Combat Casualty Care), <b>PHTLS</b>, and <b>Stop the Bleed</b>. It is not medical training. A game cannot teach the force a real tourniquet needs or the feel of a landing zone for a needle. If this game makes you curious, take a certified course — that is the real unlock.</p>'},
- {id:'scope',t:'What this build simulates',b:'<p>This release models the <b>MARCH trauma core</b> in depth: massive hemorrhage (pressure, packing, tourniquets, junctional wounds, pelvic binder), airway (positioning, suction, NPA/OPA), respiration (chest seals, tension, needle decompression), circulation (IV/IO access, permissive resuscitation, TXA), and the hypothermia/metabolic loop (the lethal triad). Cardiac arrest covers CPR, the AED, and epinephrine. <b>Not yet simulated</b> from the wider field roster: advanced airway beyond adjuncts (intubation, supraglottics, cricothyrotomy), 12-lead/ischemia interpretation, the full drug formulary, and capnography as a tracked value \u2014 those are honest gaps, not modeled depth. So are these simplifications: patients waking from naloxone don\u2019t vomit here (they often do \u2014 recovery position matters), anaphylaxis never rebounds hours later (biphasic reactions are real \u2014 hospital anyway), cooling and rewarming run faster than physics, and no screen can teach your hands how tight a tourniquet really gets. The interface is also visual-first and does not yet work with screen readers. Multi-casualty START triage has its own mode, and v0.6 adds the everyday medical core: opioid overdose/naloxone, anaphylaxis/epinephrine, drowning (2024 ventilation-first doctrine), and exertional heat stroke. Treat it as a sequencing trainer for trauma, not a complete clinical reference.</p>'},
+ {id:'scope',t:'What this build simulates',b:'<p>This release models the <b>MARCH trauma core</b> in depth: massive hemorrhage (pressure, packing, tourniquets, junctional wounds, pelvic binder), airway (positioning, suction, NPA/OPA), respiration (chest seals, tension, needle decompression), circulation (IV/IO access, permissive resuscitation, TXA), and the hypothermia/metabolic loop (the lethal triad). Cardiac arrest covers CPR, the AED, and epinephrine. <b>Not yet simulated</b> from the wider field roster: advanced airway beyond adjuncts (intubation, supraglottics, cricothyrotomy), 12-lead/ischemia interpretation, the full drug formulary, and capnography as a tracked value \u2014 those are honest gaps, not modeled depth. So are these simplifications: patients waking from naloxone don\u2019t vomit here (they often do \u2014 recovery position matters), anaphylaxis never rebounds hours later (biphasic reactions are real \u2014 hospital anyway), cooling and rewarming run faster than physics, and no screen can teach your hands how tight a tourniquet really gets. The interface is also visual-first and does not yet work with screen readers. Multi-casualty START triage has its own mode; v0.6 added the everyday medical core (opioid overdose/naloxone, anaphylaxis/epinephrine, drowning under 2024 ventilation-first doctrine, exertional heat stroke); and v0.7 adds foreign-body airway obstruction (choking) plus an instructor scenario format you can author and import. One honest gap still on the roadmap: <b>crush syndrome</b> \u2014 the delayed hyperkalemic arrest on limb release is a distinct physiology subsystem, and it is deliberately not faked here until it can be modeled properly. Treat this as a sequencing trainer, not a complete clinical reference.</p>'},
  {id:'march',t:'MARCH — the spine',b:'<p><b>M</b>assive hemorrhage → <b>A</b>irway → <b>R</b>espiration → <b>C</b>irculation → <b>H</b>ypothermia/Head. Trauma kills in this order, so you work in this order. The classic hospital sequence (ABCDE) starts at the airway — but a patient can lose a fatal volume of blood from an artery faster than any airway problem kills. In this game, as in TCCC doctrine, <b>the bleeding comes first</b>.</p><p class="cite">Doing the right thing at the wrong time is the same as doing the wrong thing.</p>'},
  {id:'bleed',t:'M — Hemorrhage control',b:'<p>Limb arterial bleed → <b>tourniquet</b>, high and tight, then <b>reassess</b>: windlasses slip as tissue compresses. Junctional wounds (groin, axilla) are too proximal for a TQ → <b>pack</b> the cavity with hemostatic gauze, <b>hold pressure ~60 s</b>, then convert to a <b>pressure dressing</b> to free your hands. Internal bleeding (pelvis) cannot be packed — a <b>binder</b> closes the volume and TXA helps the clots hold. Bleeding is pressure-driven: as their BP falls, the bleed slows. Do not mistake that for control.</p>'},
  {id:'airway',t:'A — Airway',b:'<p>A talking patient has an open airway — <b>talking is a diagnostic</b>. Unresponsive and on their back, the tongue relaxes into the throat. Options: <b>recovery position</b> (gravity), <b>NPA</b> (tolerated with a gag reflex, but never with basilar skull fracture signs — raccoon eyes, fluid from the ears), <b>OPA</b> (only if no gag reflex — otherwise they vomit, and now you have two problems). Blood or vomit in the airway → <b>suction first</b>. Level of consciousness is <b>AVPU</b> (Alert / responds to Voice / responds to Pain / Unresponsive; some services add <b>C</b> for new Confusion \u2014 ACVPU). Check a pain response by the trapezius pinch, not a sternal rub.</p>'},
@@ -2537,7 +2619,7 @@ const REGIONS={head:[68,26,22],chestL:[58,88,19],chestR:[78,88,19],abd:[68,121,3
 const HIT={head:[68,25,15,21],chestL:[58,86,11,25],chestR:[78,86,11,25],abd:[68,121,13,17],
   pelvis:[68,144,18,13],armL:[36,113,11,60],armR:[100,113,11,60],legL:[56,206,13,60],legR:[80,206,13,60]};
 function _sil(ped){
-  // Approved v0.6.5 casualty model (draft v8): one continuous silhouette in relaxed anatomical
+  // Approved v0.6.6 casualty model (draft v8): one continuous silhouette in relaxed anatomical
   // stance. The RIGHT half is authored as a bezier chain from crown to crotch; the LEFT half is
   // mirror-reversed around x=60 \u2014 symmetry is a theorem, not an aspiration. Audited proportions:
   // shoulders 2.56\u00d7 head, bicep 46%, thigh 74%, calf wider than knee, hand-thigh clearance +0.33.
@@ -2712,7 +2794,7 @@ function renderVitals(){
       '<div class="vsub">'+sub+'</div></div>');
   }
   if(p.bystanderView){
-    // v0.6.5: what a bystander pouch actually has is your own hands and eyes — not a monitor.
+    // v0.6.6: what a bystander pouch actually has is your own hands and eyes — not a monitor.
     // Same gating (must still check), but the readout is what you'd genuinely be able to report.
     const pulseQ = p.arrest?'ABSENT':(p.SBP<58?'very weak':p.HR>120?'fast, hard to count':p.HR<50?'slow':'steady');
     tile('hr','PULSE', pulseQ,'', false, 'feel the wrist','#67e08a',true);
@@ -2752,7 +2834,7 @@ function renderDiag(){
 }
 let bagTab='M';
 const TABS=[['M','M'],['A','A'],['R','R'],['C','C'],['H','H'],['MED','Rx']];
-// v0.6.5 iconography \u2014 one 16px stroke set, currentColor, drawn from the doctrine itself
+// v0.6.6 iconography \u2014 one 16px stroke set, currentColor, drawn from the doctrine itself
 const TAB_ICON={
  M:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 C8 2 3.5 7.2 3.5 10.2 a4.5 4.5 0 0 0 9 0 C12.5 7.2 8 2 8 2 Z"/></svg>',
  A:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C4 9 5 7.5 5 5.5 a3 3 0 0 1 6 0 C11 8 12 9.5 12 11"/><path d="M8 5.5 v3"/></svg>',
@@ -2898,8 +2980,10 @@ function renderStatus(){
   if(p.hyper&&p.temp>39.5) s.push('<span style="color:var(--warn)">skin hot and dry</span>');
   if(p.od&&p.avpu!=='A') s.push('pinpoint pupils');
   if(p.drown) s.push('soaked through');
+  if(p.fbao>0.85) s.push('<span style="color:var(--bad)">hands at the throat \u2014 no cough, no voice, SILENT</span>');
+  else if(p.fbao>0) s.push('<span style="color:var(--warn)">coughing hard \u2014 something in the airway</span>');
   if(p.RR>(p.rr0||14)*1.5) s.push('breathing fast'); if(p.RR>0&&p.RR<(p.peds?Math.max(8,p.rr0*0.5):8)) s.push('<span style="color:var(--bad)">barely breathing</span>');
-  if(p.patency<0.6&&!p.arrest) s.push('<span style="color:var(--warn)">gurgling airway</span>');
+  if(p.patency<0.6&&!p.arrest&&!(p.fbao>0.85)) s.push('<span style="color:var(--warn)">gurgling airway</span>');
   if(p.arrest) s.push('<span style="color:var(--bad)">NO PULSE</span>');
   $('statusline').innerHTML=badge+'The patient is '+s.join(', ')+'.';
   let env=[];
@@ -3029,6 +3113,7 @@ function buildVerdict(){
       (p.fluidWhileBleeding>100?', of which ~'+Math.round(p.fluidWhileBleeding)+' mL poured straight out the open wound':'')+').');
     if(p.acidosis>0.55) parts.push('Severe acidosis had weakened the heart muscle — by the end, drugs had little left to act on.');
     if(p.respDep>0.5) parts.push('Opioid respiratory depression was suppressing their breathing at the time of arrest.');
+    if(p.fbao>0.5) parts.push('The airway was still <b>mechanically obstructed</b> at the moment of death \u2014 no adjunct threads a foreign body. Conscious: back blows and abdominal thrusts, cycled without stopping. Unconscious: chest compressions become the expulsive force, mouth checked between cycles.');
   } else if(p.over==='quit'){
     parts.push('<b>Scenario abandoned.</b> The patient was still workable. The AAR below shows where things stood.');
   } else {
@@ -3065,7 +3150,8 @@ function buildAutopsy(p){
   // cause-specific lesson
   const cause=String(death).toLowerCase();
   let lesson='';
-  if(/bled|hemorr|exsang|blood|volume/.test(cause)) lesson='The clock that mattered was time-to-hemorrhage-control. Bleeding is the first letter of MARCH because it kills first \u2014 a tourniquet or a pack in the opening seconds changes this outcome.';
+  if(p.fbao>0.5) lesson='A complete obstruction is SILENT \u2014 no cough, no voice \u2014 and silence is the signal to act. Back blows and abdominal thrusts, cycled without stopping; if they go down, compressions become the expulsive force and you check the mouth between cycles.';
+  else if(/bled|hemorr|exsang|blood|volume/.test(cause)) lesson='The clock that mattered was time-to-hemorrhage-control. Bleeding is the first letter of MARCH because it kills first \u2014 a tourniquet or a pack in the opening seconds changes this outcome.';
   else if(/airway|aspir|vomit|obstruct/.test(cause)) lesson='An unprotected airway in an unconscious patient is a countdown. Position, suction, adjunct \u2014 before the next intervention, not after.';
   else if(/tension|chest|pneumo|hypox|sat|oxygen|breath/.test(cause)) lesson='SpO\u2082 and blood pressure falling together is tension until proven otherwise. A seal buys nothing if the pressure behind it keeps climbing \u2014 the needle is the answer.';
   else if(/arrest|rhythm|asystole|vf|pulseless/.test(cause)) lesson='Arrest from trauma is usually the end of an untreated cause \u2014 the blood, the chest, the airway. CPR alone cannot out-run a problem you never fixed.';
@@ -3176,7 +3262,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.6.5 (field-test alpha) · training simulation, not a clinical record');
+  L.push('Build v0.7.0 (field-test alpha) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -3193,6 +3279,16 @@ function buildSessionRecord(p){
   L.push(errs);
   L.push('────────────────────────────────────');
   L.push('Self-attested practice record. Competency requires a certified, hands-on course.');
+  // v0.6.6: per-domain evidence for evaluators \u2014 both label packs, band + score + recent rated reps
+  const anyDom=DOMAINS.some(dm=>((META.mastery[dm.k]||{v:0}).v>0));
+  if(anyDom){ L.push('\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500');
+    L.push('DOMAIN EVIDENCE (band = supervision level \u00b7 0-100 = demonstrated performance):');
+    DOMAINS.forEach(dm=>{ const raw=(META.mastery[dm.k]||{v:0}).v; if(!raw) return;
+      const eff=effMastery(dm.k), ent=entrustOf(eff);
+      L.push('  '+(dm.civ||dm.label)+' ['+dm.L+' \u00b7 '+dm.label+'] \u2014 '+ent.band+' \u00b7 '+eff+'/100');
+      ((META.repLog&&META.repLog[dm.k])||[]).slice(0,3).forEach(r=>{
+        const dd=Math.round((Date.now()-r.t)/86400000);
+        L.push('      rep: '+r.sc+'/100 \u00b7 '+r.m+' \u00b7 '+(dd===0?'today':dd+'d ago')+' \u00b7 '+r.s); }); }); }
   box.textContent=L.join('\n');
 }
 
@@ -3286,14 +3382,14 @@ function startGame(tier, cfg, opts){
   } else {
     $('tb-moi').textContent='MOI: '+S.tpl.moi;
   }
-  // v0.6.5: scene safety as a practiced beat, not narration — bystander-tier only, never blocks the clock
+  // v0.6.6: scene safety as a practiced beat, not narration — bystander-tier only, never blocks the clock
   const ssEl=$('scenesafe');
   if(ssEl){ if(S.tier===1 && !S.lesson){ ssEl.classList.add('show'); } else { ssEl.classList.remove('show'); } }
   $('game-grid').classList.toggle('hc', !!S.hardcore);
   $('logbox').innerHTML='';
   buildBody(); wireBody();
   phase='game'; show('scr-game');
-  // v0.6.5 prebrief: before the very first patient ever, set expectations once (INACSL-style)
+  // v0.6.6 prebrief: before the very first patient ever, set expectations once (INACSL-style)
   if(!META.prebrief){ META.prebrief=true; metaSave(); S.paused=true;
     gameConfirm('<b>Before your first patient</b><br><br>Three things to know.<br><br><b>This is practice.</b> Patients here can die \u2014 that is the simulator doing its job. Every loss is a lesson with a rewind button, not a verdict on you.<br><br><b>Time is compressed.</b> Minutes of real physiology pass in seconds, so vitals move faster than real life. Do not let the speed rattle you.<br><br><b>Screens don\u2019t teach hands.</b> How tight a tourniquet really gets, how hard compressions push \u2014 that lives in a hands-on course. This trainer exists to make that course stick.','Begin').then(()=>{ if(S) S.paused=false; }); }
   // v0.5.3.1: first time a player reaches the treatment screen, walk them through it once
@@ -3553,6 +3649,17 @@ const CAMPAIGN=[
    {txt:'Did not overshoot into hypothermia (stopped ≥ 37\u00b0C)',ok:s=>s.temp>=37},
    {txt:'Mental status recovering at handoff',ok:s=>!s.arrest && (s.avpu==='A'||s.avpu==='V')},
   ]},
+ {n:18,title:'Choking — The Silent Airway',org:'Red Cross · AHA BLS · ERC foreign-body obstruction',
+  W:1.5,fb:'guide',cls:'g',tierEq:1,kit:'Your hands',
+  brief:'<p>The one emergency where the loudest thing is the silence. A partial choke coughs and wheezes \u2014 leave it alone, a forceful cough clears more than you can. A <b>complete</b> obstruction makes no sound: no cough, no voice, hands at the throat, going blue. That is the one you act on, now: <b>five sharp back blows</b> between the shoulder blades, then <b>five abdominal thrusts</b>, and you repeat that cycle without stopping. Here is the pivot most people miss \u2014 if they <b>go unconscious</b>, thrusts are off the table (they need a standing patient). You lower them to the floor and <b>start CPR</b>: the chest compressions generate the same expulsive pressure, and you look in the mouth between cycles to sweep out anything you can see. Never blind-finger-sweep \u2014 you\u2019ll push it deeper. Get air moving and the rest follows.</p>',
+  cfg:{moi:'Clutching their throat mid-meal \u2014 no sound, no cough, panicking',injuries:['choking'],vol:4980,temp:36.6,fbao:1,spo2:86,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,pain:0.1,
+   bag:{bvm:1,shears:1,blanket:1}},
+  goals:[
+   {txt:'Recognized the complete obstruction and acted (back blows / thrusts)',ok:s=>evHas(s,'thrust')||evHas(s,'back blow')||(s.fbaoThrusts>0)},
+   {txt:'Obstruction cleared — airway open',ok:s=>!(s.fbao>0.15)},
+   {txt:'Oxygenation restored (SpO\u2082 back above 92)',ok:s=>s.spo2>=92},
+   {txt:'Conscious and breathing at handoff',ok:s=>!s.arrest && s.avpu!=='U' && s.RR>=10},
+  ]},
 ];
 
 /* ---------- lobby: rank strip + campaign cards ---------- */
@@ -3587,11 +3694,16 @@ function renderRank(){
 let briefLesson=null;
 function lessonCfgOf(L){ return Object.assign({}, L.cfg, {lesson:L}); }
 function renderCampaign(){
-  const next=META.campaign.next;
+  // v0.7 migration: the ladder grew (17 \u2192 18). A save whose pointer sat on an
+  // already-passed lesson would lock everything after it \u2014 advance past passes.
+  let next=META.campaign.next||1;
+  while(next<=CAMPAIGN.length && META.campaign.done['l'+next]) next++;
+  next=Math.min(next, CAMPAIGN.length);
+  if(next!==META.campaign.next){ META.campaign.next=next; try{ metaSave(); }catch(e){} }
   const cn=$('campNext');
   if(Object.keys(META.campaign.done).length>=CAMPAIGN.length){
     cn.innerHTML='<div class="nextlesson" style="border-color:#d9b53a;"><span class="ln" style="color:#ffe2ae;">CAMPAIGN COMPLETE</span>'+
-      '<h3>All thirteen lessons passed.</h3><p>Every tier is open. Keep your mastery profile from rusting in free-play check-rides \u2014 Black Tag is waiting.</p></div>';
+      '<h3>All '+CAMPAIGN.length+' lessons passed.</h3><p>Every tier is open. Keep your mastery profile from rusting in free-play check-rides \u2014 Black Tag is waiting.</p></div>';
     cn.onclick=null;
   } else {
     const L=CAMPAIGN[Math.min(next,CAMPAIGN.length)-1];
@@ -3654,7 +3766,7 @@ function openStats(){
   // adaptive nudge: the one domain most worth a rep now
   const rec=drillRecommendation();
   $('drillCard').innerHTML=
-    '<span class="dot">\u25b8</span><div><b>Drill next: '+rec.pick.d.label+'</b> <span class="sub">'+
+    '<span class="dot">\u25b8</span><div><b>Drill next: '+domLabel(rec.pick.d)+'</b> <span class="sub">'+
     (rec.reason==='rust'? ('it has rusted \u2212'+rec.pick.rust+' since your last rep; a couple of runs restores currency. Try ')
      : rec.reason==='untested'? 'no rated reps yet \u2014 put one on the board. Try '
      : rec.reason==='start'? 'your board is empty. Take a rated check-ride to start scoring it \u2014 try '
@@ -3668,10 +3780,13 @@ function openStats(){
     const benchTxt=(d.k==='hem'&&bestThc!=null)? ('fastest control '+fmtT(bestThc)) : '';
     const wasTxt=(raw>eff && peak.band!==ent.band)? ('was '+peak.band) : '';
     const sub=[wasTxt,benchTxt].filter(Boolean).join(' \u00b7 ');
+    const ev=((META.repLog&&META.repLog[d.k])||[]).slice(0,3).map(r=>{
+      const dd=Math.round((Date.now()-r.t)/86400000);
+      return r.sc+' \u00b7 '+r.m+' \u00b7 '+(dd===0?'today':dd+'d'); }).join('&nbsp;&nbsp;|&nbsp;&nbsp;');
     return '<div class="bcard'+(raw===0?' dim':'')+'">'+
       '<div class="bbadge" style="color:'+d.col+';border-color:'+d.col+';background:'+d.col+'14;">'+d.L+'</div>'+
       '<div class="bmain">'+
-        '<div class="btop"><span class="blabel">'+d.label+'</span>'+
+        '<div class="btop"><span class="blabel">'+domLabel(d)+'</span>'+
           '<span class="bband" style="color:'+ent.col+';">'+ent.band+'</span>'+
           '<span class="bclaim">'+ent.claim+'</span></div>'+
         '<div class="bbar"><div class="mtrack"><i style="width:'+eff+'%;background:'+d.col+';"></i>'+
@@ -3679,6 +3794,7 @@ function openStats(){
           '<span class="bval mono">'+eff+'<span style="color:var(--dim);">/100</span>'+
           (rust>0?' <span style="color:#c87a7a;">\u2212'+rust+'</span>':'')+'</span></div>'+
         (sub?'<div class="bnote">'+sub+'</div>':'')+
+        (ev?'<div class="bnote" style="opacity:.8;">rated reps: '+ev+'</div>':'')+
       '</div>'+
       '<div class="bcur"><span class="curchip" style="color:'+cur.col+';border-color:'+cur.col+';">'+cur.s+'</span>'+
         '<span class="bago">'+(raw===0?'no reps':last===0?'today':last+'d ago')+'</span></div>'+
@@ -3686,6 +3802,10 @@ function openStats(){
   }).join('');
   $('entKey').innerHTML=ENTRUST.slice().reverse().filter(e=>e.band!=='UNTESTED').map(e=>
     '<span style="color:'+e.col+';border-color:'+e.col+'55;">'+e.band+' \u2014 '+e.claim+'</span>').join('');
+  const gs=$('gradeSeg');
+  if(gs&&gs.querySelectorAll) gs.querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('sel', (META.gradeView||'civ')===b.dataset.v);
+    b.onclick=()=>{ sfx.ui(); META.gradeView=b.dataset.v; metaSave(); openStats(); }; });
   drawReadinessGraph();
   const rt=$('runTable'); rt.innerHTML='';
   const head=document.createElement('div'); head.className='runrow head';
@@ -3750,7 +3870,8 @@ function hashStr(s){ let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.char
 function exportPayload(){
   const core={v:2, game:'MTA:LifeLine', ts:Date.now(),
     mastery:META.mastery, unlocked:META.unlocked, checkrides:META.checkrides,
-    records:META.records, campaign:META.campaign, history:META.history};
+    records:META.records, campaign:META.campaign, history:META.history,
+    repLog:META.repLog||{}, gradeView:META.gradeView||'civ'};
   core.chk=hashStr(JSON.stringify([core.mastery,core.unlocked,core.records,core.campaign,core.history]));
   return core;
 }
@@ -3799,7 +3920,8 @@ function validateProfile(d){
   const chkV2 = d.chk===hashStr(JSON.stringify([d.mastery,d.unlocked,d.records,d.campaign,d.history]));
   const chkV1 = d.chk===hashStr(JSON.stringify([d.elo,d.records,d.campaign,d.history]));
   return {ok:true, warn:(chkV2||chkV1)?null:'Checksum mismatch \u2014 this file was hand-edited or corrupted.',
-    meta:{mastery,unlocked,checkrides,records,campaign:camp,history:hist}};
+    meta:{mastery,unlocked,checkrides,records,campaign:camp,history:hist,
+      repLog:sanitizeRepLog(d.repLog), gradeView:(d.gradeView==='tac')?'tac':'civ'}};
 }
 function gameConfirm(html,yesTxt){ return new Promise(res=>{
   $('confirmMsg').innerHTML=html;
@@ -3830,8 +3952,122 @@ async function importProfileFile(file){
   if(!ok) return;
   META.mastery=inc.mastery; META.unlocked=inc.unlocked; META.checkrides=inc.checkrides;
   META.records=inc.records; META.campaign=inc.campaign; META.history=inc.history;
+  META.repLog=inc.repLog||{}; META.gradeView=inc.gradeView||META.gradeView;
   metaSave(); renderLobby();
   toast('Profile imported \u2014 welcome back. Readiness level: '+standingOf(readiness()).stage+'.','okc');
+}
+
+/* ============================================================
+   INSTRUCTOR SCENARIO FORMAT  (v0.7)
+   A portable, single-file scenario an instructor authors locally
+   and hands to a class. Untrusted JSON in \u2014 whitelist every field,
+   clamp every number, reject any injury key the engine doesn't own.
+   The sanitized object is exactly the cfg startGame() already eats.
+   ============================================================ */
+const SCEN_INJ_KEYS = Object.keys(INJ);              // the only injuries the engine can build
+const SCEN_BAG_KEYS = ['gauze','dressing','tq','hemo','npa','opa','sealV','sealU','blanket','heat','splint','shears',
+  'suction','nrb','decomp','iv','saline','aspirin','glucose','io','txa','ketamine','morphine','naloxone','epi','nitro',
+  'binder','bvm','blood','hts','epipen','cooldouse']; // every kit key applyBagItem can resolve
+const SCEN_NUM = (v,lo,hi,dflt)=> (v===undefined||v===null||!isFinite(+v))? dflt : clamp(+v,lo,hi);
+const SCEN_BOOL = (v)=> v===true||v===1||v==='true';
+
+/* Build a clean, minimal template an instructor can edit by hand. */
+function scenarioTemplate(){
+  return {
+    format:'MTA:LifeLine-Scenario', v:1,
+    title:'Untitled scenario',
+    author:'',
+    tier:1,                                  // 1\u20134 \u2014 sets kit scope & baseline difficulty
+    moi:'Describe what happened here',
+    injuries:['venForearm'],                 // pick from the injury list below
+    vol:4800, temp:36.6,
+    // optional physiology switches (all default off / normal):
+    // pain:0..1, spineRisk, skullFx, gag, diaphoretic, scarce, blind,
+    // od+opioid, ana+anaProg, heat+heatGain, drown+spo2, fbao (choking), startArrest+rhythm, acidosis
+    bag:{ shears:1, dressing:2, hemo:1, blanket:1 },
+    _injuryList: SCEN_INJ_KEYS.slice(),      // reference only; ignored on import
+    _bagList: SCEN_BAG_KEYS.slice()          // reference only; ignored on import
+  };
+}
+
+/* Validate + sanitize an incoming scenario file. Returns {err} or {ok, cfg, meta}. */
+function validateScenario(d){
+  if(!d || typeof d!=='object') return {err:'Not a scenario file \u2014 could not read it as an object.'};
+  if(d.format!=='MTA:LifeLine-Scenario' && d.game!=='MTA:LifeLine-Scenario')
+    return {err:'Not a LifeLine scenario file (missing format tag).'};
+  const warn=[];
+  const tier = Math.round(SCEN_NUM(d.tier,1,4,1));
+  // injuries: keep only keys the engine owns; drop the rest with a warning
+  let inj = Array.isArray(d.injuries)? d.injuries.map(String) : [];
+  const dropped = inj.filter(k=>!SCEN_INJ_KEYS.includes(k));
+  inj = inj.filter(k=>SCEN_INJ_KEYS.includes(k)).slice(0,4);   // cap at 4 \u2014 the engine renders on one body
+  if(dropped.length) warn.push('Unknown injuries ignored: '+dropped.slice(0,6).join(', '));
+  // bag: whitelist keys, clamp counts 0\u201399
+  let bag=null;
+  if(d.bag && typeof d.bag==='object'){ bag={};
+    for(const k of Object.keys(d.bag)){ if(SCEN_BAG_KEYS.includes(k)) bag[k]=Math.round(SCEN_NUM(d.bag[k],0,99,0)); }
+    if(!Object.keys(bag).length) bag=null;
+  }
+  const title=String(d.title||'Imported scenario').replace(/[<>]/g,'').slice(0,80);
+  const author=String(d.author||'').replace(/[<>]/g,'').slice(0,60);
+  const moi=String(d.moi||'Imported scenario').replace(/[<>]/g,'').slice(0,140);
+  // the cfg startGame() consumes \u2014 every field defended
+  const cfg={
+    moi, injuries:inj.length?inj:['venForearm'],
+    vol:Math.round(SCEN_NUM(d.vol,500,6000,4800)),
+    temp:SCEN_NUM(d.temp,28,43,36.6),
+    pain:SCEN_NUM(d.pain,0,1,undefined),
+    acidosis:SCEN_NUM(d.acidosis,0,1,undefined),
+    spineRisk:(d.spineRisk!==undefined)?SCEN_BOOL(d.spineRisk):undefined,
+    skullFx:(d.skullFx!==undefined)?SCEN_BOOL(d.skullFx):undefined,
+    gag:(d.gag!==undefined)?SCEN_BOOL(d.gag):undefined,
+    diaphoretic:(d.diaphoretic!==undefined)?SCEN_BOOL(d.diaphoretic):undefined,
+    scarce:SCEN_BOOL(d.scarce), blind:SCEN_BOOL(d.blind),
+    avpuCap:(['A','V','P','U'].includes(d.avpuCap))?d.avpuCap:undefined,
+    // v0.6/0.7 medical switches
+    od:SCEN_BOOL(d.od), opioid:SCEN_NUM(d.opioid,0,1,undefined),
+    ana:SCEN_NUM(d.ana,0,1,undefined), anaProg:SCEN_NUM(d.anaProg,0.5,2,undefined),
+    heat:SCEN_BOOL(d.heat), heatGain:SCEN_NUM(d.heatGain,0,0.02,undefined),
+    drown:SCEN_BOOL(d.drown), spo2:SCEN_NUM(d.spo2,35,100,undefined),
+    fbao:SCEN_NUM(d.fbao,0,1,undefined),
+    startArrest:SCEN_BOOL(d.startArrest), rhythm:(['vf','vt','pea','asystole','sinus'].includes(d.rhythm))?d.rhythm:undefined,
+    env:{}, bag
+  };
+  // strip undefined so the engine's own defaults apply cleanly
+  Object.keys(cfg).forEach(k=>{ if(cfg[k]===undefined) delete cfg[k]; });
+  return {ok:true, cfg, meta:{title,author,tier,injuries:cfg.injuries}, warn:warn.length?warn.join(' \u00b7 '):null};
+}
+
+/* Export the current built-in freeplay scenario set + a blank template as a starter kit. */
+function downloadScenarioTemplate(){
+  try{
+    const pack={ format:'MTA:LifeLine-Scenario', v:1, note:'Edit this file, then Import it. Injuries and kit items must come from the reference lists below.',
+      example:scenarioTemplate() };
+    const blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='lifeline-scenario-template.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    toast('Scenario template exported \u2014 open it, edit the fields, then Import.','okc');
+  }catch(e){ toast('Export failed: '+(e&&e.message||e),'warnc'); }
+}
+
+async function importScenarioFile(file){
+  let d;
+  try{ d=JSON.parse(await file.text()); }
+  catch(e){ toast('Could not read that file \u2014 not valid JSON.','warnc'); return; }
+  // a starter pack wraps the scenario under .example \u2014 unwrap it
+  if(d && d.example && !d.injuries && !d.moi) d=d.example;
+  const v=validateScenario(d);
+  if(v.err){ toast(v.err,'warnc'); return; }
+  const injNames=v.meta.injuries.map(k=>(INJ[k]&&INJ[k].name.split('\u2014')[0].trim())||k);
+  const ok=await gameConfirm(
+    '<b>Run this instructor scenario?</b><br><br>'+
+    '<b>'+v.meta.title+'</b>'+(v.meta.author?' \u00b7 by '+v.meta.author:'')+'<br>'+
+    'Tier '+v.meta.tier+' \u00b7 '+injNames.join(', ')+
+    (v.warn?'<br><br><span style="color:var(--warn);">\u26a0 '+v.warn+'</span>':'')+
+    '<br><br>This runs as an <b>unrated drill</b> \u2014 it will not touch your mastery profile.',
+    'Start scenario');
+  if(!ok) return;
+  startGame(v.meta.tier, v.cfg);
 }
 
 /* ============================================================
@@ -3949,7 +4185,7 @@ $('btnImport').onclick=()=>{ sfx.ui(); $('fileImport').click(); };
   const sync=()=>{ k.classList.toggle('on',c.checked); };
   c.addEventListener('change',()=>{ sfx.ui(); sync(); }); sync();
 });
-// v0.6.5: the three scaffold checkboxes were one axis wearing three costumes.
+// v0.6.6: the three scaffold checkboxes were one axis wearing three costumes.
 // One Guidance ladder now drives them; the hidden inputs keep the engine reader unchanged.
 const GUIDE_LEVELS=[
  {t:'Full',        note:'MARCH checklist with live status — the steps, and whether each is met. Training wheels: use them, then shed them.'},
@@ -3972,6 +4208,9 @@ $('btnSceneSafe').onclick=()=>{ if(!S||S.sceneChecked) return; S.sceneChecked=tr
   logEv('act','Scene checked \u2014 no traffic, no fire, no crowd threat. Safe to approach.','good');
   $('scenesafe').classList.remove('show'); };
 $('fileImport').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) importProfileFile(f); };
+if($('btnScenTemplate')) $('btnScenTemplate').onclick=()=>{ sfx.ui(); downloadScenarioTemplate(); };
+if($('btnScenImport'))   $('btnScenImport').onclick=()=>{ sfx.ui(); $('fileScenImport').click(); };
+if($('fileScenImport'))  $('fileScenImport').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) importScenarioFile(f); };
 $('btnWipe').onclick=async()=>{ sfx.ui();
   const ok=await gameConfirm('<b>Reset everything?</b><br><br>Your mastery profile, run history, campaign progress and tier unlocks all go back to zero. Export first if you want a backup.','Reset it all');
   if(!ok) return;
@@ -4065,6 +4304,7 @@ const CMD_SYN=[
   {kind:'bag', id:'shears',  ph:['cut the clothes','cut clothing','expose the wound','cut away clothing','scissors','shears','strip the clothes','cut his shirt','cut her shirt']},
   {kind:'bag', id:'binder',  ph:['pelvic binder','binder','bind the pelvis','wrap the pelvis']},
   {kind:'bag', id:'recovery',ph:['recovery position','roll them on their side','roll him','roll her','put on their side','put on his side','roll onto side','on their side','put in recovery']},
+  {kind:'bag', id:'thrusts', ph:['abdominal thrusts','back blows','heimlich','heimlich maneuver','choking','they are choking','clear the obstruction','five and five','dislodge the object','abdominal thrust','back slaps']},
   {kind:'bag', id:'suction', ph:['suction','clear the airway','clear the mouth','suction the airway']},
   {kind:'bag', id:'opa',     ph:['oral airway','opa','oropharyngeal']},
   {kind:'bag', id:'npa',     ph:['nasal airway','npa','nasopharyngeal']},
@@ -4161,7 +4401,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   applyTheme();
   if($('opId') && META.opId) $('opId').value=META.opId;
   renderLobby();
-  // v0.6.5: the kit tutorial no longer pops on launch \u2014 it lives behind the lobby's \u201cHow to read your kit\u201d button.
+  // v0.6.6: the kit tutorial no longer pops on launch \u2014 it lives behind the lobby's \u201cHow to read your kit\u201d button.
   requestAnimationFrame(frame);
 })();
 
