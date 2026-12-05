@@ -2,7 +2,7 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.5/mta-lifeline-v0.9.5.html) · [v0.9.5](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.5)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) · [v0.9.6](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.6)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -42,7 +42,7 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.5/mta-lifeline-v0.9.5.html) and open it directly. That one file contains the whole app. The Wall, cards and archived calls work offline. Today’s calls, standings and online references need a connection.
+You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) and open it directly. That one file contains the whole app. The Wall, cards and archived calls work offline. Today’s calls, standings and online references need a connection.
 
 Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
 

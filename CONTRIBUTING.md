@@ -45,4 +45,4 @@ Keep past daily cases reproducible. A shared link identifies a UTC date, and sav
 
 ## Releases
 
-Increment the patch number for every published update, including small refinements. The release after v0.9.5 is v0.9.6. Keep published tags and downloads intact.
+Increment the patch number for every published update, including small refinements. The release after v0.9.6 is v0.9.7. Keep published tags and downloads intact.
