@@ -11,16 +11,33 @@ if(!source(file).includes(rules))throw Error('The standalone game and leaderboar
  const page=await browser.newPage({offline:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(pathToFileURL(file).href);
  console.log(await page.evaluate(()=>{
- META.prebrief=META.hudSeen=true; META.muted=true;const results=[];
- for(let tier=1;tier<=4;tier++)for(let d=5;d<=7;d++){
-  const date='2026-12-0'+d;
+ META.prebrief=META.hudSeen=true; META.muted=true;
+ // Run the actual simulator for every distinct injury, cold and volume
+ // combination observed in three years, plus launch and cutover fixtures.
+ const cases=new Map(),families=new Set(),variants=new Set(),legacy=['glass','steps','stairs','shed'];
+ for(let tier=1;tier<=4;tier++)for(let d=0;d<=1096;d++){
+  const date=new Date(Date.UTC(2026,11,5+d)).toISOString().slice(0,10);
+  const spec=rankedSpec(date,tier);
+  if(!spec.seed||!Number.isInteger(spec.rngSeed))throw Error('Missing seed '+date);
+  if(d===0&&(spec.generator!==0||spec.id!==legacy[tier-1]))throw Error('Changed launch case '+spec.id);
+  if(d>0&&spec.generator!==1)throw Error('Missing generated call '+date);
+  if(d<=2)cases.set(spec.seed,spec);
+  if(!d)continue;
+  const family=[tier,spec.cold,...spec.injuries].join('/');
+  families.add(family);
+  const key=family+'/'+spec.vol;
+  if(!variants.has(key))cases.set(spec.seed,spec);
+  variants.add(key);
+ }
+ if(families.size<=12)throw Error('Insufficient generated injury variety');
+ for(const {date,tier,injuries} of cases.values()){
   const check=(ok,msg)=>{if(!ok)throw Error(date+' '+tier+' '+msg+' '+JSON.stringify(rankedResult(S))+' '+JSON.stringify(concernsAtTransfer(S))+' '+JSON.stringify(S.events.slice(-3)));};
   const finish=()=>{for(let k=0;k<500&&S.channel&&!S.over;k++)rankAdvance(.05);};
   const bag=(id,site)=>{applyBagItem(BAG.find(x=>x.id===id),site);finish();};
   const diag=id=>{runDiagnostic(DIAG.find(x=>x.id===id));finish();};
   const play=(mode)=>{
    if(mode==='modified'){
-    const cfg=rankConfig(rankedSpec(date,tier));cfg.vol=4999;
+    const cfg=rankConfig(rankedSpec(date,tier));cfg.vol+=1;
     startGame(tier,cfg,{rankedDate:date});
    }else startRanked(tier,date);
    if(mode==='late')rankAdvance(26);
@@ -46,12 +63,14 @@ if(!source(file).includes(rules))throw Error('The standalone game and leaderboar
    handoff();return rankedResult(S);
   };
   const good=play('good');check(good.eligible&&good.score===100,'positive');
+  check(S.injuries.map(j=>j.id).join()===injuries.join(),'patient must match generated injuries');
+  check(play('regional').eligible,'region examination and pulse route');
+  if(date>'2026-12-07')continue;
   check(JSON.stringify(good)===JSON.stringify(play('good')),'deterministic replay');
   for(const mode of ['rewind','cancel','early','pending','modified'])check(!play(mode).eligible,mode);
   check(!verifyRanked(date,tier,good.trace.map(([t,c])=>[Math.floor(t/2),c])).eligible,'impossible duration');
   check(!verifyRanked(date,tier,good.trace.slice(1)).eligible,'missing call');
   check(!verifyRanked(date,tier,[...good.trace,[good.timeMs,'safe']]).eligible,'duplicate handoff');
-  check(play('regional').eligible,'region examination and pulse route');
   for(const mode of ['miss','late']){
    const lower=play(mode);
    check(lower.eligible&&lower.score<good.score&&lower.feedback.length>0,mode+' accuracy feedback');
@@ -60,9 +79,8 @@ if(!source(file).includes(rules))throw Error('The standalone game and leaderboar
    check(!verifyRanked(date,tier,trace).eligible,'malformed or unsafe trace');
   }
   const bad=verifyRanked(date,tier,[[0,'error'],...good.trace]);check(bad.eligible&&bad.score<good.score,'quality penalty');
-  results.push([good.id,good.timeMs]);
  }
- if(new Set(results.map(x=>x[0])).size!==12)throw Error('Missed a template');return results;
+ return {passedSeeds:cases.size,generatedFamilies:families.size,generatedVariants:variants.size};
  }));
  if(errors.length)throw Error(errors.join('\n'));
  }finally{await browser.close();}

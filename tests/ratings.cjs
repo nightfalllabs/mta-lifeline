@@ -49,10 +49,14 @@ function completeGreen(){
   S.paused=false;
   const finish=()=>{for(let i=0;i<500&&S.channel&&!S.over;i++)rankAdvance(.05)};
   callEvac();
-  for(const id of ['shears','pressure','dressing']){
-    applyBagItem(BAG.find(x=>x.id===id),id==='shears'?undefined:S.injuries[0].site);
-    finish();
+  const bag=(id,site)=>{applyBagItem(BAG.find(x=>x.id===id),site);finish()};
+  bag('shears');
+  for(const j of S.injuries){
+    if(j.vessel==='art')bag('tq',j.site);
+    if(j.vessel==='ven'){bag('pressure',j.site);bag('dressing',j.site)}
+    if(j.fract)bag('splint',j.site);
   }
+  if(S.ranked.cold)bag('blanket');
   runDiagnostic(DIAG.find(x=>x.id==='avpuChk'));finish();handoff();
   return rankedResult(S).eligible;
 }
@@ -93,7 +97,7 @@ async function main(){
     await fits(p,'#llPanel');
     const player=await p.evaluate(()=>localStorage.getItem('ll.board.id'));
     assert.match(player,/^[a-f0-9]{32}$/);
-    const expected={player,date,tier:1};
+    const expected={player,date,tier:1,seed:await p.evaluate(d=>rankedSpec(d,1).seed,date)};
     await openCall();
     p.once('dialog',d=>d.dismiss());await p.click('#llStart');
     assert(!calls.some(c=>c.path==='/v1/start'),'Cancellation spent a rated attempt');

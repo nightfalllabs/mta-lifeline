@@ -33,9 +33,10 @@ node tests/test-ranked.cjs
 node tests/board.cjs
 node tests/ratings.cjs
 node leaderboard/test.cjs
+node leaderboard/seeds-test.cjs
 ```
 
-Chrome is the default. Set the environment variable `BROWSER_CHANNEL` to `msedge` for Edge. The browser checks use disposable sessions and the board test intercepts network requests. The separate SQLite test needs Node 22.13 or newer. See the [leaderboard guide](leaderboard/README.md) before changing scoring. Update both leaderboard/rules.js and its embedded copy in index.html together.
+Chrome is the default. Set the environment variable `BROWSER_CHANNEL` to `msedge` for Edge. The browser checks use disposable sessions and the board test intercepts network requests. The separate SQLite test needs Node 22.13 or newer. See the [leaderboard guide](leaderboard/README.md) before changing scoring. Run `node leaderboard/sync-rules.cjs` after editing leaderboard/rules.js. Preserve each published generator and its draw order. Schedule changes under a new generator version at a future UTC reset. Rebuild and deploy the Worker alongside the standalone app.
 
 The [v0.9.2 notes](RELEASE-v0.9.2.md) cover ranked calls and scenario cards. The [v0.9.1 notes](RELEASE-v0.9.1.md) cover the shared challenge. The [v0.9 notes](RELEASE-v0.9.md) describe the original checks. A passing test can confirm that a lesson awarded the intended credit. It can’t establish that the medical content is correct or that someone understood it.
 
@@ -43,4 +44,4 @@ Keep past daily cases reproducible. A shared link identifies a UTC date, and sav
 
 ## Releases
 
-Increment the patch number for every published update, including small refinements. The release after v0.9.3 is v0.9.4. Keep published tags and downloads intact.
+Increment the patch number for every published update, including small refinements. The release after v0.9.4 is v0.9.5. Keep published tags and downloads intact.

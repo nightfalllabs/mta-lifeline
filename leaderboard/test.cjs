@@ -43,18 +43,29 @@ async function req(name,body,status=200,opts={}){
 }
 async function main(){
   const realDate=Date;
+  let clock=today;
   global.Date=class extends realDate {
-    constructor(...args){super(...(args.length?args:[today+'T12:00:00Z']))}
-    static now(){return realDate.parse(today+'T12:00:00Z')}
+    constructor(...args){super(...(args.length?args:[clock+'T12:00:00Z']))}
+    static now(){return realDate.parse(clock+'T12:00:00Z')}
   };
   connect();
   // Synthetic outcomes isolate database sorting, ties, throttling and validation from the game.
-  service=await worker(`
-    function rankedSpec(){return {}}
-    function verifyRanked(_d,_t,trace){
+  service=await worker(read('rules.js')+`
+    verifyRanked=function(_d,_t,trace){
       const [score,accuracy,completion,timeMs]=trace[0][1].split('-').map(Number);
       return {eligible:true,score,accuracy,completion,timeMs};
-    }`);
+    };`);
+  const [published,parallel]=await Promise.all([req('seeds'),req('seeds?date='+today)]);
+  assert.deepEqual(published,parallel);
+  assert.deepEqual(published.cases.map(c=>c.tier),[1,2,3,4]);
+  assert.equal(new Set(published.cases.map(c=>c.seed)).size,4);
+  await req('seeds?date=2026-12-04',undefined,404);
+  await req('seeds?date=2026-12-06',undefined,404);
+  await req('seeds?date=2026-02-30',undefined,400);
+  await req('seeds?date='+today+'&date='+today,undefined,400);
+  await req('seeds',{},405);
+  await req('seeds',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
+  await req('start',{...board(333),seed:'wrong'},409);
   const list='board?date='+today+'&tier=1';
   assert.deepEqual(await req(list),{date:today,tier:1,total:0,rows:[],mine:null});
   await req('board',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
@@ -153,6 +164,40 @@ async function main(){
   sql.close();connect();
   assert.equal((await req('profile',who)).mine.rating,1008);
   console.log('PASS rated starts, losses, duplicate settlement, daily best, comeback, titles, Elite cutoff and persistence.');
+  clock='2026-12-06';
+  await service.scheduled({scheduledTime:Date.parse(clock+'T00:00:00Z')},env);
+  const count=()=>sql.prepare('SELECT COUNT(*) n FROM daily_seeds').get().n;
+  assert.equal(count(),8);
+  await service.scheduled({},env);assert.equal(count(),8);
+  const archived=await req('seeds?date='+today);
+  assert.deepEqual(archived,published);
+  const fresh=await req('seeds'),seed=fresh.cases[0].seed;
+  assert(fresh.cases.every(c=>c.generator===1));
+  assert.throws(()=>sql.exec("UPDATE daily_seeds SET seed='x'"),/immutable/);
+  assert.throws(()=>sql.exec("DELETE FROM daily_seeds"),/immutable/);
+  const call={...board(333),date:clock};
+  for(const bad of [undefined,null,archived.cases[0].seed,fresh.cases[1].seed]){
+    await req('start',{...call,seed:bad},409);
+    await req('board',{...call,seed:bad,trace},409);
+  }
+  assert.equal((await req('profile',{player:call.player})).mine,null);
+  const started=await req('start',{...call,seed});assert.equal(started.already,false);
+  await req('finish',{...call,seed:'wrong',trace:[]},409);
+  assert.equal((await req('finish',{...call,seed,trace:[]})).already,false);
+  await req('board',{...call,seed,trace:[[0,'safe']]},422);
+  service=await worker(read('rules.js')+`
+    const original=rankedSpec;
+    rankedSpec=(d,t)=>({...original(d,t),title:'Changed after publication'});
+  `);
+  assert.deepEqual(await req('seeds'),fresh);
+  await req('start',{...call,seed,player:player(334)},503);
+  assert.equal((await req('profile',{player:player(334)})).mine,null);
+  service=await worker(read('rules.js'));
+  clock='2027-01-10';
+  await service.scheduled({},env);
+  assert.deepEqual(await req('seeds?date='+today),published);
+  assert.equal(count(),12);
+  console.log('PASS daily seed publication, concurrent requests, archive retention, stale clients, rating protection and generator drift.');
 }
 main().catch(e=>{console.error(String(e).slice(0,500));process.exitCode=1}).finally(()=>{
   if(sql?.isOpen)sql.close();

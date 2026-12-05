@@ -63,6 +63,22 @@ async function apiReadJSON(request) {
   }
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,used)));
 }
+// Read first to avoid repeated writes. The first visitor and the hourly job
+// can race safely. D1 commits the four inserts and final read as one batch.
+async function dailyCases(db,date,publish){
+  const select=db.prepare('SELECT snapshot FROM daily_seeds WHERE day=? ORDER BY tier').bind(date);
+  let {results}=await select.all();
+  if(results.length!==4&&publish){
+    const add=[1,2,3,4].map(tier=>{
+      const spec=rankedSpec(date,tier);
+      return db.prepare('INSERT INTO daily_seeds(day,tier,seed,generator,snapshot) VALUES(?,?,?,?,?) ON CONFLICT(day,tier) DO NOTHING')
+        .bind(date,tier,spec.seed,spec.generator,JSON.stringify(spec));
+    });
+    results=(await db.batch([...add,select]))[4].results;
+    if(results.length!==4)throw Error('Incomplete daily seed ledger');
+  }
+  return results.map(row=>JSON.parse(row.snapshot));
+}
 async function apiFetch(request,env) {
   const url=new URL(request.url),origin=request.headers.get('Origin');
   const headers=new Headers({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
@@ -75,24 +91,34 @@ async function apiFetch(request,env) {
       return fail(403,'Origin not allowed.');
     headers.set('Access-Control-Allow-Origin',origin);
   }
-  const overall=url.pathname==='/v1/overall';
+  const overall=url.pathname==='/v1/overall',seeds=url.pathname==='/v1/seeds';
   const board=url.pathname==='/v1/board', read=url.pathname==='/v1/read'||overall;
   const action=/^\/v1\/(start|finish|profile|ratings)$/.exec(url.pathname)?.[1];
-  if(!board&&!read&&!action)return fail(404,'Unknown endpoint.');
+  if(!board&&!read&&!action&&!seeds)return fail(404,'Unknown endpoint.');
+  const getOnly=overall||seeds||action==='ratings';
   if(request.method==='OPTIONS'){
-    headers.set('Access-Control-Allow-Methods',board?'GET, POST, OPTIONS':overall||action==='ratings'?'GET, OPTIONS':'POST, OPTIONS');
+    headers.set('Access-Control-Allow-Methods',board?'GET, POST, OPTIONS':getOnly?'GET, OPTIONS':'POST, OPTIONS');
     headers.set('Access-Control-Allow-Headers','Content-Type');
     headers.set('Access-Control-Max-Age','600');
     return new Response(null,{status:204,headers});
   }
   const get=request.method==='GET',write=board&&!get||action==='finish';
-  if(get?!(board||overall||action==='ratings'):request.method!=='POST'||overall||action==='ratings')return fail(405,'Method not allowed.');
+  if(get?!(board||getOnly):request.method!=='POST'||getOnly)return fail(405,'Method not allowed.');
   try {
     // Per-edge throttling only. Never log the request or persist the source IP in our database.
     const ip=request.headers.get('CF-Connecting-IP')||'local';
     const limiter=write||action&&!get?env.WRITE_LIMIT:env.READ_LIMIT;
     const allowed=await limiter.limit({key:await apiDigest(apiToday()+'/'+ip)});
     if(!allowed.success){headers.set('Retry-After','60');return fail(429,'Too many requests. Try again in a minute.')}
+    if(seeds){
+      const today=apiToday(),date=url.searchParams.get('date')??today;
+      if([...url.searchParams].length!==Number(url.searchParams.has('date'))||
+         !/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||
+         new Date(date).toISOString().slice(0,10)!==date)return fail(400,'Use a valid UTC date.');
+      if(date>today)return fail(404,'That day has not opened yet.');
+      const cases=await dailyCases(env.DB,date,date===today);
+      return cases.length===4?reply(200,{date,cases}):fail(404,'No calls logged for that day.');
+    }
     if(overall||action==='ratings'){
       const raw=url.searchParams.get('page')||'0';
       if(!get||!/^\d{1,7}$/.test(raw))return fail(400,'Use GET and a page number.');
@@ -132,6 +158,7 @@ async function apiFetch(request,env) {
       try{data=await apiReadJSON(request)}catch{return fail(400,'Invalid JSON.')}
       if(data===undefined)return fail(413,'Submission too large.');
       const fields=action==='profile'?(Object.hasOwn(data||{},'title')?['player','title']:['player']):write?['date','tier','player','trace']:['date','tier','player'];
+      if((write||action==='start')&&Object.hasOwn(data||{},'seed'))fields.push('seed');
       if(!data||typeof data!=='object'||Object.keys(data).length!==fields.length||fields.some(k=>!Object.hasOwn(data,k)))
         return fail(400,'Unexpected submission fields.');
       if(typeof data.player!=='string'||!(/^[0-9a-f]{32}$/).test(data.player))return fail(400,'Invalid player identifier.');
@@ -140,7 +167,15 @@ async function apiFetch(request,env) {
     if(action==='profile')return await ratingAction(env.DB,action,player,data,null,reply,fail);
     const {date,tier}=data;
     if(date!==apiToday())return fail(409,'The board has changed. Open today’s challenge and try again.');
-    if(!Number.isInteger(tier)||tier<1||tier>4||!rankedSpec(date,tier))return fail(400,'Invalid challenge tier.');
+    const spec=rankedSpec(date,tier);
+    if(!Number.isInteger(tier)||tier<1||tier>4||!spec)return fail(400,'Invalid challenge tier.');
+    if(write||action==='start'){
+      const logged=(await dailyCases(env.DB,date,true))[tier-1];
+      if(JSON.stringify(logged)!==JSON.stringify(spec))
+        return fail(503,'The published call and the scoring service disagree. No score or rating changed. Try again later.');
+      if(data.seed!==logged.seed&&!(date==='2026-12-05'&&data.seed===undefined))
+        return fail(409,'This copy has a different daily patient. Refresh LifeLine or download the latest version. No score or rating changed.');
+    }
     let verified;
     if(write){
       if(!Array.isArray(data.trace)||(!data.trace.length&&action!=='finish')||data.trace.length>256||
@@ -158,6 +193,9 @@ async function apiFetch(request,env) {
 export default {
   fetch:apiFetch,
   async scheduled(_event,env) {
+    // Midnight UTC publishes all four. Later hourly ticks repair missed jobs.
+    const day=new Date(_event.scheduledTime??Date.now()).toISOString().slice(0,10);
+    await dailyCases(env.DB,day,true);
     // Keep today and the previous 29 UTC dates. Bound cleanup work per hourly invocation.
     const oldest=new Date(Date.now()-29*86400000).toISOString().slice(0,10);
     await env.DB.prepare('DELETE FROM runs WHERE rowid IN (SELECT rowid FROM runs WHERE day<? ORDER BY day LIMIT 500)').bind(oldest).run();

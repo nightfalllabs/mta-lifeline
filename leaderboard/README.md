@@ -25,7 +25,7 @@ Use a Cloudflare account with Workers and D1 enabled. The configuration needs no
 3. Run `node build.cjs YOUR_DATABASE_UUID`. This joins the shared verifier and Worker and writes a local Wrangler configuration. Keep credentials out of the repository and HTML.
 4. Run `npx wrangler@4.171.0 d1 execute mtall-scores --remote --file schema.sql --config wrangler.local.json`. This creates the leaderboard tables, indexes and triggers.
 5. Run `npx wrangler@4.171.0 deploy --config wrangler.local.json`. Use the resulting HTTPS Worker origin as the app endpoint and allow that exact origin in its connection policy. Rebuild and redeploy the Worker whenever the shared rules change.
-6. Check `/v1/board?date=YYYY-MM-DD&tier=1` on the Worker with the current UTC date. A new board should return zero entries. Test posting against a local development database to avoid adding artificial public scores.
+6. Open `/v1/seeds` once to log the launch day's four calls. Check `/v1/board?date=YYYY-MM-DD&tier=1` with the current UTC date. A new board should return zero entries. Test posting against a local development database to avoid adding artificial public scores.
 
 The [D1 setup guide](https://developers.cloudflare.com/d1/get-started/), [rate limiter reference](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) and [scheduled trigger guide](https://developers.cloudflare.com/workers/configuration/cron-triggers/) cover the underlying bindings.
 
@@ -35,20 +35,29 @@ Daily calls use the current UTC date and numeric tier 1–4. POST requests use J
 
 | Request | Input |
 | --- | --- |
+| GET /v1/seeds | Optional UTC `date` in YYYY-MM-DD format, defaults to today |
 | GET /v1/board | Query parameters `date` and `tier` only |
 | POST /v1/read | `date`, `tier`, `player` |
-| POST /v1/board | `date`, `tier`, `player`, `trace` |
+| POST /v1/board | `date`, `tier`, `seed`, `player`, `trace` |
 | GET /v1/overall | Optional `page` for daily totals out of 400 |
 | GET /v1/ratings | Optional `page` for lifetime ratings |
-| POST /v1/start | `date`, `tier`, `player` |
-| POST /v1/finish | `date`, `tier`, `player`, `trace` |
+| POST /v1/start | `date`, `tier`, `seed`, `player` |
+| POST /v1/finish | `date`, `tier`, `seed`, `player`, `trace` |
 | POST /v1/profile | `player` and optionally `title` to equip an unlocked title, or an empty string to remove it |
 
 Generate the player identifier with 16 random bytes in the browser, encoded as 32 lowercase hexadecimal characters. Keep it out of URLs. A trace contains up to 256 pairs of simulated milliseconds and action code. The entire body must fit in 16 KiB. Never send chat, patient notes, names or profile exports.
 
 Successful single-colour daily board replies include `date`, `tier`, `total`, the top ten `rows`, and a personal row in `mine` when requested and available. Each row includes rank, generated name, score, accuracy, completion and simulated time in milliseconds. Submissions also report `improved`. Only a better performance replaces a previous result. Higher score wins, then accuracy, then completion, then shorter simulated time. Exact ties share a rank. A stable ordering selects the displayed rows at the cutoff.
 
-Errors return an `error` message. A 409 indicates a missing start or changed board date, 422 indicates an ineligible run, 429 requests a pause and 503 means the service is unavailable. Keep local practice available during outages.
+Errors return an `error` message. A 409 indicates a missing start, changed board date or stale seed, 422 indicates an ineligible run, 429 requests a pause and 503 means the service is unavailable. Keep local practice available during outages.
+
+## Daily seed archive
+
+Apply the additive schema before deploying v0.9.4. The hourly Worker schedule starts at midnight UTC. It logs four fictional patients together in `daily_seeds`. Later ticks, a request for today's seeds or the first submission can fill in a missed publication. Repeated requests leave the original records intact. The archive contains no player data and survives daily score cleanup.
+
+`GET /v1/seeds` returns `{date,cases}` in Green, Yellow, Red and Black order. Each case is the full generated specification, including its seed, generator version, injuries and goals. Past dates return the stored snapshots. Future or unlogged dates return 404. A public seed identifies a challenge and cannot authenticate a player.
+
+Send the selected case's exact seed on rated starts, finishes and daily score posts. The Worker checks both the submitted seed and its own regenerated specification against the archive before changing a rating or score. Older copies may omit the seed on 5 December 2026 only. Preserve historical generator branches, including their output field order. Start changes on a future UTC boundary and update both copies of the rules. If today's regenerated specification differs, restore the matching generator before accepting results.
 
 ## Privacy and fair play
 

@@ -1,6 +1,6 @@
 # MTA: LifeLine
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.3/mta-lifeline-v0.9.3.html) · [v0.9.3](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.3)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.4/mta-lifeline-v0.9.4.html) · [v0.9.4](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.4)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -10,7 +10,7 @@ MTA stands for **Medical Training Aid**. My intent is to raise the average level
 
 Pick Green, Yellow, Red or Black. You get the same patient as everyone else playing that colour today. You have to assess them, use the kit and get them to the crew safely. Copy the link and see how your friends do.
 
-The website loads the daily standings on the front page. Your best posted score in each colour counts towards 400. Combined simulation time breaks ties. Each colour also has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. There are currently three per colour.
+The website loads the daily standings on the front page. Your best posted score in each colour counts towards 400. Combined simulation time breaks ties. Each colour also has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. LifeLine generates each patient from a seed and saves all four calls for the day. The injuries, affected limbs, starting condition and setting can vary. Open **Daily injury log** below the leaderboard to replay a date or paste a seed. Older calls are for practice. [How daily seeds work](RELEASE-v0.9.4.md)
 
 ## LifeLine Rating
 
@@ -38,7 +38,7 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.3/mta-lifeline-v0.9.3.html) and open it directly. That one file contains the whole app. You can play offline. The leaderboard, sending challenges and opening online references need a connection.
+You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.4/mta-lifeline-v0.9.4.html) and open it directly. That one file contains the whole app. You can play offline. The leaderboard, sending challenges and opening online references need a connection.
 
 Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
 

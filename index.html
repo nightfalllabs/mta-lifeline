@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.3 · Daily First Aid</title>
+<title>MTA: LifeLine v0.9.4 · Daily First Aid</title>
 <meta property="og:title" content="LifeLine · Daily First Aid">
 <meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
 <meta property="og:type" content="website">
@@ -1360,6 +1360,15 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #llStatus,#llResult{overflow-wrap:anywhere}
 #llStart{border:2px solid #9172de}
 #llResult{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+</style><style>
+#seedArchive{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+#seedArchive summary{cursor:pointer;font-weight:bold;padding:9px 0}
+#seedArchive input{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:10px;max-width:100%;min-width:0;color-scheme:normal}
+.seed-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.seed-line input{flex:1 1 210px}
+#seedRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:14px 0}
+#seedRows button{text-align:left;overflow-wrap:anywhere;line-height:1.5}
+#seedRows code,.seed-line code{font-size:.84rem;overflow-wrap:anywhere}
 </style></head>
 <body>
 <!-- Top-level floating toasts (visible on every screen) -->
@@ -1369,7 +1378,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.3</span>
+      <span class="ver-pill mono">v0.9.4</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1402,7 +1411,15 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <p class="day-small">Loading your rating uses your browser ID. Clearing browser storage can lose access. The ID stays out of shared links and exported saves.</p>
 <p id="llStatus" role="status"></p><div id="llPending"></div><div id="llMine"></div><div id="llList"></div>
 <details><summary>Ranks and divisions</summary><div id="llRanks"></div></details>
-<details><summary>How to unlock titles</summary><div id="llUnlocks"></div></details></section><div id="overallRows" aria-live="polite"></div><div class="day-actions"><button hidden id="overallPrev">Previous</button><button hidden id="overallNext">Next</button></div></section>
+<details><summary>How to unlock titles</summary><div id="llUnlocks"></div></details></section><div id="overallRows" aria-live="polite"></div><div class="day-actions"><button hidden id="overallPrev">Previous</button><button hidden id="overallNext">Next</button></div>
+<details id="seedArchive"><summary>Daily injury log · Replay a seed</summary>
+<p>Each colour gets one patient at midnight UTC. Pick a date or paste a seed to reopen that exact call. Older calls are practice only.</p>
+<label for="seedDate">Call date (UTC)</label> <input id="seedDate" type="date" min="2026-12-05">
+<div id="seedRows"></div>
+<label for="seedInput">Injury seed</label>
+<div class="seed-line"><input id="seedInput" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Paste a seed"><button id="seedReplay">Open call</button></div>
+<p class="day-small">The list works offline. Compare it with the saved worldwide record when connected.</p>
+<button id="seedVerify">Check global log</button><p id="seedStatus" role="status"></p></details></section>
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
       <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Three scenarios · Four choices each</span></button>
@@ -1447,7 +1464,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.3 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.4 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1765,7 +1782,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.3 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.4 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -4540,7 +4557,7 @@ function finishRun(outcome){
     const prev=META.dailyDone[dk];
     if(!prev || !prev.out || prev.out==='save' || (handed&&prev.out==='gaps') || (outcome===prev.out&&P>(prev.sc||0))) META.dailyDone[dk]={sc:P, t:Math.round(S.t), out:outcome};
   }
-  META.history.push({ts:Date.now(), m:S.lesson?('L'+S.lesson.n):S.daily?('D'+S.tier):('T'+S.tier), moi:S.tpl.moi,
+  META.history.push({ts:Date.now(),seed:S.ranked?.seed, m:S.lesson?('L'+S.lesson.n):S.daily?('D'+S.tier):('T'+S.tier), moi:S.tpl.moi,
     out:outcome, sc:P, t:Math.round(S.t), rated, mode:(S.lesson?'lesson':(S.assessment?'assess':'drill')),
     thc:(S.hadExtHem&&S.tHemControl!=null)?Math.round(S.tHemControl):null,
     dead:S.deadReason||null, rdy:readiness(),
@@ -6014,11 +6031,11 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.3 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.4 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
-  L.push('Scenario       : '+p.tpl.moi);
+  L.push('Scenario       : '+p.tpl.moi);if(p.ranked)L.push('Daily seed     : '+p.ranked.seed);
   L.push('Mode           : '+mode);
   if(opts.length) L.push('Options        : '+opts.join(' · '));
   L.push('Outcome        : '+outcome+(p.score!=null&&p.over!=='dead'&&p.over!=='quit'? ('  (score '+p.score+'/100)') : ''));
@@ -6097,7 +6114,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.3 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.4 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -6601,7 +6618,7 @@ function openStats(){
     const d=document.createElement('div'); d.className='runrow';
     d.innerHTML='<span class="mono" style="color:var(--dim);">'+when+'</span>'+
       '<span'+(x.rated?'':' style="color:var(--dim);"')+'>'+mode+(x.rated?'':' \u00b7 unrated')+'</span>'+
-      '<span style="color:var(--dim);">'+esc(x.moi)+'</span>'+
+      '<span style="color:var(--dim);">'+esc(x.moi)+(x.seed?'<br>Seed · '+esc(x.seed):'')+'</span>'+
       '<span class="'+outCls+'">'+outTxt+'</span>'+
       '<span class="mono">'+x.sc+'</span>'+
       '<span class="mono"'+(typeof x.thc==='number'&&x.thc<=60?' style="color:#9fe6b4;"':'')+'>'+(typeof x.thc==='number'?fmtT(x.thc):'\u2014')+'</span>';
@@ -6701,7 +6718,7 @@ function validateProfile(d){
   const hist=[];
   if(Array.isArray(d.history)) for(const x of d.history.slice(-400)){
     if(!x||!isFinite(x.ts)) continue;
-    hist.push({ts:+x.ts, m:String(x.m||'T1').slice(0,4), moi:String(x.moi||'\u2014').replace(/[<>]/g,'').slice(0,90),
+    hist.push({ts:+x.ts,seed:seedLookup(x.seed)?.seed, m:String(x.m||'T1').slice(0,4), moi:String(x.moi||'\u2014').replace(/[<>]/g,'').slice(0,90),
       out:['stable','gaps','save','pass','fail','death','quit'].includes(x.out)?x.out:'quit',
       sc:clamp(Math.round(+x.sc||0),0,100), t:Math.max(0,Math.round(+x.t||0)),
       rated:!!x.rated, mode:['lesson','assess','drill','mci'].includes(x.mode)?x.mode:undefined,
@@ -7254,7 +7271,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   if($('opId') && META.opId) $('opId').value=META.opId;
   llBay('wall');
   renderLobby();
-  initDay();initRank();initLL();initOverall();
+  initDay();initRank();initSeeds();initLL();initOverall();
   requestAnimationFrame(frame);
 })();
 
@@ -7805,7 +7822,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.3 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.4 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -7925,7 +7942,7 @@ function buildDailyShareText(p){
   const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
   const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
   const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.9.3 \u00b7 '+d.date+'\n'+
+  return 'MTA LifeLine v0.9.4 \u00b7 '+d.date+'\n'+
     d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
     dots+' ('+p.seqErrors.length+' sequence errors)';
 }
@@ -13423,6 +13440,7 @@ function initDay(){
  document.addEventListener('visibilitychange',dayClock);
  setInterval(dayClock,1000);readDayLink();
 }
+// BEGIN DAILY RULES
 // Shared by the offline simulator and leaderboard. Only short event codes and
 // simulated elapsed milliseconds cross this boundary. A valid trace is still
 // self-reported. It cannot establish who played or prove clinical competence.
@@ -13451,14 +13469,106 @@ const RANK_CASES = [
   ['platform','A collapsed platform','A worker has life-threatening bleeding from the left thigh despite a helper holding pressure. The right wrist is bent. The patient is cold and pale.', ['artThigh','fxWrist'],4050,true]
  ]
 ];
-const RANK_LIMBS={venForearm:'right forearm',venThigh:'right thigh',artThigh:'left thigh',artRadial:'right wrist',fxArm:'left forearm',fxWrist:'right wrist'};
+const RANK_LIMBS={venForearm:'right forearm',venThigh:'right thigh',artThigh:'left thigh',artRadial:'right wrist',artBrachial:'left upper arm',fxArm:'left forearm',fxWrist:'right wrist'};
+
+// Freeze G1 for replay. Changes to the selection, wording or draw order need a
+// new generator and a future UTC cutover. No locale, wall clock or network input.
+const RANK_G1_START=Date.UTC(2026,11,6);
+function rankHash32(text){
+ let h=2166136261;
+ for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);
+ h=Math.imul(h^(h>>>16),0x7feb352d);
+ h=Math.imul(h^(h>>>15),0x846ca68b);
+ return (h^(h>>>16))>>>0;
+}
+function rankDraw32(seed){
+ return limit=>{
+  seed=(seed+0x9e3779b9)>>>0;
+  let z=Math.imul(seed^(seed>>>16),0x21f0aaad);
+  z=Math.imul(z^(z>>>15),0x735a2d97);
+  return Math.floor(((z^(z>>>15))>>>0)*limit/4294967296);
+ };
+}
+// Enumerate only distinct limbs. The inventory supports one tourniquet,
+// one splint and multiple dressings. Replay encodes up to three injury sites.
+function rankBuildPools(){
+ const sites={artThigh:'legL',artRadial:'armR',artBrachial:'armL',venForearm:'armR',venThigh:'legR',fxArm:'armL',fxWrist:'armR'};
+ const ids=Object.keys(sites),pools=[[],[],[],[]];
+ for(let mask=1;mask<(1<<ids.length);mask++){
+  const injuries=ids.filter((_,i)=>mask&(1<<i)),n=injuries.length;
+  const count=prefix=>injuries.filter(x=>x.startsWith(prefix)).length;
+  const art=count('art'),ven=count('ven'),fx=count('fx');
+  if(n>3||art>1||fx>1||new Set(injuries.map(x=>sites[x])).size!==n)continue;
+  const add=(tier,cold)=>pools[tier-1].push({injuries,cold});
+  if(!art&&n===1){add(1,false);add(2,true)}
+  if(!art&&n===2){if(ven===1)add(2,false);add(3,true)}
+  if(art&&n===1)add(3,null);
+  if(art&&n===2){add(3,false);add(4,true)}
+  if(art&&n===3)add(4,null);
+ }
+ return pools;
+}
+const RANK_POOLS=rankBuildPools();
+function rankDeal(day,tier){
+ // Shuffle one full deck per block. If its first draw matches yesterday,
+ // swap the first two. The final draw is untouched, so random access needs
+ // just one previous shuffle, even for a date years into the future.
+ const pool=RANK_POOLS[tier-1],size=pool.length,block=Math.floor(day/size);
+ function shuffle(b){
+  const draw=rankDraw32(rankHash32('G1/deck/'+tier+'/'+b)),deck=pool.slice();
+  for(let i=deck.length-1;i>0;i--){const j=draw(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+  return deck;
+ }
+ const deck=shuffle(block);
+ const prior=block?shuffle(block-1)[size-1].injuries:RANK_CASES[tier-1][(tier-1)%3][3];
+ if(deck[0].injuries.join()===prior.join())[deck[0],deck[1]]=[deck[1],deck[0]];
+ return deck[day%size];
+}
+const RANK_SCENES=[
+ ['At the marina','A dockhand fell against a damaged section of the jetty.'],
+ ['Market day','A vendor fell into a broken stall while unloading crates.'],
+ ['The trail bridge','A hiker fell through a rotten section of boardwalk.'],
+ ['At the greenhouse','A gardener fell against a broken greenhouse panel.'],
+ ['Backstage','A stagehand tripped over a cable and fell into a stack of metal frames.'],
+ ['The bike path','A cyclist came off their bike against a damaged fence.'],
+ ['After the storm','A volunteer slipped while clearing debris and fell onto a broken gate.'],
+ ['The loading dock','A delivery driver fell against a damaged metal pallet.'],
+ ['At the campsite','A camper tripped and fell across a collapsed shelter.'],
+ ['The ferry landing','A passenger slipped and fell against a damaged railing.'],
+ ['At the fairgrounds','A fair worker fell into a stack of folding barriers.'],
+ ['Behind the arena','A caretaker slipped beside a pile of scrap metal and fell onto it.'],
+ ['At the boat launch','A paddler fell against a damaged trailer.'],
+ ['The recycling yard','A worker stumbled into a bin of sharp metal offcuts.'],
+ ['On the farm','A farm worker slipped and fell against a broken metal gate.'],
+ ['The garden centre','An employee fell into a damaged display rack.']
+];
+function rankGenerate(day,tier,seed,draw){
+ const {injuries,cold:required}=rankDeal(day,tier);
+ const cold=required===null?!!draw(2):required;
+ const [title,opening]=RANK_SCENES[draw(RANK_SCENES.length)];
+ const parts=[opening];
+ for(const injury of injuries){
+  const limb=RANK_LIMBS[injury];
+  if(injury.startsWith('art'))parts.push('A bystander is holding pressure on a wound on the '+limb+', but life-threatening bleeding continues. They can stay and help.');
+  else if(injury.startsWith('ven'))parts.push(draw(2)?'Blood wells steadily from a deep cut on the '+limb+'.':'A deep wound on the '+limb+' is bleeding steadily.');
+  else parts.push(draw(2)?'The '+limb+' is swollen and bent at an unusual angle.':'They cannot use the '+limb+'. It looks bent and swollen.');
+ }
+ if(cold)parts.push(['Their clothes are wet and they are shivering.','They feel cold after lying on the ground.','They are shivering in the wind.'][draw(3)]);
+ const [base,steps]=[[4700,9],[4450,9],[4200,7],[4050,5]][tier-1];
+ return [seed,title,parts.join(' '),injuries,base+25*draw(steps),cold];
+}
 function rankedSpec(date,tier){
  if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(tier)||tier<1||tier>4)return null;
  const day=Date.parse(date+'T00:00:00Z');
  if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==date)return null;
  const n=(day-Date.UTC(2026,11,5))/86400000;
  const pool=RANK_CASES[tier-1], index=((n*(tier%2?1:-1)+tier-1)%pool.length+pool.length)%pool.length;
- const [id,title,scene,injuries,vol,cold=false]=pool[index];
+ const generator=day<RANK_G1_START?0:1;
+ const stem='G'+generator+'-'+date.replace(/-/g,'')+'-'+tier;
+ const hash=rankHash32(stem),seed=stem+'-'+hash.toString(16).padStart(8,'0');
+ const rngSeed=generator?rankHash32(seed+'/engine'):day/86400000+tier;
+ const [id,title,scene,injuries,vol,cold=false]=generator?
+  rankGenerate((day-RANK_G1_START)/86400000,tier,seed,rankDraw32(hash)):pool[index];
  const tasks=[['call','Call for help or request evacuation early.']];
  injuries.forEach((inj,i)=>{
   const site=RANK_LIMBS[inj];
@@ -13468,7 +13578,7 @@ function rankedSpec(date,tier){
  });
  if(cold)tasks.push(['warm','Use the thermal blanket.']);
  tasks.push(['check','After treatment, check response (AVPU) or pulse.'],['safe','Hand off alive with no outstanding concerns or action in progress.']);
- return {date,tier,id,title,scene,injuries:[...injuries],vol,cold,tasks,goals:tasks.map(x=>x[1])};
+ return {date,tier,id,seed,generator,rngSeed,title,scene,injuries:[...injuries],vol,cold,tasks,goals:tasks.map(x=>x[1])};
 }
 function verifyRanked(date,tier,trace){
  const spec=rankedSpec(date,tier);
@@ -13546,7 +13656,7 @@ function verifyRanked(date,tier,trace){
  if(!eligible&&!reason)reason=ended?'Finish all the listed steps before handoff.':'Complete the case and hand off to the crew.';
  return {eligible,reason,score:Math.round(accuracy*completion/100),accuracy,completion,timeMs:time,goals,feedback};
 }
-
+// END DAILY RULES
 // Daily hands-on drills share the Wall's actual patient, inventory, actions and
 // handoff. Only completed effects produce evidence. Never serialize case notes,
 // patient logs, player names or free-text commands into the trace.
@@ -13565,13 +13675,13 @@ function rankInit(p,date,cfg){
  const spec=rankedSpec(date,p.tier);
  if(!spec)return;
  const invalid=!!cfg.pre||JSON.stringify(cfg)!==JSON.stringify(rankConfig(spec));
- p.ranked={...spec,trace:[],carry:0,seed:Date.parse(date)/86400000+p.tier,invalid};
+ p.ranked={...spec,trace:[],carry:0,rngState:spec.rngSeed,invalid};
  p.attachRipT=1e9;
 }
 function rankRandom(p){
  if(!p?.ranked)return Math.random();
- p.ranked.seed=(Math.imul(p.ranked.seed,1664525)+1013904223)>>>0;
- return p.ranked.seed/4294967296;
+ p.ranked.rngState=(Math.imul(p.ranked.rngState,1664525)+1013904223)>>>0;
+ return p.ranked.rngState/4294967296;
 }
 function rankAdvance(dt){
  const r=S.ranked;r.carry+=dt;
@@ -13629,7 +13739,7 @@ function rankFinish(){
  const p=S,r=p.ranked;
  if(!r||r.finished)return;
  const original=rankedSpec(r.date,p.tier);
- const same=original&&original.id===r.id&&original.injuries.join()===p.injuries.map(j=>j.id).join()
+ const same=original&&original.seed===r.seed&&original.id===r.id&&original.injuries.join()===p.injuries.map(j=>j.id).join()
   &&!p.assessment&&!p.training&&!p.lesson&&!p.peds&&!p.blind&&!p.hardcore;
  if(!same)r.invalid=true;
  const safe=p.over==='handoff'&&!p.channel&&!p.deadReason&&!p.everArrest&&!concernsAtTransfer(p).length
@@ -13641,7 +13751,7 @@ function rankedResult(p){
  if(!r)return null;
  const result=verifyRanked(r.date,r.tier,r.trace);
  if(r.invalid){result.eligible=false;result.reason='A modified, rewound or overlong attempt is practice only.';}
- return {...result,date:r.date,tier:r.tier,id:r.id,title:r.title,trace:r.trace.map(row=>row.slice())};
+ return {...result,date:r.date,tier:r.tier,seed:r.seed,id:r.id,title:r.title,trace:r.trace.map(row=>row.slice())};
 }
 
 // Daily calls stay offline until a player explicitly opens or posts to the board.
@@ -13660,13 +13770,15 @@ function rankBest(date,tier){
  let saved=rankCache.get(key);
  try{const disk=JSON.parse(localStorage.getItem(key));if(disk?.date===date)saved=disk}catch{}
  if(saved?.date!==date)return null;
+ const spec=rankedSpec(date,tier);
+ if(!spec||saved.seed!==spec.seed&&(spec.generator!==0||saved.seed!=null))return null;
  try{const v=verifyRanked(date,tier,saved.trace);return v.eligible?{...saved,...v}:null}catch{return null}
 }
 function rankSave(r){
  if(!r?.eligible||r.date!==globalDay())return;
  const b=rankBest(r.date,r.tier);
  if(b&&(b.score>r.score||b.score===r.score&&b.timeMs<=r.timeMs))return;
- const key='ll.board.'+r.tier,v={date:r.date,trace:r.trace};
+ const key='ll.board.'+r.tier,v={date:r.date,seed:r.seed,trace:r.trace};
  rankCache.set(key,v);try{localStorage.setItem(key,JSON.stringify(v))}catch{}
 }
 function rankGoals(gs){return (gs||[]).map(g=>'<div class="'+(g.ok?'met':'unmet')+'">'+(g.ok?'✓ ':'○ ')+esc(g.txt)+'</div>').join('')}
@@ -13675,7 +13787,7 @@ function renderRankAAR(p){
  $('reviewLabel').textContent=p.ranked?'General practice review · Does not affect rank':'AFTER-ACTION DEBRIEF';
  const box=$('rankAAR'),r=rankedResult(p);box.hidden=!r;box.innerHTML='';if(!r)return;
  rankSave(r);
- box.innerHTML='<b>'+rankNames[r.tier]+' · Daily call</b><h2>'+(r.eligible?'Safe handoff · '+r.score+'/100':p.ranked.rated?'Did not qualify':'Practice only')+'</h2><p>'+rankStats(r)+'</p>'+rankGoals(r.goals)+'<p>'+esc(r.reason||'The daily board keeps your best posted run until midnight UTC.')+'</p>'+(r.feedback||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'<button class="primary">View leaderboard or post a run →</button><p class="day-small">Daily accuracy follows this case’s checklist. The general simulation review uses a separate score.</p>';
+ box.innerHTML='<b>'+rankNames[r.tier]+' · Daily call</b><br><code>'+esc(r.seed)+'</code><h2>'+(r.eligible?'Safe handoff · '+r.score+'/100':p.ranked.rated?'Did not qualify':'Practice only')+'</h2><p>'+rankStats(r)+'</p>'+rankGoals(r.goals)+'<p>'+esc(r.reason||'The daily board keeps your best posted run until midnight UTC.')+'</p>'+(r.feedback||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'<button class="primary">View leaderboard or post a run →</button><p class="day-small">Daily accuracy follows this case’s checklist. The general simulation review uses a separate score.</p>';
  if(p.ranked.rated){box.insertAdjacentHTML('afterbegin','<div id="llResult" role="status"></div>');llResult(p)}
  box.querySelector('button.primary').onclick=()=>{rankOpen(r.date,r.tier);$('rankBoard').scrollIntoView({block:'start'});($('rankPost')||$('rankRead')||$('rankToday'))?.focus({preventScroll:true})};
 }
@@ -13684,7 +13796,7 @@ function rankOpen(date,tier){
  const hash='#ranked='+date+'&tier='+tier,old=date!==globalDay(),best=rankBest(date,tier);
  dailySession=null;phase='ranked';dayHash(hash);show('scr-ranked');
  $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily calls</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready or keep watching until the crew arrives.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+(best?'<p><b>Your best here · '+best.score+'/100</b><br>'+rankStats(best)+'</p>':'<p>Complete a qualifying run to post your score.</p>')+'<div class="day-actions"><button id="rankRead">Load global top 10</button>'+(best?'<button class="primary" id="rankPost">Post my best run</button>':'')+'</div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Your best scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Daily scores expire after about 30 days. Optional ratings persist. Your practice notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
- $('rankTitle').focus({preventScroll:true});
+ seedDetail(spec);$('rankTitle').focus({preventScroll:true});
  $('rankBack').onclick=()=>{dayHash('');phase='title';show('scr-title')};
  $('rankStart').onclick=()=>{dayHash('');startRanked(tier,date)};
  $('rankCopy').onclick=()=>shareDayText('https://nightfalllabs.github.io/mta-lifeline/'+hash,false,$('rankMsg'),$('rankText'));
@@ -13698,7 +13810,7 @@ async function rankFetch(date,tier,trace){
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
  try{
   const player=rankPlayer(!!trace),path=trace?'board':player?'read':'board?date='+date+'&tier='+tier;
-  const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',...(player?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,tier,player,trace:trace||undefined})}:{})});
+  const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',...(player?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,tier,player,seed:trace?rankedSpec(date,tier).seed:undefined,trace:trace||undefined})}:{})});
   const data=await res.json();
   if(!res.ok){status.textContent=data.error||'Could not load scores. Please retry.';return}
   if(data.date!==date||data.tier!==tier||!Array.isArray(data.rows))throw Error();
@@ -13905,7 +14017,7 @@ function llOffer(date,tier){
   try{if(localStorage.getItem('ll.board.id')!==player)throw Error()}catch{$('rankMsg').textContent='Enable browser storage to keep your rating identity. Practice is available.';return}
   llBusy=true;const shell=$('rankShell');shell.inert=true;const msg=$('rankMsg');msg.textContent='Registering rated attempt…';
   try{
-   const d=await llAPI('start',{date,tier,player});llAccept(d.mine);
+   const d=await llAPI('start',{date,tier,player,seed:rankedSpec(date,tier).seed});llAccept(d.mine);
    if(d.already){msg.textContent='You’ve used today’s rated attempt for this colour. Practice is still open.';llRetries(msg);return}
    if(!b.isConnected||phase!=='ranked'){alert('Your rated attempt was registered but the case was closed.');return}
    dayHash('');startRanked(tier,date);S.ranked.rated=true;S.ranked.previousTitles=d.mine.unlocked.slice();$('tb-title').textContent='RATED CALL';
@@ -13916,7 +14028,7 @@ function llOffer(date,tier){
 const llQueue=new Map();
 function llComplete(p){
  const r=p.ranked,k='pending'+r.tier;
- const body={date:r.date,tier:r.tier,player:rankPlayer(false),trace:r.invalid?[]:r.trace};
+ const body={date:r.date,tier:r.tier,seed:r.seed,player:rankPlayer(false),trace:r.invalid?[]:r.trace};
  llQueue.set(k,body);llWrite(k,body);llSend(body,p);
 }
 async function llSend(body,p){
@@ -13957,6 +14069,62 @@ function initLL(){
  $('llStandings').onclick=()=>llBoard(0);
  $('llRanks').innerHTML=[0,600,900,1200,1500,1800,2100,2400,2700,2700].map((n,i)=>'<div class="ll-line">'+llBadge(n,i===9,52)+'<div>'+esc(llTier(n,i===9).name.replace(/ I$/,''))+'<small>'+n+'+ LLR'+(i===9?' · Top 100':i<8?' · Divisions I–III':'')+'</small></div></div>').join('');
  $('llUnlocks').innerHTML=Object.entries(llTitles).map(([n,t])=>'<p><b>'+esc(n)+'</b> · '+esc(t)+'</p>').join('');
+}
+
+// A seed identifies one published UTC call. Never accept arbitrary patient
+// data from pasted text or use a mutable simulation RNG state as its ID.
+function seedLookup(raw){
+ const text=String(raw||'').trim().toUpperCase();
+ const match=/^G\d+-(\d{4})(\d\d)(\d\d)-([1-4])-[A-Z0-9]+$/.exec(text);
+ if(!match)return null;
+ const date=match.slice(1,4).join('-');
+ if(!dayValid(date)||date>globalDay())return null;
+ const spec=rankedSpec(date,+match[4]);
+ return spec&&spec.seed.toUpperCase()===text?spec:null;
+}
+function seedList(){
+ const date=$('seedDate').value,box=$('seedRows');
+ box.replaceChildren();$('seedStatus').textContent='';
+ if(!dayValid(date)||date>globalDay()){$('seedStatus').textContent='Choose a date from 5 December 2026 through today.';return}
+ for(let tier=1;tier<=4;tier++){
+  const spec=rankedSpec(date,tier),b=document.createElement('button');
+  b.dataset.gradeSeed=tier;
+  b.innerHTML='<b>'+rankNames[tier]+' · '+esc(spec.title)+'</b><br><code>'+esc(spec.seed)+'</code>';
+  b.onclick=()=>rankOpen(date,tier);box.append(b);
+ }
+}
+function initSeeds(){
+ const date=$('seedDate');date.max=date.value=globalDay();date.onchange=seedList;
+ $('seedArchive').ontoggle=()=>{if($('seedArchive').open){date.max=globalDay();seedList()}};
+ $('seedReplay').onclick=()=>{
+  const spec=seedLookup($('seedInput').value);
+  if(!spec){$('seedStatus').textContent='Unknown seed. Paste a complete seed from today or an earlier call.';return}
+  rankOpen(spec.date,spec.tier);
+ };
+ $('seedInput').onkeydown=e=>{if(e.key==='Enter')$('seedReplay').click()};
+ $('seedVerify').onclick=async()=>{
+  const d=date.value,status=$('seedStatus');
+  if(!dayValid(d)||d>globalDay())return;
+  status.textContent='Checking the global log…';
+  try{
+   const data=await llAPI('seeds?date='+d);
+   if(d!==date.value)return;
+   const ok=data.date===d&&data.cases.length===4&&data.cases.every((r,i)=>{
+    const s=rankedSpec(d,i+1);
+    return ['date','tier','seed','generator','rngSeed','title','scene','injuries','vol','cold','tasks'].every(k=>JSON.stringify(r[k])===JSON.stringify(s[k]));
+   });
+   status.textContent=ok?'All four patients match the global log for '+dayLabel(d)+'.':'This copy differs from the global log. Open the latest LifeLine before playing for rating.';
+  }catch(e){if(d===date.value)status.textContent='Could not check the global log. You can still replay local cases.'}
+ };
+ seedList();
+ let day=globalDay();setInterval(()=>{const now=globalDay();if(day!==now){if(date.value===day)date.value=now;day=date.max=now;seedList()}},1000);
+}
+function seedDetail(spec){
+ $('rankTitle').insertAdjacentHTML('afterend','<div class="seed-line"><code>'+esc(spec.seed)+'</code> <button id="seedCopy">Copy seed</button></div>');
+ $('seedCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(spec.seed);$('rankMsg').textContent='Seed copied.';$('seedCopy').textContent='Copied ✓'}
+  catch{const f=$('rankText');f.hidden=false;f.value=spec.seed;f.focus();f.select();$('rankMsg').textContent='Copy the selected seed.'}
+ };
 }
 
 </script>

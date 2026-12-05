@@ -1,3 +1,21 @@
+-- Four public fictional calls per UTC day, independent of score retention.
+-- A later generator deployment must never silently replace a published call.
+CREATE TABLE IF NOT EXISTS daily_seeds (
+  day TEXT NOT NULL,
+  tier INTEGER NOT NULL CHECK(tier BETWEEN 1 AND 4),
+  seed TEXT NOT NULL UNIQUE,
+  generator INTEGER NOT NULL,
+  snapshot TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY(day,tier)
+);
+CREATE TRIGGER IF NOT EXISTS daily_seeds_keep_update BEFORE UPDATE ON daily_seeds BEGIN
+  SELECT RAISE(ABORT,'Published daily calls are immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS daily_seeds_keep_delete BEFORE DELETE ON daily_seeds BEGIN
+  SELECT RAISE(ABORT,'Published daily calls are immutable');
+END;
+
 -- One best performance per UTC date, tier and pseudonymous browser.
 -- No incident traces, wall-clock timestamps, profile data or IP addresses.
 CREATE TABLE IF NOT EXISTS runs (
