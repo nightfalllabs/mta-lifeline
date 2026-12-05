@@ -24,6 +24,7 @@ From the repository root, if Playwright isn’t already available, install it lo
 
 ```sh
 node tests/integration.cjs
+node tests/daily.cjs
 node tests/learn-test.cjs
 node tests/test-everyday.cjs
 node tests/test-score.cjs
@@ -32,4 +33,6 @@ node tests/test-timed.cjs
 
 Chrome is the default. Set the environment variable `BROWSER_CHANNEL` to `msedge` for Edge. Each script accepts an alternate HTML path as its first argument. The tests use disposable browser sessions with networking disabled.
 
-The [v0.9 release notes](RELEASE-v0.9.md) describe what these checks cover. A passing test can confirm that a lesson awarded the intended credit. It can’t establish that the medical content is correct or that someone understood it.
+The [v0.10 notes](RELEASE-v0.10.md) cover the shared challenge. The [v0.9 notes](RELEASE-v0.9.md) describe the original checks. A passing test can confirm that a lesson awarded the intended credit. It can’t establish that the medical content is correct or that someone understood it.
+
+Keep past daily cases reproducible. A shared link identifies a UTC date, and saved answers use the original choice indexes. When adding cases, keep the existing schedule for earlier dates and start a new schedule on an explicit future UTC date. Changing the original bank length, order, or answer indexes in place can silently change old results.
