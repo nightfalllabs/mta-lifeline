@@ -29,7 +29,7 @@ Selected references for changed material include the [Canadian Red Cross CPR lea
 
 ## Release checks
 
-Five offline browser suites are included under tests. See README for commands. Chrome and Edge ran the following checks on Windows.
+Five offline browser suites are included under tests. See [Working on LifeLine](CONTRIBUTING.md) for commands. Chrome and Edge ran the following checks on Windows.
 
 - Download, import and reload a profile with both daily tracks, an older date record, saved terms, card ratings and an unfinished hand. Reject malformed daily data.
 - Exercise title shortcuts, night theme, four Wall grades, triage assessment and tagging, and the logbook. Check horizontal overflow at widths of 320, 390, 768, 1024 and 1366 pixels.
