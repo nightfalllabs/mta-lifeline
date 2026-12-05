@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.10 · Daily First Aid</title>
+<title>MTA: LifeLine v0.9.1 · Daily First Aid</title>
 <meta property="og:title" content="LifeLine · Daily First Aid">
 <meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
 <meta property="og:type" content="website">
@@ -1292,7 +1292,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.10</span>
+      <span class="ver-pill mono">v0.9.1</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1371,7 +1371,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.10 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.1 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1677,7 +1677,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.10 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.1 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -5926,7 +5926,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.10 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.1 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -6009,7 +6009,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.10 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.1 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -7717,7 +7717,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.10 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.1 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -7837,7 +7837,7 @@ function buildDailyShareText(p){
   const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
   const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
   const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.10 \u00b7 '+d.date+'\n'+
+  return 'MTA LifeLine v0.9.1 \u00b7 '+d.date+'\n'+
     d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
     dots+' ('+p.seqErrors.length+' sequence errors)';
 }

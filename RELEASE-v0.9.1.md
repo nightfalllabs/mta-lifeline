@@ -1,7 +1,7 @@
-# MTA LifeLine v0.10
+# MTA LifeLine v0.9.1
 5 December 2026
 
-[Play Daily First Aid](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Download the offline HTML](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.10/mta-lifeline-v0.10.html)
+[Play Daily First Aid](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Download the offline HTML](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.1/mta-lifeline-v0.9.1.html)
 
 Everyone gets the same fictional patient and three decisions to make. The case changes at midnight UTC. You can invite someone before you start or send them your result afterwards.
 
