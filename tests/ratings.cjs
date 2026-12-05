@@ -76,7 +76,9 @@ async function main(){
     const response=path=>p.waitForResponse(r=>r.request().method()!=='OPTIONS'&&new URL(r.url()).pathname==='/v1/'+path);
     async function clickAndWait(id,path){await Promise.all([response(path),p.click('#'+id)])}
     async function openCall(){
-      await p.goto(link);await p.reload();await p.waitForSelector('#rankStart');
+      await p.goto(link);await p.reload();await p.waitForSelector('#llStart');
+      assert(!await p.isVisible('#rankStart'));
+      assert(!await p.isVisible('#rankPost'));
       await p.evaluate(()=>{META.prebrief=META.hudSeen=true;META.opId='PRIVATE-TEST-NAME'});
     }
     await p.goto(file);
@@ -103,7 +105,8 @@ async function main(){
     assert(!calls.some(c=>c.path==='/v1/start'),'Cancellation spent a rated attempt');
     unavailable=true;
     p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
-    assert(await p.isVisible('#rankStart'),'Practice must remain available after a failed reservation');
+    await p.waitForFunction(()=>!document.querySelector('#llStart').disabled);
+    assert(!await p.isVisible('#rankStart'),'A service error must not unlock practice');
     unavailable=false;
     p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
     await p.waitForSelector('#scr-game.on');
@@ -116,6 +119,9 @@ async function main(){
     assert.deepEqual(fields,expected);
     assert(await p.evaluate(({date,tier,trace})=>verifyRanked(date,tier,trace).eligible,submitted[0].body));
     await p.waitForSelector('#rankAAR');await fits(p,'#rankAAR');
+    assert(!await p.isVisible('#btnAgain')||await p.isDisabled('#btnAgain'),'No daily restart in debrief');
+    await p.evaluate(()=>document.getElementById('btnAgain')?.click());
+    assert(await p.isVisible('#scr-aar.on'),'Even an accidental replay event must leave the debrief intact');
     await p.waitForSelector('#llResult button');
     await p.goto(file);await p.reload();await p.click('#llProfileOpen');
     await clickAndWait('llPending button','finish');
@@ -123,13 +129,23 @@ async function main(){
     assert.deepEqual(calls.filter(c=>c.path==='/v1/finish').at(-1).body,submitted[0].body);
     assert.equal(await p.evaluate(()=>localStorage.getItem('ll.pending1')),null);
     await openCall();
-    if(await p.isVisible('#llStart')&&await p.isEnabled('#llStart')){
+    assert(await p.isDisabled('#llStart'),'Used attempt remains locked after reload');
+    await p.click('#rankBack');await p.click('#seedArchive summary');
+    await p.fill('#seedInput',expected.seed);await p.click('#seedReplay');
+    await p.waitForSelector('#scr-ranked.on');
+    assert(await p.isDisabled('#llStart'),'Pasting a used seed cannot restore an attempt');
+    assert(!await p.isVisible('#rankStart'));
+    await p.click('#rankShell [data-grade="2"]');
+    assert(await p.isEnabled('#llStart'),'Other colours remain available');
+    // Stale local state must defer to the server and lock after an already-used response.
+    await p.evaluate(id=>{localStorage.clear();localStorage.setItem('ll.board.id',id)},player);
+    await openCall();
+    if(await p.isEnabled('#llStart')){
       p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
-      assert(await p.isVisible('#rankStart'),'Duplicate reservation must not launch a second rated run');
+      await p.waitForFunction(()=>document.querySelector('#llStart').disabled);
     }
-    await p.click('#rankStart');await p.waitForSelector('#scr-game.on');
-    assert(await p.evaluate(completeGreen));
-    assert.equal(calls.filter(c=>c.path==='/v1/finish').length,2,'Practice modified the rating');
+    assert(await p.isVisible('#scr-ranked.on'),'Duplicate start must not launch a game');
+    assert.equal(calls.filter(c=>c.path==='/v1/finish').length,2,'Retries only resend a settlement');
     // A fresh browser identity gets the direct success path, including its receipt.
     await p.evaluate(()=>localStorage.clear());
     started=finished=false;equipped='';
@@ -142,10 +158,17 @@ async function main(){
     await p.locator('#llResult').getByText(/\+8 LLR/).waitFor();
     assert.match(await p.innerText('#llResult'),/1008 LLR/);
     assert.notEqual(calls.filter(c=>c.path==='/v1/finish').at(-1).body.player,player);
+    assert(!await p.isVisible('#btnAgain')||await p.isDisabled('#btnAgain'));
+    // Reload after accepting but before handoff. The start already counts.
+    await p.evaluate(()=>localStorage.clear());started=finished=false;
+    await openCall();
+    p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
+    await p.waitForSelector('#scr-game.on');
+    await openCall();assert(await p.isDisabled('#llStart'),'Reload cannot undo a start');
     assert(calls.every(c=>!c.url.includes(player)),'Browser ID exposed in URL');
     assert(!JSON.stringify(calls).includes('PRIVATE-TEST-NAME'));
     assert.deepEqual(errors,[]);
-    console.log('PASS mobile profile, title, lifetime board, consent, unavailable service, rated handoff, privacy and practice.');
+    console.log('PASS mobile profile, title, lifetime board, consent, unavailable service, rated handoff, privacy and one-shot enforcement.');
   } finally {await browser.close()}
 }
 main().catch(e=>{console.error(e,errors);process.exitCode=1});

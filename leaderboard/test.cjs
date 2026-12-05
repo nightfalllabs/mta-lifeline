@@ -49,12 +49,7 @@ async function main(){
     static now(){return realDate.parse(clock+'T12:00:00Z')}
   };
   connect();
-  // Synthetic outcomes isolate database sorting, ties, throttling and validation from the game.
-  service=await worker(read('rules.js')+`
-    verifyRanked=function(_d,_t,trace){
-      const [score,accuracy,completion,timeMs]=trace[0][1].split('-').map(Number);
-      return {eligible:true,score,accuracy,completion,timeMs};
-    };`);
+  service=await worker(read('rules.js'));
   const [published,parallel]=await Promise.all([req('seeds'),req('seeds?date='+today)]);
   assert.deepEqual(published,parallel);
   assert.deepEqual(published.cases.map(c=>c.tier),[1,2,3,4]);
@@ -68,40 +63,44 @@ async function main(){
   await req('start',{...board(333),seed:'wrong'},409);
   const list='board?date='+today+'&tier=1';
   assert.deepEqual(await req(list),{date:today,tier:1,total:0,rows:[],mine:null});
-  await req('board',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
+  await req('finish',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
   await req(list,undefined,403,{headers:{Origin:'https://example.net'}});
   await req(list+'&player='+player(1),undefined,400);
   await req('read',undefined,405);
-  await req('board','{',400);
-  await req('board','x'.repeat(17000),413);
-  await req('board',submit(1,'x'),415,{headers:{'Content-Type':'text/plain'}});
-  await req('board',{...submit(1,'x'),score:100},400);
-  await req('board',{...board(1),trace:Array(257).fill([0,'x'])},400);
-  await req('board',{...board(1),trace:[[1,'x',{}]]},400);
+  await req('finish','{',400);
+  await req('finish','x'.repeat(17000),413);
+  await req('finish',submit(1,'x'),415,{headers:{'Content-Type':'text/plain'}});
+  await req('finish',{...submit(1,'x'),score:100},400);
+  await req('finish',{...board(1),trace:Array(257).fill([0,'x'])},400);
+  await req('finish',{...board(1),trace:[[1,'x',{}]]},400);
   await req('read',{...board(1),player:'not a player'},400);
   await req('read',board(1,5),400);
   await req('read',{...board(1),date:'2026-12-04'},409);
   await req('read',board(1),429,{env:{...env,READ_LIMIT:{limit:()=>({success:false})}}});
-  await req('board',submit(1,'x'),429,{env:{...env,WRITE_LIMIT:{limit:()=>({success:false})}}});
-  await req('board',submit(1,'x'),422);
+  await req('finish',submit(1,'x'),429,{env:{...env,WRITE_LIMIT:{limit:()=>({success:false})}}});
+  await req('board',submit(1,'x'),405);
   await req('read',board(1),503,{env:{...env,DB:{}}});
-  let first=await req('board',submit(1,'55-80-90-2000'));
-  assert(first.improved);assert.equal(first.total,1);
+  // Pre-upgrade rows keep their historical ordering but cannot be replaced.
+  const digest=i=>require('node:crypto').createHash('sha256').update('mtall/v1/'+player(i)).digest('hex');
+  const legacy=(i,score,accuracy,completion,time,tier=1)=>sql.prepare('INSERT INTO runs VALUES(?,?,?,?,?,?,?)')
+    .run(today,tier,digest(i),score,accuracy,completion,time);
+  legacy(1,80,80,80,4000);
+  const first=await req('read',board(1));
+  assert.equal(first.total,1);
   assert.match(first.mine.name,/^[A-Za-z]+ [A-Za-z]+ [0-9A-F]{6}$/);
   assert(!JSON.stringify(first).includes(player(1)));
-  for(const code of ['55-80-90-2000','54-99-99-1000','55-79-99-1000','55-80-89-1000','55-80-90-3000']){
-    const res=await req('board',submit(1,code));assert.equal(res.improved,false);assert.deepEqual(res.mine,first.mine);
-  }
-  for(const code of ['55-80-90-1950','55-80-91-2500','55-81-80-3000','80-80-80-4000'])
-    assert((await req('board',submit(1,code))).improved);
-  await req('board',submit(2,'80-80-80-4000'));
-  await req('board',submit(3,'80-80-80-4050'));
-  await req('board',submit(4,'80-80-79-1000'));
-  await req('board',submit(5,'80-79-100-500'));
+  await req('start',board(1),409);
+  assert.equal((await req('profile',{player:player(1)})).mine,null);
+  assert.deepEqual(await req('read',board(1)),first);
+  legacy(2,80,80,80,4000);
+  legacy(3,80,80,80,4050);
+  legacy(4,80,80,79,1000);
+  legacy(5,80,79,100,500);
   assert.deepEqual((await req(list)).rows.map(r=>r.rank),[1,1,3,4,5]);
-  for(let i=6;i<=20;i++)await req('board',submit(i,'90-80-80-'+i*50));
+  for(let i=6;i<=20;i++)legacy(i,90,80,80,i*50);
   const own=await req('read',board(5));assert.equal(own.total,20);assert.equal(own.rows.length,10);assert.equal(own.mine.rank,20);
-  const separate=await req('board',submit(1,'10-20-30-4000',2));
+  legacy(1,10,20,30,4000,2);
+  const separate=await req('read',board(1,2));
   assert.equal(separate.total,1);assert.equal(separate.mine.name,first.mine.name);
   const pages=await Promise.all([req('overall?page=0'),req('overall?page=1')]);
   const all=pages.flatMap(p=>p.rows),combined=all.find(r=>r.name===first.mine.name);
@@ -119,13 +118,8 @@ async function main(){
   console.log('PASS SQL persistence, isolation, ties, exact personal ranks, idempotency, expiry, input limits, CORS and rate controls.');
   service=await worker(read('rules.js'));
   const trace=[[0,'call'],[0,'begin'],[4000,'open1'],[4000,'press'],[4000,'begin'],[10000,'dress'],[10000,'begin'],[14000,'response'],[14000,'safe']];
-  const real=await req('board',{...board(88),trace});assert(real.improved);assert(real.mine.score>0);
-  const duplicate=await req('board',{...board(88),trace});assert(!duplicate.improved);
-  await req('board',{...board(89),trace:[[0,'call']]},422);
-  await req('board',{...board(89),trace:trace.map(([_,code])=>[0,code])},422);
-  await req('board',{...board(89),trace:[[0,'injected']]},422);
-  assert.equal((await req('read',board(89))).mine,null);
-  console.log('PASS real ranked replay, duplicate, incomplete, impossible timing and unknown action.',real.mine);
+  await req('board',{...board(88),trace},405);
+  await req('finish',{...board(88),trace},409);
   const id=91,who={player:player(id)},start=board(id),finish={...start,trace};
   assert.equal((await req('profile',who)).mine,null);
   await req('finish',finish,409);
@@ -151,9 +145,11 @@ async function main(){
   assert(!(await req('finish',{...loss,trace:[]})).eligible);
   assert(!(await req('finish',{...loss,trace})).eligible);
   assert.equal((await req('read',loss)).mine,null);
-  await req('board',{...loss,trace});
-  const comeback=(await req('profile',{player:loss.player})).mine;
-  assert(comeback.unlocked.includes('Git Gud'));assert.equal(comeback.rating,976);
+  await req('board',{...loss,trace},405);
+  assert((await req('start',loss)).already);
+  assert((await req('start',start)).already);
+  const unchanged=(await req('profile',{player:loss.player})).mine;
+  assert(!unchanged.unlocked.includes('Git Gud'));assert.equal(unchanged.rating,976);
   const standings=await req('ratings');
   assert.equal(standings.total,2);assert.equal(standings.rows[0].rank,1);
   assert.equal(standings.rows[0].name,win.mine.name);
@@ -163,7 +159,7 @@ async function main(){
   assert(!(await req('ratings?page=10')).rows[0].elite);
   sql.close();connect();
   assert.equal((await req('profile',who)).mine.rating,1008);
-  console.log('PASS rated starts, losses, duplicate settlement, daily best, comeback, titles, Elite cutoff and persistence.');
+  console.log('PASS rated starts, losses, duplicate settlement, one-shot posting, comeback, titles, Elite cutoff and persistence.');
   clock='2026-12-06';
   await service.scheduled({scheduledTime:Date.parse(clock+'T00:00:00Z')},env);
   const count=()=>sql.prepare('SELECT COUNT(*) n FROM daily_seeds').get().n;
@@ -178,13 +174,33 @@ async function main(){
   const call={...board(333),date:clock};
   for(const bad of [undefined,null,archived.cases[0].seed,fresh.cases[1].seed]){
     await req('start',{...call,seed:bad},409);
-    await req('board',{...call,seed:bad,trace},409);
+    await req('finish',{...call,seed:bad,trace},409);
   }
   assert.equal((await req('profile',{player:call.player})).mine,null);
   const started=await req('start',{...call,seed});assert.equal(started.already,false);
   await req('finish',{...call,seed:'wrong',trace:[]},409);
   assert.equal((await req('finish',{...call,seed,trace:[]})).already,false);
-  await req('board',{...call,seed,trace:[[0,'safe']]},422);
+  assert((await req('finish',{...call,seed,trace:[[0,'safe']]})).already);
+  await req('board',{...call,seed,trace},405);
+  // Exercise comeback achievements and legacy preservation without constructing
+  // specific treatment traces for every generated Black case.
+  service=await worker(read('rules.js')+'\nverifyRanked=(_d,_t,trace)=>trace.length?{eligible:true,score:100,timeMs:90000}:{eligible:false};');
+  const next={...loss,date:clock,seed};
+  assert.equal((await req('start',next)).already,false);
+  const recovered=await req('finish',{...next,trace});
+  assert(recovered.mine.unlocked.includes('Git Gud'));
+  assert(!recovered.mine.unlocked.includes('The Chosen Undead'));
+  const black={...next,tier:4,seed:fresh.cases[3].seed};
+  await req('start',black);
+  const failed=await req('finish',{...black,trace:[]});
+  assert(!failed.mine.unlocked.includes('The Chosen Undead'));
+  const later='2026-12-07';clock=later;
+  const nextBlack={...black,date:clock,seed:(await req('seeds')).cases[3].seed};
+  await req('start',nextBlack);
+  assert((await req('finish',{...nextBlack,trace})).mine.unlocked.includes('The Chosen Undead'));
+  clock='2026-12-06';
+  sql.prepare('UPDATE attempts SET comeback=2 WHERE player=?').run(digest(91));
+  assert((await req('profile',who)).mine.unlocked.includes('Git Gud'));
   service=await worker(read('rules.js')+`
     const original=rankedSpec;
     rankedSpec=(d,t)=>({...original(d,t),title:'Changed after publication'});
@@ -196,7 +212,7 @@ async function main(){
   clock='2027-01-10';
   await service.scheduled({},env);
   assert.deepEqual(await req('seeds?date='+today),published);
-  assert.equal(count(),12);
+  assert.equal(count(),16);
   console.log('PASS daily seed publication, concurrent requests, archive retention, stale clients, rating protection and generator drift.');
 }
 main().catch(e=>{console.error(String(e).slice(0,500));process.exitCode=1}).finally(()=>{

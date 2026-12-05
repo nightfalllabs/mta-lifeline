@@ -7,7 +7,7 @@ const date = '2026-12-06';
 const hash = '#ranked=' + date + '&tier=1';
 const row = {rank:1,name:'Amber Badger ABCDEF',score:100,accuracy:100,completion:100,timeMs:18000};
 const calls = [], errors = [];
-let unavailable = false, posted = false;
+let unavailable = false;
 
 // Keep all QA traffic inside the test, even when the release points at production.
 async function mock(route) {
@@ -26,8 +26,8 @@ async function mock(route) {
   const data = method === 'GET' ? Object.fromEntries(url.searchParams) : req.postDataJSON();
   calls.push({method,path:url.pathname,data,url:url.href});
   if (unavailable) return route.fulfill({status:503,headers,json:{error:'Leaderboard unavailable. Your local practice still works.'}});
-  if (method === 'POST' && url.pathname === '/v1/board') posted = true;
-  return route.fulfill({headers,json:{date,tier:1,total:1,rows:[row],mine:posted?row:null,improved:posted}});
+  assert.equal(method,url.pathname==='/v1/board'?'GET':'POST');
+  return route.fulfill({headers,json:{date,tier:1,total:1,rows:[row],mine:method==='POST'?row:null}});
 }
 
 async function open(browser, width, timezoneId, fragment = '') {
@@ -48,7 +48,7 @@ async function fits(p) {
     el=>el.scrollWidth<=el.clientWidth+1)), 'Board fits the viewport');
 }
 
-// Drive the real simulator to handoff so posting exercises the saved trace.
+// Archived practice uses the simulator but must never post or spend a daily start.
 function completeRun() {
   S.paused=false;
   const finish=()=>{for(let k=0;k<500&&S.channel&&!S.over;k++)rankAdvance(.05)};
@@ -79,6 +79,8 @@ function completeRun() {
     assert((await p.innerText('#rankShell')).includes(spec.seed));
     await fits(p);
     assert(!await p.isVisible('#rankPost'));
+    assert(!await p.isVisible('#rankStart'));
+    assert(await p.isEnabled('#llStart'));
     await p.click('#seedCopy');
     assert.equal(await p.evaluate(()=>window.copied),spec.seed);
     await p.click('#rankCopy');
@@ -113,6 +115,8 @@ function completeRun() {
     await archive.waitForSelector('#scr-ranked.on');
     assert.equal(new URL(archive.url()).hash,hash);
     assert.equal(await archive.innerText('#rankShell h1'),spec.title);
+    assert(!await archive.isVisible('#rankStart'),'Pasting today’s seed must not enable practice');
+    assert(await archive.isEnabled('#llStart'));
     await archive.close();
     const other=await open(browser,1100,'Pacific/Auckland',hash);
     await other.waitForSelector('#scr-ranked.on');
@@ -129,20 +133,21 @@ function completeRun() {
     await other.waitForSelector('#rankToday');
     assert(await other.isVisible('#rankStart'));
     assert(!await other.isVisible('#rankRead'));
+    await other.evaluate(()=>{META.prebrief=META.hudSeen=true});
+    await other.click('#rankStart');
+    assert(await other.evaluate(completeRun));
+    await other.waitForSelector('#rankAAR');
+    await other.click('#btnAgain');
+    await other.waitForSelector('#scr-game.on');
+    assert(await other.evaluate(completeRun));
+    await other.waitForSelector('#rankAAR');
+    await other.goto(file+'#ranked=2026-12-05&tier=1');
     await other.click('#rankToday');
     assert.equal(new URL(other.url()).hash,hash);
     await other.close();
     assert.deepEqual(calls,[],'Opening and sharing are local');
 
     await p.evaluate(()=>{META.prebrief=META.hudSeen=true;META.opId='PRIVATE-DO-NOT-SEND'});
-    await p.click('#rankStart');
-    assert(await p.evaluate(completeRun));
-    await p.click('#rankAAR button');
-    await p.waitForSelector('#rankPost');
-    await p.goto(file+hash);
-    await p.reload();
-    await p.waitForSelector('#rankPost');
-    assert.deepEqual(calls,[],'Finishing and restoring a best never auto-post');
     unavailable=true;
     await p.click('#rankRead');
     await p.getByText(/unavailable/i).first().waitFor();
@@ -150,7 +155,7 @@ function completeRun() {
     await p.click('#rankRead');
     await p.locator('#rankRows').getByText(row.name).waitFor();
     await fits(p);
-    assert(!posted);
+
     assert.equal(calls.length,2);
     for(const c of calls){
       assert.equal(c.method,'GET');
@@ -158,29 +163,17 @@ function completeRun() {
       assert.deepEqual(c.data,{date,tier:'1'});
     }
     assert.equal(await p.evaluate(()=>localStorage.getItem('ll.board.id')),null);
-    await Promise.all([
-      p.waitForResponse(r=>r.url().includes('/v1/board')&&r.request().method()==='POST'),
-      p.click('#rankPost')
-    ]);
-    const submission=calls.at(-1);
-    assert.equal(submission.path,'/v1/board');
-    assert.equal(submission.method,'POST');
-    assert.deepEqual(Object.keys(submission.data).sort(),['date','player','seed','tier','trace']);
-    assert.equal(submission.data.seed,spec.seed);
-    assert.match(submission.data.player,/^[a-f0-9]{32}$/);
-    assert.equal(submission.data.date,date);
-    assert.equal(submission.data.tier,1);
-    assert(await p.evaluate(({date,tier,trace})=>verifyRanked(date,tier,trace).eligible,submission.data));
-    await p.getByText('Your place',{exact:true}).waitFor();
+    const player='ab'.repeat(16);
+    await p.evaluate(id=>localStorage.setItem('ll.board.id',id),player);
     await p.reload();
     await p.click('#rankRead');
     await p.getByText('Your place',{exact:true}).waitFor();
-    assert.equal(calls.length,4);
+    assert.equal(calls.length,3);
     assert.equal(calls.at(-1).path,'/v1/read');
     assert.equal(calls.at(-1).method,'POST');
-    assert.deepEqual(calls.at(-1).data,{date,tier:1,player:submission.data.player});
+    assert.deepEqual(calls.at(-1).data,{date,tier:1,player});
     assert(!JSON.stringify(calls).includes('PRIVATE-DO-NOT-SEND'));
     assert.deepEqual(errors,[]);
-    console.log('Ranked mobile, UTC links, opt-in, recovery, saved best and verified submission passed.');
+    console.log('Ranked mobile, UTC links, archive replay, seed restrictions, recovery and private rank reads passed.');
   } finally { await browser.close() }
 })().catch(e=>{console.error(e,errors);process.exitCode=1});

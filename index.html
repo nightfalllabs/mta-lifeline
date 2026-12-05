@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.4 · Daily First Aid</title>
+<title>MTA: LifeLine v0.9.5 · Daily First Aid</title>
 <meta property="og:title" content="LifeLine · Daily First Aid">
 <meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
 <meta property="og:type" content="website">
@@ -177,9 +177,6 @@ h3{font-weight:750;letter-spacing:-.015em;color:var(--ink);}
 
 .title-stage{max-width:960px;min-height:calc(100dvh - 96px);margin:0 auto;padding:24px 28px 44px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;gap:22px;position:relative;}
-.hero-map-art{width:min(540px,92vw);height:78px;display:block;overflow:visible;}
-.pulsepath{stroke-dasharray:620;stroke-dashoffset:620;animation:pulsedraw 1.25s cubic-bezier(.25,.8,.25,1) .15s forwards;}
-@keyframes pulsedraw{to{stroke-dashoffset:0;}}
 .hero-holds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:4px;}
 .hero-cta{font-size:1.05rem;padding:15px 32px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;}
@@ -1103,8 +1100,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
 
 /* Short sessions and narrow screens */
-.welcome h1{font-size:clamp(2.4rem,6vw,4.3rem);letter-spacing:-.055em;line-height:1.12;margin:4px 0 10px}
-.welcome p{max-width:55ch;line-height:1.55;color:var(--dim);margin:auto}
 .shortcuts{display:grid;width:100%;max-width:805px;grid-template-columns:repeat(3,1fr);gap:12px}
 .shortcuts button{--route:var(--accent);display:flex;align-items:start;flex-direction:column;gap:7px;border-radius:16px;padding:20px;text-align:left;white-space:normal;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-top:5px solid var(--route)}
 .shortcuts button:hover{border-color:var(--route);background:color-mix(in srgb,var(--route) 8%,var(--panel))}
@@ -1118,7 +1113,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 @media(max-width:840px){
  .screen{scrollbar-gutter:auto}
  .title-stage{gap:14px;padding:10px 16px 30px;min-height:0}
- .hero-map-art{height:44px;width:min(330px,90vw)}
  .gym-header{position:relative}
  .gym-header-in{gap:8px;justify-content:space-between;padding:8px 12px}
  .gym-nav{order:3;gap:1px;padding:4px}
@@ -1164,7 +1158,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  .hero-cta-row button{padding:12px 15px;font-size:.9rem}
  .hero-cta-row #btnEnter{width:100%;justify-content:center}
  .mm-topbar{justify-content:center}
- .welcome p{font-size:.94rem}
 }
 
 
@@ -1204,9 +1197,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 }
 /* Daily First Aid shares the Wall palette and works without external assets. */
 .title-stage{justify-content:flex-start;gap:17px;padding-top:0}
-.title-stage .hero-map-art{height:42px;max-width:330px}
-.welcome h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:0}
-.welcome .eyebrow{margin-bottom:4px}
 .day-feature,.day-sheet{width:100%;max-width:730px;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:clamp(17px,4vw,30px);line-height:1.48;overflow-wrap:anywhere}
 .day-feature{position:relative;max-width:805px;border-top:5px solid var(--tg)}
 .day-feature h2,.day-sheet h1{font-size:clamp(1.52rem,4vw,2rem);line-height:1.16;letter-spacing:-.03em;color:var(--ink);margin:8px 0}
@@ -1267,11 +1257,9 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 .day-week button[aria-current=date]{outline:2px solid var(--accent);outline-offset:1px}
 .day-week small{font-size:.72rem}
 .day-week button:focus-visible{outline:3px solid var(--ink)}
-@media(prefers-reduced-motion:reduce){.pulsepath{stroke-dashoffset:0}}
 @media(max-width:770px){.day-shell{padding:12px 12px 30px}}
 @media(max-width:600px){
  .title-stage{gap:12px}
- .title-stage .hero-map-art{height:25px;width:190px}
  .day-feature .day-actions{gap:8px}
  .day-feature .day-actions button{flex:1 1 auto;padding:10px}
  .day-feature .day-grid b{width:23px;height:23px;font-size:.75rem;border-radius:6px}
@@ -1369,6 +1357,20 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #seedRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:14px 0}
 #seedRows button{text-align:left;overflow-wrap:anywhere;line-height:1.5}
 #seedRows code,.seed-line code{font-size:.84rem;overflow-wrap:anywhere}
+</style><style>
+.ll-brand{--mint:#5ce0af;width:min(100%,805px);display:flex;align-items:center;justify-content:center;gap:.16em;font-size:clamp(43px,10vw,82px);color:var(--ink);padding:.14em 0 .1em}
+.light .ll-brand{--mint:#087653}
+.ll-brand h1{font:italic 800 1em/1.04 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin:0;padding-right:.1em;color:inherit}
+.ll-brand h1 span{color:var(--mint)}
+.ll-caption{font:750 .145em/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.45em;white-space:nowrap}
+.ll-heart{width:1.27em;flex:none;animation:llBeat 1.15s ease-out .25s 2}
+.ll-wing{width:0;flex:1;max-width:2.25em;color:var(--mint);fill:currentColor;margin:0 .14em}
+.ll-wing:last-child{transform:scaleX(-1)}
+.ll-wire{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.62;animation:llTrace 1.25s ease-out}
+@keyframes llTrace{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
+@keyframes llBeat{0%,35%,100%{transform:scale(1)}10%{transform:scale(1.065)}22%{transform:scale(1.035)}}
+@media(max-width:570px){.ll-wing{display:none}.ll-brand{font-size:clamp(42px,13vw,70px)}.ll-caption{font-size:max(9px,.15em);letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ll-heart,.ll-wire{animation:none}}
 </style></head>
 <body>
 <!-- Top-level floating toasts (visible on every screen) -->
@@ -1378,7 +1380,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.4</span>
+      <span class="ver-pill mono">v0.9.5</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1388,25 +1390,27 @@ details.lib-roots[open] summary{margin-bottom:12px;}
   </header>
 
   <main class="title-stage">
-    <svg class="hero-map-art" viewBox="0 0 540 78" aria-hidden="true">
-      <path d="M12,48 H120 C140,48 148,20 172,20 H226" fill="none" stroke="var(--ty)" stroke-width="6" stroke-linecap="round" opacity=".55"/>
-      <path d="M322,58 H402 C424,58 432,32 456,32 H528" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" opacity=".5"/>
-      <path class="pulsepath" d="M10,42 H186 l14,-10 14,18 18,-44 18,52 14,-24 10,8 H530" fill="none" stroke="var(--tg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="172" cy="20" r="7" fill="var(--ty)" stroke="var(--panel)" stroke-width="3"/>
-      <circle cx="242" cy="42" r="7" fill="var(--tr)" stroke="var(--panel)" stroke-width="3"/>
-      <circle cx="456" cy="32" r="7" fill="var(--accent)" stroke="var(--panel)" stroke-width="3"/>
-      <circle cx="524" cy="42" r="7" fill="var(--tg)" stroke="var(--panel)" stroke-width="3"/>
-    </svg>
-
-    <div class="welcome">
-      <div class="eyebrow">MTA · Medical Training Aid</div>
-      <h1>LifeLine</h1>
-
-    </div>
-    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Your best posted score in each colour counts towards 400. Faster combined simulation time breaks a tie.</p><div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">Rating & titles</button></div>
+    <header class="ll-brand">
+ <svg class="ll-wing" aria-hidden="true" viewBox="0 0 182 60"><path d="M2 32H48Q54 32 58 26T68 32H82L91 40L101 7L113 53L122 26L129 32H179" pathLength="100" class="ll-wire"/><circle cx="179" cy="32" r="3.2"/></svg>
+ <svg class="ll-heart" viewBox="0 0 112 106" aria-hidden="true">
+ <defs><clipPath id="llHeartCut"><path d="M56 100 14 59C-13 31 18 -9 46 11L56 19 66 11C94 -9 125 31 98 59Z"/></clipPath></defs>
+ <g clip-path="url(#llHeartCut)">
+ <path fill="#101720" d="M0 0H112V106H0Z"/>
+ <path fill="#28c491" d="M0 0H65L0 81Z"/>
+ <path fill="#ffcb45" d="M65 0H99L16 103H0V81Z"/>
+ <path fill="#ff525a" d="M99 0H112V31L52 106H14Z"/>
+ <path fill="#000" opacity=".14" d="M0 48 56 100 112 42V106H0Z"/>
+ <path fill="none" stroke="#121923" stroke-width="12" stroke-linejoin="round" d="M0 51H36L43 42L50 61L60 26L69 65L77 51H112"/>
+ <path fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" d="M0 51H36L43 42L50 61L60 26L69 65L77 51H112"/>
+ </g><path fill="none" stroke="currentColor" stroke-opacity=".47" stroke-width="1.6" d="M56 100 14 59C-13 31 18 -9 46 11L56 19 66 11C94 -9 125 31 98 59Z"/>
+ </svg>
+ <div><h1>Life<span>Line</span></h1><div class="ll-caption">MTA · Medical Training Aid</div></div>
+ <svg class="ll-wing" aria-hidden="true" viewBox="0 0 182 60"><path d="M2 32H48Q54 32 58 26T68 32H82L91 40L101 7L113 53L122 26L129 32H179" pathLength="100" class="ll-wire"/><circle cx="179" cy="32" r="3.2"/></svg>
+ </header>
+    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. One shot per colour, online. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Each colour gives you one shot at 100 points. All four count towards 400. Faster combined simulation time breaks a tie.</p><div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">Rating & titles</button></div>
 <section id="llPanel" hidden><h2>LifeLine Rating · Trial</h2>
-<p>Start at 1,000 LLR. Choose one rated attempt per colour each UTC day. A harder call offers more points for a perfect run. Complete the checklist and hand off safely to earn credit. Your accuracy decides how much. Time only breaks ties on the daily board. A perfect first Green call takes you from 1,000 to 1,008. A loss takes you to 976.</p>
-<p>Practice is unlimited. Your rating carries over and never decays. Ranks and titles are for fun. They don’t represent medical qualifications.</p>
+<p>Start at 1,000 LLR. You get one attempt per colour each UTC day. A harder call offers more points for a perfect run. Complete the checklist and hand off safely to earn credit. Your accuracy decides how much. Time only breaks ties on the daily board. A perfect first Green call takes you from 1,000 to 1,008. A loss takes you to 976.</p>
+<p>Practise older calls or use the Wall whenever you like. Your rating carries over and never decays. Ranks and titles are for fun. They don’t represent medical qualifications.</p>
 <div class="day-actions"><button id="llConnect">Load my rating</button><button id="llStandings">Worldwide ratings</button></div>
 <p class="day-small">Loading your rating uses your browser ID. Clearing browser storage can lose access. The ID stays out of shared links and exported saves.</p>
 <p id="llStatus" role="status"></p><div id="llPending"></div><div id="llMine"></div><div id="llList"></div>
@@ -1418,7 +1422,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div id="seedRows"></div>
 <label for="seedInput">Injury seed</label>
 <div class="seed-line"><input id="seedInput" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Paste a seed"><button id="seedReplay">Open call</button></div>
-<p class="day-small">The list works offline. Compare it with the saved worldwide record when connected.</p>
+<p class="day-small">Older calls work offline. Compare it with the saved worldwide record when connected.</p>
 <button id="seedVerify">Check global log</button><p id="seedStatus" role="status"></p></details></section>
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
@@ -1464,7 +1468,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.4 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.5 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1514,7 +1518,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <div class="day-meta"><span id="dayHomeStats"></span><span>Next case in <span data-day-clock></span></span></div>
       <button class="day-link" id="yesterdayDaily" hidden>Yesterday’s case</button>
     </section>
-      <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><!-- Today's Daily Calls -->
+      <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. One shot per colour. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><!-- Today's Daily Calls -->
       <div>
         <div class="wall-section-head" style="margin-bottom:10px;">
           <h2>Daily simulations</h2>
@@ -1782,7 +1786,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.4 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.5 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -5904,6 +5908,7 @@ function buildAutopsy(p){
     '</div>';
 }
 function showAAR(){
+  $('btnAgain').hidden=!!S.ranked&&S.ranked.date===globalDay();
   phase='aar';
   const p=S;
   $('aarScore').style.color='var(--ink)';
@@ -6031,7 +6036,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.4 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.5 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -6114,7 +6119,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.4 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.5 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -7062,7 +7067,7 @@ $('btnQuit').onclick=()=>{ if(!S||S.over){ phase='lobby'; renderLobby(); show('s
   finishRun(S.lesson?'fail':'quit'); showAAR(); };
 $('btnHandoff').onclick=requestHandoff;
 $('btnEvac').onclick=()=>{ if(S&&!S.over&&!S.paused){ sfx.ui(); callEvac(); renderCrit(); } };
-$('btnAgain').onclick=()=>{ sfx.start();
+$('btnAgain').onclick=()=>{ if(S.ranked&&S.ranked.date===globalDay())return; sfx.start();
   if(S.lesson) startGame(S.lesson.tierEq, lessonCfgOf(S.lesson));
   else if(S._replay) startGame(S._replay.tier, S._replay.cfg, S._replay.opts);
   else startGame(S.tier); };
@@ -7271,7 +7276,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   if($('opId') && META.opId) $('opId').value=META.opId;
   llBay('wall');
   renderLobby();
-  initDay();initRank();initSeeds();initLL();initOverall();
+  initDay();initLL();initRank();initSeeds();initOverall();
   requestAnimationFrame(frame);
 })();
 
@@ -7822,7 +7827,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.4 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.5 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -7942,7 +7947,7 @@ function buildDailyShareText(p){
   const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
   const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
   const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.9.4 \u00b7 '+d.date+'\n'+
+  return 'MTA LifeLine v0.9.5 \u00b7 '+d.date+'\n'+
     d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
     dots+' ('+p.seqErrors.length+' sequence errors)';
 }
@@ -13755,7 +13760,7 @@ function rankedResult(p){
 }
 
 // Daily calls stay offline until a player explicitly opens or posts to the board.
-const rankAPI='https://mtall-leaderboard.nightfalllabs-mtall.workers.dev',rankNames=['','Green','Yellow','Red','Black'],rankCache=new Map();
+const rankAPI='https://mtall-leaderboard.nightfalllabs-mtall.workers.dev',rankNames=['','Green','Yellow','Red','Black'];
 let rankSessionId='';
 function rankPlayer(create){
  if(rankSessionId)return rankSessionId;
@@ -13765,60 +13770,42 @@ function rankPlayer(create){
  try{localStorage.setItem('ll.board.id',rankSessionId)}catch{}
  return rankSessionId;
 }
-function rankBest(date,tier){
- const key='ll.board.'+tier;
- let saved=rankCache.get(key);
- try{const disk=JSON.parse(localStorage.getItem(key));if(disk?.date===date)saved=disk}catch{}
- if(saved?.date!==date)return null;
- const spec=rankedSpec(date,tier);
- if(!spec||saved.seed!==spec.seed&&(spec.generator!==0||saved.seed!=null))return null;
- try{const v=verifyRanked(date,tier,saved.trace);return v.eligible?{...saved,...v}:null}catch{return null}
-}
-function rankSave(r){
- if(!r?.eligible||r.date!==globalDay())return;
- const b=rankBest(r.date,r.tier);
- if(b&&(b.score>r.score||b.score===r.score&&b.timeMs<=r.timeMs))return;
- const key='ll.board.'+r.tier,v={date:r.date,seed:r.seed,trace:r.trace};
- rankCache.set(key,v);try{localStorage.setItem(key,JSON.stringify(v))}catch{}
-}
 function rankGoals(gs){return (gs||[]).map(g=>'<div class="'+(g.ok?'met':'unmet')+'">'+(g.ok?'✓ ':'○ ')+esc(g.txt)+'</div>').join('')}
 function rankStats(r){return esc(r.accuracy)+'% accuracy · '+esc(r.completion)+'% complete · '+(r.timeMs/1000).toFixed(2)+' s simulated'}
 function renderRankAAR(p){
  $('reviewLabel').textContent=p.ranked?'General practice review · Does not affect rank':'AFTER-ACTION DEBRIEF';
  const box=$('rankAAR'),r=rankedResult(p);box.hidden=!r;box.innerHTML='';if(!r)return;
- rankSave(r);
- box.innerHTML='<b>'+rankNames[r.tier]+' · Daily call</b><br><code>'+esc(r.seed)+'</code><h2>'+(r.eligible?'Safe handoff · '+r.score+'/100':p.ranked.rated?'Did not qualify':'Practice only')+'</h2><p>'+rankStats(r)+'</p>'+rankGoals(r.goals)+'<p>'+esc(r.reason||'The daily board keeps your best posted run until midnight UTC.')+'</p>'+(r.feedback||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'<button class="primary">View leaderboard or post a run →</button><p class="day-small">Daily accuracy follows this case’s checklist. The general simulation review uses a separate score.</p>';
+
+ box.innerHTML='<b>'+rankNames[r.tier]+' · Daily call</b><br><code>'+esc(r.seed)+'</code><h2>'+(r.eligible?'Safe handoff · '+r.score+'/100':p.ranked.rated?'Did not qualify':'Practice only')+'</h2><p>'+rankStats(r)+'</p>'+rankGoals(r.goals)+'<p>'+esc(r.reason||(p.ranked.rated?'Your attempt is complete.':'Archived practice · No rating change.'))+'</p>'+(r.feedback||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'<button class="primary">View daily call →</button><p class="day-small">Daily accuracy follows this case’s checklist. The general simulation review uses a separate score.</p>';
  if(p.ranked.rated){box.insertAdjacentHTML('afterbegin','<div id="llResult" role="status"></div>');llResult(p)}
- box.querySelector('button.primary').onclick=()=>{rankOpen(r.date,r.tier);$('rankBoard').scrollIntoView({block:'start'});($('rankPost')||$('rankRead')||$('rankToday'))?.focus({preventScroll:true})};
+ box.querySelector('button.primary').onclick=()=>{rankOpen(r.date,r.tier);$('rankBoard').scrollIntoView({block:'start'});($('rankRead')||$('rankToday'))?.focus({preventScroll:true})};
 }
 function rankOpen(date,tier){
  const spec=rankedSpec(date,tier);if(!spec||!dayValid(date)||date>globalDay())return;
- const hash='#ranked='+date+'&tier='+tier,old=date!==globalDay(),best=rankBest(date,tier);
+ const hash='#ranked='+date+'&tier='+tier,old=date!==globalDay();
  dailySession=null;phase='ranked';dayHash(hash);show('scr-ranked');
- $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily calls</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready or keep watching until the crew arrives.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+(best?'<p><b>Your best here · '+best.score+'/100</b><br>'+rankStats(best)+'</p>':'<p>Complete a qualifying run to post your score.</p>')+'<div class="day-actions"><button id="rankRead">Load global top 10</button>'+(best?'<button class="primary" id="rankPost">Post my best run</button>':'')+'</div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Your best scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Daily scores expire after about 30 days. Optional ratings persist. Your practice notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
+ $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily calls</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready or keep watching until the crew arrives.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+'<div class="day-actions"><button id="rankRead">Load global top 10</button></div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Qualifying scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Daily scores expire after about 30 days. Ratings persist. Your practice notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
  seedDetail(spec);$('rankTitle').focus({preventScroll:true});
  $('rankBack').onclick=()=>{dayHash('');phase='title';show('scr-title')};
- $('rankStart').onclick=()=>{dayHash('');startRanked(tier,date)};
+ if(old){$('rankStart').textContent='Replay archived call';$('rankStart').onclick=()=>{if(date>=globalDay())return;dayHash('');startRanked(tier,date)}}
  $('rankCopy').onclick=()=>shareDayText('https://nightfalllabs.github.io/mta-lifeline/'+hash,false,$('rankMsg'),$('rankText'));
  if(!old)llOffer(date,tier);if(old){$('rankToday').onclick=()=>rankOpen(globalDay(),tier);return}
- $('rankRead').onclick=()=>rankFetch(date,tier,null);
- if(best)$('rankPost').onclick=()=>rankFetch(date,tier,best.trace);
+ $('rankRead').onclick=()=>rankFetch(date,tier);
 }
-async function rankFetch(date,tier,trace){
- const status=$('rankStatus'),rows=$('rankRows'),buttons=[$('rankRead'),$('rankPost')].filter(Boolean);
- buttons.forEach(b=>b.disabled=true);status.textContent=trace?'Checking your run…':'Loading scores…';rows.replaceChildren();
+async function rankFetch(date,tier){
+ const status=$('rankStatus'),rows=$('rankRows'),buttons=[$('rankRead')];
+ buttons.forEach(b=>b.disabled=true);status.textContent='Loading scores…';rows.replaceChildren();
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
  try{
-  const player=rankPlayer(!!trace),path=trace?'board':player?'read':'board?date='+date+'&tier='+tier;
-  const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',...(player?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,tier,player,seed:trace?rankedSpec(date,tier).seed:undefined,trace:trace||undefined})}:{})});
+  const player=rankPlayer(false),path=player?'read':'board?date='+date+'&tier='+tier;
+  const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',...(player?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,tier,player})}:{})});
   const data=await res.json();
   if(!res.ok){status.textContent=data.error||'Could not load scores. Please retry.';return}
   if(data.date!==date||data.tier!==tier||!Array.isArray(data.rows))throw Error();
   const row=r=>'<div class="rank-row"><b>#'+esc(r.rank)+' · '+esc(r.name)+'</b><b>'+esc(r.score)+'/100</b><span>'+rankStats(r)+'</span></div>';
-  if(trace&&llMe)llProfile();
-  status.textContent=(trace?(data.improved?'Best run posted. ':'Your existing best stands. '):'')+(data.total?data.total+' ranked · Top 10':'No qualifying runs posted yet.');
+  status.textContent=(data.total?data.total+' ranked · Top 10':'No qualifying runs posted yet.');
   rows.innerHTML=(data.mine?'<h3>Your place</h3>'+row(data.mine):'')+(data.rows.length?'<h3>Worldwide</h3>'+data.rows.map(row).join(''):'');
- }catch{status.textContent='Couldn’t reach the leaderboard. You can keep practising offline and retry before midnight UTC.'}
+ }catch{status.textContent='Couldn’t reach the leaderboard. Try again when connected.'}
  finally{clearTimeout(timer);buttons.forEach(b=>b.disabled=false)}
 }
 function initRank(){
@@ -13838,6 +13825,7 @@ function initRank(){
 
 let overallReady=false,overallSeq=0,overallPage=0,overallDay='',overallOnline=location.protocol==='https:';
 function overallHome(){
+ llMarkCalls();
  overallDay=globalDay();
  if(overallOnline)loadOverall(0);
  else $('overallRows').textContent='Select Refresh to load today’s scores online.';
@@ -13936,7 +13924,7 @@ function llBadge(rating,elite=false,size=64){
   return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+name+'" width="'+n+'" height="'+n+'" viewBox="0 0 100 100" style="flex:none;vertical-align:middle"><title>'+name+'</title>'+wing+plate+crown+glyph+marks+'</svg>';
 }
 
-// LifeLine Rating. Only an explicitly started rated call submits automatically.
+// LifeLine Rating. Today’s calls reserve a single attempt before launch.
 const llTitles={
  'I Need Healing':'Finish a qualifying rated call.',
  'Praise the Pulse':'Finish 25 qualifying rated calls.',
@@ -13945,8 +13933,8 @@ const llTitles={
  'Medic Gaming':'Finish 100 qualifying rated calls.',
  'Touch Grass':'Finish 500 qualifying rated calls.',
  'The Medical Industrial Complex':'Finish 1,000 qualifying rated calls.',
- 'Git Gud':'Post a perfect retry after a rated loss.',
- 'The Chosen Undead':'Post a qualifying Black retry after a rated loss.',
+ 'Git Gud':'Score 100 on a later daily call after a loss.',
+ 'The Chosen Undead':'Qualify on a later Black call after a Black loss.',
  'Hardstuck Silver':'Start a rated call in Silver on 30 different days.'
 };
 const llSign=n=>n>0?'+'+n:String(n);
@@ -13959,7 +13947,7 @@ async function llAPI(path,body){
   const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
   const d=await res.json();if(!res.ok)throw Error(d.error||'Request failed. Please retry.');
   return d;
- }catch(e){if(e.name==='AbortError'||e instanceof TypeError||e instanceof SyntaxError)throw Error('Rating service unavailable. Check your connection and retry. Practice still works.');throw e}
+ }catch(e){if(e.name==='AbortError'||e instanceof TypeError||e instanceof SyntaxError)throw Error('Rating service unavailable. Check your connection and retry. Older calls still work offline.');throw e}
  finally{clearTimeout(timer)}
 }
 function llPublic(m){
@@ -13974,7 +13962,14 @@ function llAccept(m){
  if(!m)return;
  llMe=m;llDay=globalDay();llWrite('rating',{m,date:llDay});llDraw();
 }
+function llMarkCalls(){
+ document.querySelectorAll('.rank-feature [data-grade]').forEach(b=>{
+  const tier=Number(b.dataset.grade),used=llDay===globalDay()&&llMe?.today?.[tier-1]!=null;
+  b.textContent=rankNames[tier]+(used?' · Used':' →');
+ });
+}
 function llDraw(){
+ llMarkCalls();
  const m=llMe;
  $('llSummary').innerHTML=m?llCard(m):'<div class="ll-line">'+llBadge(1000,false,50)+'<div><b>LifeLine Rating</b><small>Start in Silver Elite II · 1,000 LLR</small></div></div>';
  $('llMine').replaceChildren();
@@ -14009,19 +14004,21 @@ async function llBoard(page){
  }catch(e){box.textContent=e.message}
 }
 function llOffer(date,tier){
- const start=$('rankStart');start.textContent='Practise '+rankNames[tier]+' →';
- const b=document.createElement('button');b.id='llStart';b.textContent='Play for rating';start.after(b);if(llDay===date&&llMe?.today?.[tier-1]!=null){b.textContent='Check rated attempt';$('rankMsg').textContent='Rated attempt used today · '+llSign(llMe.today[tier-1])+' LLR. You can keep practising.';}
+ const b=$('rankStart');b.id='llStart';b.textContent='Start '+rankNames[tier]+' call →';
+ const lock=()=>{b.disabled=true;b.textContent='Attempt used';$('rankMsg').textContent='You’ve used this colour today. Try another colour or replay this call after midnight UTC.';llRetries($('rankMsg'))};
+ if(llDay===date&&llMe?.today?.[tier-1]!=null){lock();return}
+ $('rankMsg').textContent='One attempt per colour. Starting uses it, even if you quit or reload. Online rating applies automatically.';
  b.onclick=async()=>{
-  if(llBusy||!confirm('Use your one rated '+rankNames[tier]+' attempt today? Starting immediately records a loss. Finish and submit before midnight UTC to earn points. Quitting, reloading or losing the connection can leave the loss in place.\n\nLifeLine automatically sends your random browser ID, action codes and timings. Qualifying scores are posted. Your generated name, rating and equipped title are public. Rating history stays on the server indefinitely. Choose Cancel for free practice.'))return;
+  if(llBusy||!confirm('Use your only '+rankNames[tier]+' attempt today? Starting immediately records a loss. Finish and submit before midnight UTC to earn points. Quitting, reloading or losing the connection can leave the loss in place.\n\nLifeLine automatically sends your random browser ID, action codes and timings. Qualifying scores are posted. Your generated name, rating and equipped title are public. Rating history stays on the server indefinitely. Cancel to keep your attempt.'))return;
   const player=rankPlayer(true);
-  try{if(localStorage.getItem('ll.board.id')!==player)throw Error()}catch{$('rankMsg').textContent='Enable browser storage to keep your rating identity. Practice is available.';return}
+  try{if(localStorage.getItem('ll.board.id')!==player)throw Error()}catch{$('rankMsg').textContent='Enable browser storage to keep your rating identity. Older calls are available for practice.';return}
   llBusy=true;const shell=$('rankShell');shell.inert=true;const msg=$('rankMsg');msg.textContent='Registering rated attempt…';
   try{
    const d=await llAPI('start',{date,tier,player,seed:rankedSpec(date,tier).seed});llAccept(d.mine);
-   if(d.already){msg.textContent='You’ve used today’s rated attempt for this colour. Practice is still open.';llRetries(msg);return}
+   if(d.already){lock();return}
    if(!b.isConnected||phase!=='ranked'){alert('Your rated attempt was registered but the case was closed.');return}
    dayHash('');startRanked(tier,date);S.ranked.rated=true;S.ranked.previousTitles=d.mine.unlocked.slice();$('tb-title').textContent='RATED CALL';
-  }catch(e){msg.textContent=e.message+' If the request reached the server, the attempt may already count. Check your rating.'}
+  }catch(e){if(e.message.startsWith('You already posted'))lock();else msg.textContent=e.message+' If the request reached the server, the attempt may already count. Check your rating.'}
   finally{shell.inert=false;llBusy=false}
  };
 }
@@ -14054,7 +14051,7 @@ function llResult(p){
  const r=p.ranked,d=r.receipt,box=$('llResult');
  if(d){
   const fresh=d.mine.unlocked.filter(t=>!r.previousTitles.includes(t));
-  box.innerHTML='<b>Rated call · '+esc(llSign(d.delta))+' LLR</b>'+llCard(d.mine)+'<p>'+(d.eligible?'Qualifying result posted.':'This call counted as a loss.')+' Further attempts in this colour today are practice.</p>'+(fresh.length?'<b>Title unlocked · '+esc(fresh.join(', '))+'</b>':'')+'<button id="llVisit">My rating and titles</button>';
+  box.innerHTML='<b>Rated call · '+esc(llSign(d.delta))+' LLR</b>'+llCard(d.mine)+'<p>'+(d.eligible?'Qualifying result posted.':'This call counted as a loss.')+' This colour opens again at midnight UTC.</p>'+(fresh.length?'<b>Title unlocked · '+esc(fresh.join(', '))+'</b>':'')+'<button id="llVisit">My rating and titles</button>';
   $('llVisit').onclick=()=>{phase='title';show('scr-title');if($('llPanel').hidden)$('llProfileOpen').click();$('llProfileOpen').focus();$('llProfileOpen').scrollIntoView({block:'center'})};return
  }
  box.textContent=r.sendError||'Checking rated result…';

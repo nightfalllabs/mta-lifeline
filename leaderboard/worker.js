@@ -18,18 +18,9 @@ function apiSame(a,b) {
   return a.score===b.score && a.accuracy===b.accuracy && a.completion===b.completion && a.time_ms===b.time_ms;
 }
 
-// Conditional UPSERT makes retries safe, including two submissions racing in different locations.
-// A single D1 batch produces a consistent snapshot of the board and the player's rank.
-async function apiBoard(db,date,tier,player,result) {
+// Only a settled attempt can publish. Board requests are read-only.
+async function apiBoard(db,date,tier,player) {
   const args=[date,tier], statements=[];
-  if (result) {
-    statements.push(db.prepare(`INSERT INTO runs(day,tier,player,score,accuracy,completion,time_ms)
-      VALUES(?,?,?,?,?,?,?) ON CONFLICT(day,tier,player) DO UPDATE SET
-        score=excluded.score, accuracy=excluded.accuracy, completion=excluded.completion, time_ms=excluded.time_ms
-      WHERE (excluded.score,excluded.accuracy,excluded.completion,-excluded.time_ms)
-          > (runs.score,runs.accuracy,runs.completion,-runs.time_ms)`)
-      .bind(...args,player,result.score,result.accuracy,result.completion,result.timeMs));
-  }
   statements.push(
     db.prepare('SELECT COALESCE(SUM(n),0) AS total FROM score_counts WHERE day=? AND tier=?').bind(...args),
     db.prepare(`SELECT player,score,accuracy,completion,time_ms FROM runs WHERE day=? AND tier=?
@@ -41,14 +32,13 @@ async function apiBoard(db,date,tier,player,result) {
          AND (r.accuracy,r.completion,-r.time_ms)>(p.accuracy,p.completion,-p.time_ms)) AS place
     FROM runs p WHERE p.day=? AND p.tier=? AND p.player=?`).bind(...args,player));
   const batches=await db.batch(statements);
-  const write=result?batches.shift():null;
   const total=batches[0].results[0].total, own=batches[2]?.results[0];
   let rank=1;
   const rows=batches[1].results.map((row,i,all)=>{
     if(i && !apiSame(row,all[i-1])) rank=i+1;
     return apiRow(row,rank);
   });
-  return {date,tier,total,rows,mine:own?apiRow(own,own.place):null,...(write?{improved:write.meta.changes>0}:{})};
+  return {date,tier,total,rows,mine:own?apiRow(own,own.place):null};
 }
 async function apiReadJSON(request) {
   const reader=request.body?.getReader();
@@ -95,15 +85,16 @@ async function apiFetch(request,env) {
   const board=url.pathname==='/v1/board', read=url.pathname==='/v1/read'||overall;
   const action=/^\/v1\/(start|finish|profile|ratings)$/.exec(url.pathname)?.[1];
   if(!board&&!read&&!action&&!seeds)return fail(404,'Unknown endpoint.');
-  const getOnly=overall||seeds||action==='ratings';
+  const getOnly=board||overall||seeds||action==='ratings';
   if(request.method==='OPTIONS'){
-    headers.set('Access-Control-Allow-Methods',board?'GET, POST, OPTIONS':getOnly?'GET, OPTIONS':'POST, OPTIONS');
+    headers.set('Access-Control-Allow-Methods',getOnly?'GET, OPTIONS':'POST, OPTIONS');
     headers.set('Access-Control-Allow-Headers','Content-Type');
     headers.set('Access-Control-Max-Age','600');
     return new Response(null,{status:204,headers});
   }
-  const get=request.method==='GET',write=board&&!get||action==='finish';
-  if(get?!(board||getOnly):request.method!=='POST'||getOnly)return fail(405,'Method not allowed.');
+  const get=request.method==='GET',write=action==='finish';
+  if(board&&!get)return fail(405,'Daily calls allow one attempt. Update LifeLine to play the next call.');
+  if(get?!getOnly:request.method!=='POST'||getOnly)return fail(405,'Method not allowed.');
   try {
     // Per-edge throttling only. Never log the request or persist the source IP in our database.
     const ip=request.headers.get('CF-Connecting-IP')||'local';
@@ -178,16 +169,16 @@ async function apiFetch(request,env) {
     }
     let verified;
     if(write){
-      if(!Array.isArray(data.trace)||(!data.trace.length&&action!=='finish')||data.trace.length>256||
+      if(!Array.isArray(data.trace)||data.trace.length>256||
         !data.trace.every(t=>Array.isArray(t)&&t.length===2&&Number.isSafeInteger(t[0])&&t[0]>=0&&
           typeof t[1]==='string'&&/^[!-~]{1,24}$/.test(t[1])))return fail(400,'Invalid action record.');
       try{verified=verifyRanked(date,tier,data.trace)}catch{return fail(422,'Could not verify this run.')}
-      if(action==='finish')return await ratingAction(env.DB,action,player,data,verified,reply,fail);
-      if(!verified?.eligible||![verified.score,verified.accuracy,verified.completion].every(x=>Number.isFinite(x)&&x>=0)||
-         !Number.isSafeInteger(verified.timeMs)||verified.timeMs<0)return fail(422,'This run did not meet the ranked challenge requirements.');
+      if(verified?.eligible&&(!Number.isFinite(verified.score)||verified.score<0||verified.score>100||
+        !Number.isSafeInteger(verified.timeMs)||verified.timeMs<0))return fail(422,'Could not verify this run.');
+      return await ratingAction(env.DB,action,player,data,verified,reply,fail);
     }
     if(action==='start')return await ratingAction(env.DB,action,player,data,null,reply,fail);
-    return reply(200,await apiBoard(env.DB,date,tier,player,verified));
+    return reply(200,await apiBoard(env.DB,date,tier,player));
   }catch{return fail(503,'Leaderboard unavailable. Your local practice still works.')}
 }
 export default {
@@ -215,13 +206,22 @@ function stakeSQL(tier){
 function publicRating(r){
   return {name:apiAlias(r.player),rating:r.rating,rank:r.place,elite:r.rating>=2700&&r.position<=100,title:r.title,played:r.played};
 }
-function earned(rows){
+function earned(rows,date){
   let wins=0,perfect=0,streak=0,longest=0,black=false,perfectRetry=false;
+  // Rows are newest first. Only count a loss once settled or its UTC day closed.
+  // Historical comeback flags preserve titles earned before one-shot calls.
+  let laterPerfect=false,laterBlack=false;
   const silver=new Set();
   for(const r of rows){
     if(r.initial>=900&&r.initial<1200)silver.add(r.day);
     if(r.score===null)streak=0;
     else{wins++;longest=Math.max(longest,++streak);if(r.score===100)perfect++}
+    if(r.score===null&&(r.settled||r.day<date)){
+      if(laterPerfect)perfectRetry=true;
+      if(laterBlack&&r.tier===4)black=true;
+    }
+    if(r.score===100)laterPerfect=true;
+    if(r.score!==null&&r.tier===4)laterBlack=true;
     if(r.comeback&&r.tier===4)black=true;
     if(r.comeback===2)perfectRetry=true;
   }
@@ -236,9 +236,12 @@ async function ratingAction(db,action,player,data,verified,reply,fail){
   const date=data.date||apiToday(),q=(sql,...args)=>db.prepare(sql).bind(...args),writes=[];
   const keys=[player,date,data.tier];
   if(action==='start'){
-    writes.push(q('INSERT OR IGNORE INTO ratings(player) VALUES(?)',player));
+    // A legacy practice post also spends this slot. Test inside the same D1
+    // transaction so a denied start cannot create a profile or deduct points.
+    const vacant=' NOT EXISTS(SELECT 1 FROM runs WHERE player=? AND day=? AND tier=?)';
+    writes.push(q('INSERT OR IGNORE INTO ratings(player) SELECT ? WHERE'+vacant,player,...keys));
     writes.push(q('INSERT OR IGNORE INTO attempts(player,day,tier,initial,delta) '+
-      'SELECT player,?,?,rating,-MIN(rating,'+stakeSQL(data.tier)+') FROM ratings WHERE player=?',date,data.tier,player));
+      'SELECT player,?,?,rating,-MIN(rating,'+stakeSQL(data.tier)+') FROM ratings WHERE player=? AND'+vacant,date,data.tier,player,...keys));
   }else if(action==='finish'){
     const score=verified?.eligible?verified.score:null;
     writes.push(q('UPDATE attempts SET settled=1,score=?,time_ms=?,delta=delta+? WHERE player=? AND day=? AND tier=? AND settled=0',
@@ -251,8 +254,10 @@ async function ratingAction(db,action,player,data,verified,reply,fail){
     q('SELECT day,tier,initial,delta,settled,score,comeback FROM attempts WHERE player=? ORDER BY id DESC',player)
   ]);
   const row=results[writes.length].results[0],history=results[writes.length+1].results;
+  if(action==='start'&&!history.some(r=>r.day===date&&r.tier===data.tier))
+    return fail(409,'You already posted this colour today. Choose another colour or return after midnight UTC.');
   if(!row)return action==='profile'&&!data.title?reply(200,{date,mine:null}):fail(409,'Start a rated call first.');
-  const unlocked=earned(history);
+  const unlocked=earned(history,date);
   if(action==='profile'&&Object.hasOwn(data,'title')){
     if(data.title!==''&&!unlocked.includes(data.title))return fail(400,'This title is locked.');
     await q('UPDATE ratings SET title=? WHERE player=?',data.title,player).run();
