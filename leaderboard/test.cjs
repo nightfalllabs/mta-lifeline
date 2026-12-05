@@ -11,9 +11,9 @@ function connect(){
 }
 // Minimal D1 adapter. Execute the real prepared statements, triggers and transaction in SQLite.
 const DB={
-  prepare(text){return {bind(...args){return {run(){
+  prepare(text){return {bind(...args){return {all(){return this.run()},run(){
     const stmt=sql.prepare(text);
-    if(/^SELECT/.test(text))return {results:stmt.all(...args)};
+    if(/^(SELECT|WITH)/.test(text))return {results:stmt.all(...args)};
     return {meta:{changes:stmt.run(...args).changes},results:[]};
   }}}}},
   batch(queries){
@@ -92,6 +92,12 @@ async function main(){
   const own=await req('read',board(5));assert.equal(own.total,20);assert.equal(own.rows.length,10);assert.equal(own.mine.rank,20);
   const separate=await req('board',submit(1,'10-20-30-4000',2));
   assert.equal(separate.total,1);assert.equal(separate.mine.name,first.mine.name);
+  const pages=await Promise.all([req('overall?page=0'),req('overall?page=1')]);
+  const all=pages.flatMap(p=>p.rows),combined=all.find(r=>r.name===first.mine.name);
+  assert.equal(pages[0].total,20);assert.equal(new Set(all.map(r=>r.name)).size,20);
+  assert.equal(combined.score,combined.grades[0]+10);
+  assert.deepEqual(combined.grades.slice(1),[10,null,null]);
+  assert(!JSON.stringify(all).includes('"player"'));
   sql.close();connect();
   assert.deepEqual(await req('read',board(5)),own);
   assert(!sql.prepare('SELECT player FROM runs').all().some(r=>r.player===player(1)));

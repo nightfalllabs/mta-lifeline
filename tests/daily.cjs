@@ -94,7 +94,7 @@ async function finish(p, answers) {
     }
     assert.notEqual(await west.evaluate(() => new Date().getDate()), await east.evaluate(() => new Date().getDate()));
     await fits(west);
-    await west.click('#inviteDaily');
+    await west.click('#btnEnter');await west.click('#inviteDaily');
     const invite = await west.evaluate(() => window.sent);
     assert.deepEqual(invite, {url:web + '#daily=' + day});
     await west.click('#copyInvite');
@@ -104,7 +104,7 @@ async function finish(p, answers) {
     await west.click('#inviteDaily');
     assert.equal(await west.evaluate(() => window.copied), invite.url);
     await west.evaluate(() => Object.defineProperty(navigator, 'share', {value:async data => {window.sent=data;}, configurable:true}));
-    await west.click('#playDaily');
+    if(await west.locator('#btnEnter').isVisible())await west.click('#btnEnter');await west.click('#playDaily');
     const first = await options(west);
     assert.deepEqual(await options(east), first, 'Shared date must present identical choices across time zones');
     await fits(west);
@@ -154,7 +154,7 @@ async function finish(p, answers) {
     await west.locator('#dailyResult').waitFor();
     assert.equal(await west.inputValue('#dailyText'), share);
     await west.click('#dailyHome');
-    await west.click('#playDaily');
+    if(await west.locator('#btnEnter').isVisible())await west.click('#btnEnter');await west.click('#playDaily');
     await west.click('#dailyCardsNext');
     await west.locator('#fcQuickView').waitFor();
     console.log('Shared date, locked choices, interrupted play, scores, share payloads, profile, replay and Quick Draw passed');
@@ -194,7 +194,7 @@ async function finish(p, answers) {
     // Let midnight pass between answers. Finish yesterday's case first,
     // then play the new one. A zero score should still extend the streak.
     const midnight = await open(browser, 'America/Toronto', 390);
-    await midnight.click('#playDaily');
+    if(await midnight.locator('#btnEnter').isVisible())await midnight.click('#btnEnter');await midnight.click('#playDaily');
     await pick(midnight, 0);
     await midnight.clock.setFixedTime(new Date('2027-03-17T00:00:01Z'));
     await midnight.locator('#dayNew').waitFor();
@@ -207,7 +207,7 @@ async function finish(p, answers) {
     assert((await midnight.inputValue('#dailyText')).includes('#daily=2027-03-17&r=000'));
 
     const privatePage = await open(browser, 'Europe/London', 390, '', false);
-    await privatePage.click('#playDaily');
+    if(await privatePage.locator('#btnEnter').isVisible())await privatePage.click('#btnEnter');await privatePage.click('#playDaily');
     await finish(privatePage, [2, 1, 1]);
     assert.match(await privatePage.locator('.day-line').first().innerText(), /0\s*\/\s*3/);
     assert.equal(await privatePage.inputValue('#dailyText'), web + '#daily=' + day + '&r=000');

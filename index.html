@@ -1339,6 +1339,15 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #critlist[data-progress]{max-height:180px;overscroll-behavior:contain}
 #critlist[data-progress] .unmet{color:var(--dim)}
 @media(max-width:510px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+.grades button[data-grade]{background:var(--fill);color:white;border:2px solid var(--edge,var(--fill));font-weight:800;min-height:54px}
+.grades button[data-grade="1"]{--fill:#117447}
+.grades button[data-grade="2"]{--fill:#ffcb39;color:#191704}
+.grades button[data-grade="3"]{--fill:#be3039}
+.grades button[data-grade="4"]{--fill:#06080b;--edge:#939eae}
+.grades button[data-grade]:hover{filter:brightness(1.09)}
+.grades button[data-grade]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#overallRows .rank-row small{display:inline-block;margin-right:14px}
 </style></head>
 <body>
 <!-- Top-level floating toasts (visible on every screen) -->
@@ -1373,16 +1382,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <h1>LifeLine</h1>
 
     </div>
-    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="dayTitle">
-      <div class="day-meta"><span class="eyebrow" id="dayNumber"></span><span id="dayHomeGrid"></span></div>
-      <h2 id="dayTitle">Daily First Aid</h2>
-      <p id="dayPreview"></p>
-      <p class="day-small">Make three decisions in about a minute. Send your result to a friend and compare after they play.</p>
-      <div class="day-actions"><button class="primary" id="playDaily" disabled>Play today’s case →</button><button id="inviteDaily">Invite a friend</button><button id="copyInvite">Copy link</button></div>
-      <textarea id="inviteText" rows="2" readonly hidden aria-label="Invitation text"></textarea><p class="day-small" role="status" id="inviteStatus"></p>
-      <div class="day-meta"><span id="dayHomeStats"></span><span>Next case in <span data-day-clock></span></span></div>
-      <button class="day-link" id="yesterdayDaily" hidden>Yesterday’s case</button>
-    </section>
+    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Your best posted score in each colour counts towards 400. Faster combined simulation time breaks a tie.</p><div id="overallRows" aria-live="polite"></div><div class="day-actions"><button hidden id="overallPrev">Previous</button><button hidden id="overallNext">Next</button></div></section>
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
       <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Three scenarios · Four choices each</span></button>
@@ -1467,7 +1467,16 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         </div>
       </div>
 
-      <div class="first-response"><strong>Daily First Aid · Three decisions for everyone</strong><button class="primary" id="wallDaily">Play today’s case</button></div>
+      <section class="day-feature" aria-labelledby="dayTitle">
+      <div class="day-meta"><span class="eyebrow" id="dayNumber"></span><span id="dayHomeGrid"></span></div>
+      <h2 id="dayTitle">Daily First Aid</h2>
+      <p id="dayPreview"></p>
+      <p class="day-small">Make three decisions in about a minute. Send your result to a friend and compare after they play.</p>
+      <div class="day-actions"><button class="primary" id="playDaily" disabled>Play today’s case →</button><button id="inviteDaily">Invite a friend</button><button id="copyInvite">Copy link</button></div>
+      <textarea id="inviteText" rows="2" readonly hidden aria-label="Invitation text"></textarea><p class="day-small" role="status" id="inviteStatus"></p>
+      <div class="day-meta"><span id="dayHomeStats"></span><span>Next case in <span data-day-clock></span></span></div>
+      <button class="day-link" id="yesterdayDaily" hidden>Yesterday’s case</button>
+    </section>
       <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><!-- Today's Daily Calls -->
       <div>
         <div class="wall-section-head" style="margin-bottom:10px;">
@@ -6025,7 +6034,7 @@ function buildSessionRecord(p){
    LOBBY, SCREENS & GAME FLOW
    ============================================================ */
 const SCREENS=['scr-ranked','scr-daily','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
-function show(id){ if(id==='scr-title')dayHomeRender(); SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
+function show(id){ if(id==='scr-title'){dayHomeRender();if(overallReady)overallHome()} SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
 function renderLobby(){
   renderRank(); renderDailyCards(); renderWallTiers(); renderOpenRoutes(); renderFieldCards();
   if(typeof activeBay!=='undefined'&&activeBay==='library') renderLibrary();
@@ -7225,7 +7234,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   if($('opId') && META.opId) $('opId').value=META.opId;
   llBay('wall');
   renderLobby();
-  initDay();initRank();
+  initDay();initRank();initOverall();
   requestAnimationFrame(frame);
 })();
 
@@ -13252,7 +13261,7 @@ function dayHomeRender(){
  $('dayPreview').textContent=active?dayCase(d).scene:'Check the date on your device or explore the practice cases below.';
  $('dayHomeGrid').innerHTML=dayGrid(r?dayBits(r):'');
  const action=r?.done?'See my result':r?.picks.length?'Continue today’s case':'Play today’s case';
- for(const id of ['playDaily','wallDaily']){$(id).textContent=action+' →';$(id).disabled=!active}
+ for(const id of ['playDaily']){$(id).textContent=action+' →';$(id).disabled=!active}
  $('dayHomeStats').textContent=stats.played?stats.streak+' day streak  ·  '+stats.played+' played':'Same case worldwide  ·  Resets at 00:00 UTC';
  $('inviteDaily').disabled=$('copyInvite').disabled=!active;
  $('yesterdayDaily').hidden=!active||dayNum(d)<=1;
@@ -13286,7 +13295,7 @@ function readDayLink(){
  openDaily(value,params.get('r')||'',false,params.get('p')==='1');
 }
 function leaveDay(){
- dayHash('');dailySession=null;phase='title';show('scr-title');dayHomeRender();$('playDaily').focus({preventScroll:true});
+ dayHash('');dailySession=null;phase='title';show('scr-title');dayHomeRender();$('overallRefresh').focus({preventScroll:true});
 }
 function saveDay(){
  const s=dailySession;
@@ -13376,7 +13385,7 @@ function renderDayResult(){
 function initDay(){
  dayReady=true;dayHomeRender();dayClock();
  $('dayTheme').onclick=()=>setTheme(META.theme==='dark'?'light':'dark');
- $('playDaily').onclick=$('wallDaily').onclick=()=>openDaily();
+ $('playDaily').onclick=()=>openDaily();
  $('dailyHome').onclick=leaveDay;$('dayNew').onclick=()=>openDaily();
  $('yesterdayDaily').onclick=()=>openDaily(dayISO(Date.now()-DAY_MS));
  for(const id of ['inviteDaily','copyInvite'])$(id).onclick=()=>shareDayText(dayURL(globalDay()),id==='inviteDaily',$('inviteStatus'),$('inviteText'));
@@ -13692,6 +13701,36 @@ function initRank(){
  setInterval(()=>{const d=globalDay();if(today!==d){today=d;if(phase==='ranked')route()}},1000);
 }
 
+
+let overallReady=false,overallSeq=0,overallPage=0,overallDay='',overallOnline=location.protocol==='https:';
+function overallHome(){
+ overallDay=globalDay();
+ if(overallOnline)loadOverall(0);
+ else $('overallRows').textContent='Select Refresh to load today’s scores online.';
+}
+function initOverall(){
+ overallReady=true;
+ $('overallRefresh').onclick=()=>loadOverall(0);
+ $('overallPrev').onclick=()=>loadOverall(Math.max(0,overallPage-1));
+ $('overallNext').onclick=()=>loadOverall(overallPage+1);
+ if(phase==='title')overallHome();
+ setInterval(()=>{if(phase==='title'&&overallDay!==globalDay())overallHome()},1000);
+}
+async function loadOverall(page){
+ overallOnline=true;
+ const seq=++overallSeq,box=$('overallRows'),prev=$('overallPrev'),next=$('overallNext');
+ prev.hidden=next.hidden=true;box.textContent='Loading scores…';
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+ try{
+  const res=await fetch(rankAPI+'/v1/overall?page='+page,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctl.signal});
+  if(!res.ok)throw Error();
+  const d=await res.json();if(seq!==overallSeq)return;
+  if(!d.rows.length&&page)return loadOverall(0);
+  overallPage=page;prev.hidden=!page;next.hidden=(page+1)*10>=d.total;
+  box.innerHTML='<p class="day-small">'+esc(dayLabel(d.date))+' · '+esc(d.total)+' player'+(d.total===1?'':'s')+'</p>'+(d.rows.length?d.rows.map(r=>'<div class="rank-row"><b>#'+esc(r.rank)+' · '+esc(r.name)+'</b><b>'+esc(r.score)+' / 400</b><span>'+r.grades.map((v,i)=>'<small>'+rankNames[i+1]+' '+esc(v??'—')+'</small>').join('')+'<small>'+(r.timeMs/1000).toFixed(2)+' s</small></span></div>').join(''):'<p>No scores posted yet today. Finish a call above and post your run to get on the board.</p>');
+ }catch{if(seq===overallSeq)box.textContent='Scores unavailable. You can still play. Select Refresh to retry.'}
+ finally{clearTimeout(timer)}
+}
 </script>
 </body>
 </html>

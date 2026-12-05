@@ -75,7 +75,8 @@ async function apiFetch(request,env) {
       return fail(403,'Origin not allowed.');
     headers.set('Access-Control-Allow-Origin',origin);
   }
-  const board=url.pathname==='/v1/board', read=url.pathname==='/v1/read';
+  const overall=url.pathname==='/v1/overall';
+  const board=url.pathname==='/v1/board', read=url.pathname==='/v1/read'||overall;
   if(!board&&!read)return fail(404,'Unknown endpoint.');
   if(request.method==='OPTIONS'){
     headers.set('Access-Control-Allow-Methods',board?'GET, POST, OPTIONS':'POST, OPTIONS');
@@ -84,13 +85,28 @@ async function apiFetch(request,env) {
     return new Response(null,{status:204,headers});
   }
   const get=request.method==='GET',write=board&&!get;
-  if(!(get&&board)&&request.method!=='POST')return fail(405,'Method not allowed.');
+  if(!(get&&(board||overall))&&request.method!=='POST')return fail(405,'Method not allowed.');
   try {
     // Per-edge throttling only. Never log the request or persist the source IP in our database.
     const ip=request.headers.get('CF-Connecting-IP')||'local';
     const limiter=write?env.WRITE_LIMIT:env.READ_LIMIT;
     const allowed=await limiter.limit({key:await apiDigest(apiToday()+'/'+ip)});
     if(!allowed.success){headers.set('Retry-After','60');return fail(429,'Too many requests. Try again in a minute.')}
+    if(overall){
+      const raw=url.searchParams.get('page')||'0';
+      if(!get||!/^\d{1,7}$/.test(raw))return fail(400,'Use GET and a page number.');
+      const date=apiToday(),page=Number(raw);
+      const {results}=await env.DB.prepare(`WITH totals AS (
+        SELECT player,SUM(score) points,SUM(time_ms) elapsed,
+        MAX(CASE WHEN tier=1 THEN score END) green,MAX(CASE WHEN tier=2 THEN score END) yellow,
+        MAX(CASE WHEN tier=3 THEN score END) red,MAX(CASE WHEN tier=4 THEN score END) black
+        FROM runs WHERE day=? GROUP BY player)
+        SELECT *,RANK() OVER (ORDER BY points DESC,elapsed) place,COUNT(*) OVER () total
+        FROM totals ORDER BY points DESC,elapsed,player LIMIT 10 OFFSET ?`).bind(date,page*10).all();
+      return reply(200,{date,page,total:results[0]?.total||0,rows:results.map(r=>({
+        rank:r.place,name:apiAlias(r.player),score:r.points,timeMs:r.elapsed,
+        grades:[r.green,r.yellow,r.red,r.black]}))});
+    }
     let data;
     if(get){
       if([...url.searchParams].length!==2||!url.searchParams.has('date')||!url.searchParams.has('tier'))

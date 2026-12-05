@@ -10,9 +10,9 @@ MTA stands for **Medical Training Aid**. My intent is to raise the average level
 
 Pick Green, Yellow, Red or Black. You get the same patient as everyone else playing that colour today. You have to assess them, use the kit and get them to the crew safely. Copy the link and see how your friends do.
 
-Each colour has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. There are currently three per colour.
+The website loads the daily standings on the front page. Your best posted score in each colour counts towards 400. Combined simulation time breaks ties. Each colour also has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. There are currently three per colour.
 
-## Daily First Aid
+## Daily First Aid on the Wall
 
 I wanted something you could do with your friends on a lunch break. Everyone gets the same patient and has to make three decisions. Once you're done you can send the result to your group chat. Anyone who opens your link gets the same case and can see which decisions each of you got right once they finish.
 
