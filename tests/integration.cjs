@@ -6,11 +6,16 @@ p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(/^https?:/.tes
 p.on('dialog',d=>d.accept());p.setDefaultTimeout(4000);
 const file=pathToFileURL(process.argv[2]||'index.html').href,ev=(...a)=>p.evaluate(...a);
 await p.goto(file);await p.click('#quickHome');const hand=await ev('META.study.hand');assert.equal(new Set(hand.ids).size,3);
+await p.click('#fcQuickView [data-fc-answer="2"]');
+await p.locator('#fcQuizFeedback').waitFor();
 await ev(()=>{META.dailyDone={'2026-12-05:everyday':{sc:30,t:12,out:'gaps'},'2026-12-05:critical':{sc:92,t:47,out:'stable'},'2025-10-02':1};META.cardsDone={'fc-stroke':1};META.libSaved={'lib-stroke':1};return metaSave()});
 await ev("llBay('resources')");const download=p.waitForEvent('download');await p.click('#btnExport');const buf=fs.readFileSync(await (await download).path()),profile=JSON.parse(buf);
 await ev('localStorage.clear()');await p.reload();await ev("phase='lobby';show('scr-lobby');llBay('resources')");
 await p.setInputFiles('#fileImport',{name:'backup.json',mimeType:'application/json',buffer:buf});await p.click('#btnConfirmYes');await p.waitForFunction(()=>META.study?.hand?.ids?.length===3);await p.reload();await p.click('#quickHome');
 const after=await ev('exportPayload()');for(const k of ['dailyDone','cardsDone','libSaved','study'])assert.deepEqual(after[k],profile[k],k);
+assert.deepEqual(after.study.hand.picks,[2]);
+assert.equal(after.study.results[hand.ids[0]].total,1);
+assert(await p.locator('#fcQuizFeedback').isVisible());
 assert.deepEqual(await ev("cleanDaily({'2026-13-32:everyday':1,'2026-12-05:critical':{sc:3,t:1,out:'<script>'}})"),{});
 console.log('Downloaded, imported and reloaded profile with both daily tracks, legacy date, bookmarks, cards and hand');
 await ev('setTheme("dark")');await p.reload();assert.equal(await ev('META.theme'),'dark');

@@ -1,10 +1,16 @@
 # MTA: LifeLine
 
-**[Play today's first aid case](https://nightfalllabs.github.io/mta-lifeline/#daily)** · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.1/mta-lifeline-v0.9.1.html) · [v0.9.1](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.1)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.2/mta-lifeline-v0.9.2.html) · [v0.9.2](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.2)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
 MTA stands for **Medical Training Aid**. My intent is to raise the average level of medical literacy in the general public. I’d like someone with no medical background to get something useful out of it the very first time they open it.
+
+## Daily calls
+
+Pick Green, Yellow, Red or Black. You get the same patient as everyone else playing that colour today. You have to assess them, use the kit and get them to the crew safely. Copy the link and see how your friends do.
+
+Each colour has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. There are currently three per colour.
 
 ## Daily First Aid
 
@@ -14,7 +20,8 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 ## If you want to spend a bit longer
 
-- **Daily Calls** gives everyone the same pair of cases for the day. Try the Everyday call or take on the more difficult Critical call.
+- **Quick Draw** gives you three scenarios with four choices each. Pick Beginner, Intermediate or Advanced. You can also work through all 82 cards and revisit the ones you missed.
+- **The Wall** still has the Everyday and Critical simulations.
 - **Guided Routes** has 20 lessons. You can jump straight to the one you’re interested in.
 - **MCI Triage** puts you in a mass casualty incident with several patients competing for your attention.
 - **Codex & Tools** lets you export your progress or share a custom fictional scenario with someone else.
@@ -23,9 +30,13 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.1/mta-lifeline-v0.9.1.html) and open it directly. That one file contains the whole app. You can play offline. Sending challenges and opening online references requires a connection.
+You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.2/mta-lifeline-v0.9.2.html) and open it directly. That one file contains the whole app. You can play offline. The leaderboard, sending challenges and opening online references need a connection.
 
 Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
+
+The optional [leaderboard](leaderboard/README.md) gives you a name tied to this browser. Posting sends a random ID and the timing and order of your actions. The server checks the run and keeps your best scores for about 30 days. Your leaderboard identity and daily simulation scores are separate from exported saves.
+
+LifeLine is for practice. A score tells you how you did against the rules of that case. The simulations simplify treatment and timing and haven’t had independent clinical validation. In a real emergency, call local emergency services and follow the dispatcher’s instructions.
 
 ## Found something wrong?
 

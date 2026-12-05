@@ -29,10 +29,13 @@ node tests/learn-test.cjs
 node tests/test-everyday.cjs
 node tests/test-score.cjs
 node tests/test-timed.cjs
+node tests/test-ranked.cjs
+node tests/board.cjs
+node leaderboard/test.cjs
 ```
 
-Chrome is the default. Set the environment variable `BROWSER_CHANNEL` to `msedge` for Edge. Each script accepts an alternate HTML path as its first argument. The tests use disposable browser sessions with networking disabled.
+Chrome is the default. Set the environment variable `BROWSER_CHANNEL` to `msedge` for Edge. The browser checks use disposable sessions and the board test intercepts network requests. The separate SQLite test needs Node 22.13 or newer. See the [leaderboard guide](leaderboard/README.md) before changing scoring. Update both leaderboard/rules.js and its embedded copy in index.html together.
 
-The [v0.9.1 notes](RELEASE-v0.9.1.md) cover the shared challenge. The [v0.9 notes](RELEASE-v0.9.md) describe the original checks. A passing test can confirm that a lesson awarded the intended credit. It can’t establish that the medical content is correct or that someone understood it.
+The [v0.9.2 notes](RELEASE-v0.9.2.md) cover ranked calls and scenario cards. The [v0.9.1 notes](RELEASE-v0.9.1.md) cover the shared challenge. The [v0.9 notes](RELEASE-v0.9.md) describe the original checks. A passing test can confirm that a lesson awarded the intended credit. It can’t establish that the medical content is correct or that someone understood it.
 
 Keep past daily cases reproducible. A shared link identifies a UTC date, and saved answers use the original choice indexes. When adding cases, keep the existing schedule for earlier dates and start a new schedule on an explicit future UTC date. Changing the original bank length, order, or answer indexes in place can silently change old results.

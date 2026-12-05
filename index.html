@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://mtall-leaderboard.nightfalllabs-mtall.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.1 · Daily First Aid</title>
+<title>MTA: LifeLine v0.9.2 · Daily First Aid</title>
 <meta property="og:title" content="LifeLine · Daily First Aid">
 <meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
 <meta property="og:type" content="website">
@@ -1282,8 +1282,64 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  .day-top{margin-bottom:9px}
  .day-stats span{padding:7px 3px}
 }
+#fcLevels{max-width:740px;width:100%;margin:auto;scroll-margin-top:150px}
+#fcLevels p{margin:9px 0 3px;line-height:1.4}
+#fcLevels small{color:var(--dim)}
+.quiz-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quiz-levels button{display:grid;gap:3px;padding:11px 4px;white-space:normal;border-radius:14px;min-height:58px}
+.quiz-levels button[aria-pressed=true]{background:var(--tg-soft);border:2px solid var(--tg);color:var(--tg-ink);box-shadow:0 2px 0 var(--tg)}
+#fcLevels button[aria-pressed=true] small{color:inherit}
+#fcCard,#fcQuickView{cursor:auto;justify-content:flex-start;min-height:0;overflow-wrap:anywhere;scroll-margin-top:130px}
+.quiz-meta{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--dim)}
+.quiz-meta span:first-child{font-weight:800;padding:5px 10px;background:var(--panel2);color:var(--ink);border-radius:9px}
+.fc-card .quiz-scene{font-size:1.08rem;line-height:1.48;margin:0;color:var(--ink)}
+.fc-card fieldset{border:0;padding:0;margin:0;min-width:0}
+.fc-card legend{padding:0;font-size:1.05rem;font-weight:800;margin-bottom:3px;line-height:1.38}
+.fc-card .quiz-choice{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:11px 13px;min-height:50px;white-space:normal;margin:9px 0 2px;line-height:1.4;font-size:1rem;border-radius:12px}
+.quiz-choice>b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);color:var(--ink)}
+.fc-card .quiz-choice:disabled{color:var(--dim);cursor:default;opacity:1;filter:none;transform:none;box-shadow:none}
+.fc-card .quiz-choice.right:disabled{border:2px solid var(--tg);color:var(--tg-ink);background:var(--tg-soft)}
+.fc-card .quiz-choice.miss:disabled{border:2px solid #cf9223;color:var(--ink)}
+#bay-cards .quiz-choice small{display:block;color:inherit;margin-top:3px}
+.quiz-feedback,.quiz-review,.quiz-notes{padding:15px;border-radius:12px;background:var(--panel2);line-height:1.5}
+.quiz-feedback{border-left:4px solid var(--tg)}
+.quiz-feedback.review{border-color:#cf9223}
+#bay-cards :is(.quiz-feedback,.quiz-review,.quiz-notes) p{margin:9px 0}
+.quiz-feedback a{text-decoration:underline;color:var(--ink)}
+.quiz-review summary{cursor:pointer;font-weight:750}
+.quiz-review .fc-term-chip,.quiz-notes .fc-term-chip{display:inline-block;white-space:normal;margin:4px}
+#fcControls button,#fcCard button,#fcQuickView button{min-height:44px;white-space:normal}
+#fcNotes{scroll-margin-top:130px}
+#fcCard:focus,#fcLevels:focus,#fcQuickView:focus{outline-offset:4px}
+#copyInvite{font-size:.9rem}
+@media(max-width:840px){
+ #fcLevels,#fcCard,#fcQuickView,#fcNotes{scroll-margin-top:12px}
+ .quiz-levels{gap:5px}
+ .quiz-levels button{font-size:clamp(.74rem,3.6vw,.94rem);padding:9px 2px}
+ .fc-card .quiz-choice{padding:10px;gap:9px;font-size:.96rem}
+ #bay-cards .wall-hero-row .eyebrow{display:none}
+ #fcQueueSeg{flex-wrap:wrap}
+}
 </style>
-</head>
+<style>.rank-feature{border-top-color:var(--line);margin:8px auto 15px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.grades button[data-grade]{border-left:7px solid var(--stripe);padding:12px 5px}
+[data-grade="1"]{--stripe:#3ba276}[data-grade="2"]{--stripe:#d7a324}[data-grade="3"]{--stripe:#da5755}[data-grade="4"]{--stripe:#11151d}
+.grades [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#rankShell h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.12;margin:18px 0 8px}
+#rankShell h2,#rankAAR h2{font-size:1.24rem;margin:12px 0 6px}
+#rankShell .day-sheet+#rankBoard{margin-top:15px}
+#rankShell li{margin:.4em 0}
+#rankShell ul{padding-left:1.3em}
+#rankShell textarea{width:100%}
+.rank-row{padding:11px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-variant-numeric:tabular-nums}
+.rank-row span{width:100%;font-size:.9rem}
+#rankAAR{margin:12px auto}
+#rankAAR .met{color:var(--tg-ink)}
+#critlist[data-progress]{max-height:180px;overscroll-behavior:contain}
+#critlist[data-progress] .unmet{color:var(--dim)}
+@media(max-width:510px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body>
 <!-- Top-level floating toasts (visible on every screen) -->
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -1292,7 +1348,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.1</span>
+      <span class="ver-pill mono">v0.9.2</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1317,19 +1373,19 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <h1>LifeLine</h1>
 
     </div>
-    <section class="day-feature" aria-labelledby="dayTitle">
+    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="dayTitle">
       <div class="day-meta"><span class="eyebrow" id="dayNumber"></span><span id="dayHomeGrid"></span></div>
       <h2 id="dayTitle">Daily First Aid</h2>
       <p id="dayPreview"></p>
       <p class="day-small">Make three decisions in about a minute. Send your result to a friend and compare after they play.</p>
-      <div class="day-actions"><button class="primary" id="playDaily" disabled>Play today’s case →</button><button id="inviteDaily">Invite a friend</button></div>
+      <div class="day-actions"><button class="primary" id="playDaily" disabled>Play today’s case →</button><button id="inviteDaily">Invite a friend</button><button id="copyInvite">Copy link</button></div>
       <textarea id="inviteText" rows="2" readonly hidden aria-label="Invitation text"></textarea><p class="day-small" role="status" id="inviteStatus"></p>
       <div class="day-meta"><span id="dayHomeStats"></span><span>Next case in <span data-day-clock></span></span></div>
       <button class="day-link" id="yesterdayDaily" hidden>Yesterday’s case</button>
     </section>
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
-      <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Draw a set or pick up where you left off</span></button>
+      <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Three scenarios · Four choices each</span></button>
       <button id="btnTitleDaily"><small>About 5 minutes</small><strong>Everyday simulation</strong><span>Assess a patient and practise the handoff</span></button>
     </div>
     <div class="hero-cta-row">
@@ -1354,7 +1410,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
   </main>
 </div>
 
-<div class="screen" id="scr-daily">
+<div class="screen" id="scr-ranked"><main class="day-shell" id="rankShell"></main></div><div class="screen" id="scr-daily">
  <main class="day-shell">
   <header class="day-top"><button id="dailyHome">← LifeLine</button><button id="dayTheme">Day mode</button></header>
   <div class="day-meta"><span class="eyebrow" id="dayKicker"></span><button id="dayNew" hidden>Play today’s case</button></div>
@@ -1371,7 +1427,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.1 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.2 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1412,7 +1468,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       </div>
 
       <div class="first-response"><strong>Daily First Aid · Three decisions for everyone</strong><button class="primary" id="wallDaily">Play today’s case</button></div>
-      <!-- Today's Daily Calls -->
+      <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><!-- Today's Daily Calls -->
       <div>
         <div class="wall-section-head" style="margin-bottom:10px;">
           <h2>Daily simulations</h2>
@@ -1475,7 +1531,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <div>
           <span class="eyebrow">NO CLOCK · PARAMEDIC DOORWAY READ &amp; FIELD GLOSSARY</span>
           <h1>Field Cards</h1>
-          <p>Practise spotting clues, learn what medical words mean and review first aid. Quick Draw uses beginner cards. The full deck also covers procedures for trained responders.</p>
+          <p>Read the scenario and choose the best of four answers. Quick Draw scores three at a time. The deck lets you practise by topic and revisit missed questions.</p>
         </div>
         <div class="rp-modetoggle" id="fcViewToggle" role="group" aria-label="Study mode">
           <button type="button" data-fcview="quick">3-card Quick Draw</button>
@@ -1484,6 +1540,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         </div>
       </div>
 
+      <div id="fcLevels" tabindex="-1" aria-label="Question level and scores"></div>
       <article id="fcQuickView" class="fc-card" tabindex="-1" aria-label="Three-card practice" aria-live="polite" hidden></article>
       <!-- Progress & Category Filter Bar -->
       <div class="fc-top-bar">
@@ -1499,6 +1556,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <div class="fc-deck-meta">
           <div class="gseg" id="fcQueueSeg" role="group" aria-label="Queue filter">
             <button type="button" data-q="all" class="sel">All</button>
+            <button type="button" data-q="missed">Missed</button>
             <button type="button" data-q="new">Unrated</button>
             <button type="button" data-q="todo">Study Again</button>
             <button type="button" data-q="done">Familiar &#10003;</button>
@@ -1510,17 +1568,18 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         </div>
 
         <div class="fc-stage">
-          <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Medical flashcard — activate to flip"></div>
+          <div class="fc-card" id="fcCard" tabindex="-1" role="group" aria-label="Scenario question"></div>
           <div class="fc-controls" id="fcControls">
             <button type="button" id="btnFcPrev" title="Previous card (Left arrow)">&#8592; Prev</button>
-            <button type="button" id="btnFcFlip" class="accent">Flip Card</button>
+            <button type="button" id="btnFcFlip" class="accent">Read full notes</button>
             <button type="button" id="btnFcAgain" style="display:none;">&#8634; Study Again</button>
             <button type="button" id="btnFcGotIt" class="primary" style="display:none;">&#10003; Familiar</button>
             <button type="button" id="btnFcSim" class="accent" style="display:none;">&#9654; Practice Live Case</button>
             <button type="button" id="btnFcNext" title="Next card (Right arrow)">Next &#8594;</button>
           </div>
           <div id="fcLinks" class="fc-controls" role="group" aria-label="Related reading" hidden></div>
-          <div class="note" style="font-size:.74rem;text-align:center;">Shortcuts: <b>Space</b> flip &#183; <b>&#8592; / &#8594;</b> prev/next &#183; <b>1</b> study again &#183; <b>2</b> familiar</div>
+          <div class="note" style="font-size:.74rem;text-align:center;">Use 1–4 to answer and the left or right arrow to change cards. Attempts count separately from your Familiar and Study Again marks.
+</div>
         </div>
       </div>
 
@@ -1677,7 +1736,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.1 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.2 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -1770,7 +1829,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen" id="scr-aar">
   <div class="center">
     <div class="darksheet">
-      <span class="eyebrow">AFTER-ACTION DEBRIEF</span>
+      <section hidden id="rankAAR" class="day-sheet"></section><span class="eyebrow" id="reviewLabel">AFTER-ACTION DEBRIEF</span>
       <h1 style="font-size:1.45rem;margin-top:4px;" id="aarTitle">AFTER-ACTION REPORT</h1>
       <div class="note" id="aarSub" style="margin:4px 0 14px;"></div>
       <div style="display:flex;gap:22px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
@@ -3189,7 +3248,7 @@ function logEv(type, msg, cls){
 }
 function seqError(code,msg){
   if(S.seqErrors.some(e=>e.code===code)) { } // log repeats too, but tag once
-  S.seqErrors.push({code,t:S.t,msg});
+  S.seqErrors.push({code,t:S.t,msg});if(S.ranked)rankEvent('error');
   logEv('seq',msg,'bad');
   if(S.T.feedback!=='silent' && !S.hardcore){ codexInterject(code,msg); }
 }
@@ -3330,7 +3389,7 @@ function engineTick(dt){
     if(externalBleedUncontrolled() && !isBlood){
       // crystalloid into an open pipe: little stays, and the pressure spike pops fragile clots
       p.TBV+=amt*0.45; p.fluidWhileBleeding+=amt*0.55;
-      p.injuries.forEach(j=>{ if(j.ctl.packed&&!j.ctl.dressed&&Math.random()<dt*0.02){ j.ctl.packed=false;
+      p.injuries.forEach(j=>{ if(j.ctl.packed&&!j.ctl.dressed&&rankRandom(p)<dt*0.02){ j.ctl.packed=false;
         logEv('phys','The packed wound blew out — the bolus flushed the forming clot.','bad'); } });
     } else if(externalBleedUncontrolled() && isBlood){
       p.TBV+=amt*0.65; p.fluidWhileBleeding+=amt*0.35;
@@ -3625,14 +3684,14 @@ function engineTick(dt){
     if(p.SBP<35) p.sbpLowT=(p.sbpLowT||0)+dt; else p.sbpLowT=0;
     if(p.spo2<45) p.spo2LowT=(p.spo2LowT||0)+dt; else p.spo2LowT=0;
     if((p.sbpLowT||0)>6 || (p.spo2LowT||0)>10){
-      p.arrest=true; p.rhythm = (p.spo2LowT>10)?'asystole': (Math.random()<0.2?'vf':'pea');
+      p.arrest=true; p.rhythm = (p.spo2LowT>10)?'asystole': (rankRandom(p)<0.2?'vf':'pea');
       if(p.spo2LowT>10) p.hypoxArrest=true; // asphyxial arrest \u2014 the reversible cause is oxygen
       logEv('phys','CARDIAC ARREST — '+p.rhythm.toUpperCase()+'. Start compressions.','bad');
       if(phase==='game'){ sfx.flat(); sfx.alarm(); }
     }
     // profound acidosis can stop the heart directly (PEA) — a rising hazard, even with pressure propped up
     if(p.acidosis>0.8 && !p.arrest){ p.acidosisArrestRisk+=dt;
-      if(p.acidosisArrestRisk>10 && Math.random()<(p.acidosis-0.8)*0.06*dt){
+      if(p.acidosisArrestRisk>10 && rankRandom(p)<(p.acidosis-0.8)*0.06*dt){
         p.arrest=true; p.rhythm='pea';
         logEv('phys','Profound acidosis has stopped the heart — PEA arrest. The chemistry has to be corrected, not just the rhythm.','bad');
         if(phase==='game'){ sfx.flat(); sfx.alarm(); }
@@ -3662,7 +3721,7 @@ function engineTick(dt){
       if(hotUncorrected && p.cprQ>0 && !p._hotNudged){ p._hotNudged=true;
         if(p.hypoxArrest && !ventNow) logEv('phys','This arrest is hypoxic \u2014 compressions circulate blood that is carrying nothing. Get air IN: rescue breaths with the compressions. Hands-only does not fit a drowned patient.','warn');
         else logEv('phys','Compressions alone are not bringing this heart back. In traumatic arrest you fix the cause first \u2014 stop the bleeding, decompress the chest, fill the tank. Then the heart has something to pump.','warn'); }
-      if(p.cprQ>0 && Math.random()<clamp(pr,0,0.85)){
+      if(p.cprQ>0 && rankRandom(p)<clamp(pr,0,0.85)){
         p.arrest=false; p.rhythm='sinus'; p.brain=Math.min(p.brain+20,120);
         if(!(p.avpu==='U'&&p.fbao>0)){p.cprQ=0;p.cprWithBreaths=false;p.cprVentilating=false;releaseHands('CPR');}
         logEv('phys','ROSC — a pulse has returned. Reassess breathing immediately; continue choking care if still unresponsive with an obstruction.','good'); sfx.win();
@@ -3695,7 +3754,7 @@ function snapshot(){ const ch=S.channel;
   c.channel=null;
   if(ch) c.hands=c.hands.map(h=>h===ch.label?null:h);
   return c; }
-function restoreSnapshot(idx){
+function restoreSnapshot(idx){if(S?.ranked){S.ranked.invalid=true;return;}
   const sn=S.snaps[idx]; if(!sn) return;
   const keepSnaps=S.snaps.slice(0,idx+1), keepHist=S.hist.filter(h=>h.t<=sn.t), keepEv=S.events.filter(e=>e.t<=sn.t);
   const ns=JSON.parse(JSON.stringify(sn.s));
@@ -3722,20 +3781,20 @@ function startChannel(label, secs, hands, done, onAbort){
   if(hands>0 && handsFree()<hands){ toast('Not enough free hands. Release a sustained task first.','warnc'); sfx.err(); return false; }
   if(S) S.ffHold=false;
   if(hands>0) occupyHands(hands,label);
-  S.channel={label, t:0, total:secs*envHandsPenalty(), hands, done, onAbort};
+  S.channel={label, t:0, total:secs*envHandsPenalty(), hands, done, onAbort};if(S.ranked)rankEvent('begin');
   if(phase==='game') sfx.start();
   return true;
 }
 function abortChannel(){
   const ch=S.channel; if(!ch) return;
-  releaseHands(ch.label); if(ch.onAbort) ch.onAbort();
+  releaseHands(ch.label); if(ch.onAbort) ch.onAbort();if(S.ranked)rankEvent('cancel');
   logEv('act','Aborted: '+ch.label,'warn');
   S.channel=null;
 }
 function channelTick(dt){
   const ch=S.channel; if(!ch) return;
   ch.t+=dt;
-  if(ch.t>=ch.total){ releaseHands(ch.label); S.channel=null; ch.done(); }
+  if(ch.t+(S.ranked?1e-9:0)>=ch.total){ releaseHands(ch.label); S.channel=null; const prior=S.ranked&&rankState(); ch.done(); if(prior)rankEffect(prior,true); }
 }
 /* sustained tasks: pressure, BVM, CPR, flashlight */
 function toggleSustained(key,label,hands){
@@ -4279,7 +4338,7 @@ function callEvac(){
   // complication) gets that time baked silently into the ETA, not by refusing the call.
   const early = S.t<25;
   if(S.calledAt===undefined) S.calledAt=S.t;
-  let eta=S.lesson?120:60; // simulated practice time, never a real response estimate
+  if(S.ranked)rankEvent('call');let eta=S.ranked?180:S.lesson?120:60; // simulated practice time, never a real response estimate
   if(S.lesson&&S.lesson.minT) eta=Math.max(eta, S.lesson.minT-S.t+8);
   S.evac={eta};
   const msg = S.tier<=2
@@ -4413,7 +4472,7 @@ function handoff(){
 }
 /* ---------- run ledger + mastery credit ---------- */
 function finishRun(outcome){
-  if(S._finished) return; S._finished=true;
+  if(S._finished) return; S._finished=true;if(S.ranked)rankFinish();
   const P = S.score!=null? S.score : 0;
   const handed = outcome==='stable' || outcome==='pass';
   const oldStanding = standingOf(readiness());
@@ -5478,15 +5537,15 @@ const TAB_ICON={
  MED:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="11" height="8" rx="2"/><path d="M6 5 V3.5 a1 1 0 0 1 1-1 h2 a1 1 0 0 1 1 1 V5"/><path d="M8 7.5 v3 M6.5 9 h3"/></svg>'
 };
 // apply a bag item, optionally targeted to a specific body region (from a drag-drop)
-function applyBagItem(it, site){
+function applyBagItem(it, site){if(S?.ranked&&!rankCanUse(it))return;
   if(!S||S.over||S.paused)return;
   if(S.peds&&it.pro){toast('Advanced pediatric procedures and dosing are not supported in this release.','warnc');return;}
   if(it.item&&S.bag[it.item]===undefined){toast('That item is not in this scenario kit.','warnc');return;}
   sfx.ui();
   if(it.secs>0){
     if(it.item&&(S.bag[it.item]||0)<=0&&it.id!=='wipe'){ toast('Out of those.','bad'); return; }
-    startChannel(it.nm,it.secs,it.hands,()=>{ gTargetSite=site||null; it.act(); gTargetSite=null; renderAll(); });
-  } else { gTargetSite=site||null; it.act(); gTargetSite=null; }
+    startChannel(it.nm,it.secs,it.hands,()=>{ gTargetSite=site||null; if(S.ranked)rankApply(it);else it.act(); gTargetSite=null; renderAll(); });
+  } else { const prior=S.ranked&&rankState(); gTargetSite=site||null; if(prior)rankApply(it);else it.act(); gTargetSite=null; if(prior)rankEffect(prior,false); }
   renderAll();
 }
 // pointer-based drag (mouse + touch): tap = apply, drag onto a body region = apply there
@@ -5525,9 +5584,9 @@ function renderBag(force){
   const sig=bagSig();
   if(!force && sig===renderBag._sig){ if(typeof applyInputMode==='function') applyInputMode(); return; }
   renderBag._sig=sig;
-  const bt=$('bagtabs'); bt.innerHTML='';
+  const bt=$('bagtabs'); bt.innerHTML='';bt.style.gridTemplateColumns=S.ranked?'repeat(2,minmax(0,1fr))':'';
   const TAB_COL={M:'#e2555f',A:'#5fd2e8',R:'#67e08a',C:'#e8c364',H:'#7ab8ff',MED:'#b98df0'};
-  TABS.forEach(([k,lbl])=>{ const b=document.createElement('button');
+  TABS.forEach(([k,lbl])=>{if(S.ranked){if(!['M','H'].includes(k))return;lbl=k==='M'?'Bleeding':'Blanket & splint';} const b=document.createElement('button');
     b.innerHTML=(TAB_ICON[k]||'')+'<span>'+lbl+'</span>'; b.classList.add('tabico');
     const c=TAB_COL[k]||'#7a8aa0'; b.style.borderBottom='2px solid '+c;
     if(bagTab===k){ b.className='sel'; b.style.borderBottomColor=c; b.style.color=c; }
@@ -5536,7 +5595,7 @@ function renderBag(force){
   const hint=document.createElement('div'); hint.className='baghint';
   hint.textContent='Tap to apply \u00b7 drag onto the wound to target it';
   bl.appendChild(hint);
-  BAG.forEach(it=>{
+  BAG.forEach(it=>{if(S.ranked&&!rankAllowed(it.id))return;
     if(it.tab!==bagTab) return;
     if(it.show && !it.show()) return;
     if(it.item && S.bag[it.item]===undefined) return; // not in this tier's bag
@@ -5553,8 +5612,8 @@ function renderBag(force){
 }
 function renderHands(){ renderHandsV08(); }
 function renderCrit(){
-  const cl=$('critlist'); cl.innerHTML='';
-  if(S.hideMarch){
+  const cl=$('critlist'); if(!S.ranked){cl.innerHTML='';delete cl.dataset.progress}
+  if(S.ranked){const key=S.ranked.id+'/'+S.ranked.trace.length;if(cl.dataset.progress!==key){cl.dataset.progress=key;const y=cl.scrollTop;cl.innerHTML=rankGoals(rankedResult(S).goals);cl.scrollTop=y}}else if(S.hideMarch){
     cl.innerHTML='<div class="march-hidden">Criteria hidden. Judge readiness yourself — is the bleeding controlled, the airway protected, the chest decompressed, perfusion adequate, heat loss managed? Request help early. Continue observing and responding while help travels.</div>';
   } else if(S.marchPrompt){
     // show the MARCH steps as a checklist to work, but withhold the live verdict — the player reads the patient, not the list
@@ -5810,7 +5869,7 @@ function showAAR(){
     $('aarTitle').style.color= !p.review?.gaps?'var(--ok)':'var(--warn)';
     $('aarScore').textContent=p.score; $('aarScore').style.color=p.review?.incomplete?'var(--warn)':'var(--ink)'; }
   const rev=p.review||responseReview(p);
-  const practice=$('aarPractice');
+  renderRankAAR(p);const practice=$('aarPractice');
   const called=p.calledAt!=null;
   const status=p.over==='dead'?'The simulation ended in death.':p.over==='quit'?'You ended this run.':rev.concerns.length?rev.concerns.join(' '):'No major warning was flagged by the model at transfer. Further assessment is still needed.';
   practice.innerHTML='<b>Getting help</b> · '+(called?'You requested help at '+fmtT(p.calledAt)+'.':'No request was recorded.')+
@@ -5827,7 +5886,7 @@ function showAAR(){
   if(p.hideMarch) modeBits.push('NO-SCAFFOLD');
   if(p.marchPrompt) modeBits.push('MARCH-PROMPT');
   if(p.hardcore) modeBits.push('ASSESSMENT · 2×');
-  $('aarSub').innerHTML=(p.lesson? 'LESSON '+p.lesson.n+' \u2014 '+p.lesson.title : p.T.chip)+' \u00b7 '+p.tpl.moi+' \u00b7 '+fmtT(p.t)+' elapsed'+(p.assessment===false&&!p.lesson?' \u00b7 DRILL (unrated practice)':'')+(modeBits.length?' \u00b7 <b style="color:#f0c59a;">'+modeBits.join(' \u00b7 ')+'</b>':'')+(p.blind?' <span class="note">(mechanism revealed at debrief)</span>':'');
+  $('aarSub').innerHTML=(p.lesson? 'LESSON '+p.lesson.n+' \u2014 '+p.lesson.title : p.T.chip)+' \u00b7 '+p.tpl.moi+' \u00b7 '+fmtT(p.t)+' elapsed'+(p.assessment===false&&!p.lesson&&!p.ranked?' \u00b7 DRILL (unrated practice)':'')+(modeBits.length?' \u00b7 <b style="color:#f0c59a;">'+modeBits.join(' \u00b7 ')+'</b>':'')+(p.blind?' <span class="note">(mechanism revealed at debrief)</span>':'');
   const rf=$('aarReflect'); if(rf) rf.value='';
   const pills=$('aarPills'); pills.innerHTML='';
   [['Time on patient',fmtT(p.t)],['Sequencing errors',p.seqErrors.length],['Saline given',p.salineGiven+' mL'],
@@ -5926,7 +5985,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.1 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.2 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -5965,7 +6024,7 @@ function buildSessionRecord(p){
 /* ============================================================
    LOBBY, SCREENS & GAME FLOW
    ============================================================ */
-const SCREENS=['scr-daily','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
+const SCREENS=['scr-ranked','scr-daily','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
 function show(id){ if(id==='scr-title')dayHomeRender(); SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
 function renderLobby(){
   renderRank(); renderDailyCards(); renderWallTiers(); renderOpenRoutes(); renderFieldCards();
@@ -6009,7 +6068,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.1 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.2 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -6022,10 +6081,10 @@ function startGame(tier, cfg, opts){
   const assess= !cfg && ( RUNOPTS.hardcore || (opts&&opts.forceAssess) || ($('chkAssess') && $('chkAssess').checked) );
   const training= !cfg && !assess;            // free-play default is unrated drill
   const replayCfg = cfg ? Object.assign({}, cfg) : null;
-  S=newScenario(tier,training,cfg,assess);
+  S=newScenario(tier,training,cfg,assess);if(opts?.rankedDate)rankInit(S,opts.rankedDate,cfg);
   S._replay = replayCfg ? {tier, cfg:replayCfg, opts:opts||null} : null;
   bagTab='M';hintT=4;lastHint='';renderAll._suggestSignature=null;renderSuggestions('');
-  $('tb-title').textContent=S.daily?S.daily.label.toUpperCase():S.lesson?('ROUTE '+S.lesson.n):'OPEN WALL';
+  $('tb-title').textContent=S.ranked?'DAILY CALL':S.daily?S.daily.label.toUpperCase():S.lesson?('ROUTE '+S.lesson.n):'OPEN WALL';
   const tag=$('tb-tag'); tag.className='tagchip '+S.T.cls; tag.textContent=S.T.chip;
   // mechanism-of-injury display: flashed up front on a normal run, withheld when blind
   if(S.hardcore){
@@ -6047,7 +6106,7 @@ function startGame(tier, cfg, opts){
   phase='game'; show('scr-game');
   sceneImpression();   // v0.7.3 — the doorway view, before anyone touches anything
   const startedPatient=S;
-  if(!META.prebrief){META.prebrief=true;META.hudSeen=true;metaSave();S.paused=true;
+  if(!S.ranked&&!META.prebrief){META.prebrief=true;META.hudSeen=true;metaSave();S.paused=true;
     gameConfirm('<b>Welcome to the Wall</b><br><br>This is a safe crash pad for medical decision-making. Patients can deteriorate fast&#8202;&mdash;&#8202;if you fall off a route, use <b>Rewind</b> on the debrief to try a different move.<br><br>Call for help early, click any body region to examine, and use <b>? Guide</b> anytime if you want a walkthrough.','Let’s go').then(()=>{ if(phase==='game'&&S===startedPatient&&!S.over) S.paused=false; });}
 
   if(!S.blind) flashMOI(S.tpl.moi);
@@ -6077,7 +6136,7 @@ $('btnCancelAction').onclick=()=>{if(S&&!S.paused&&!S.over){abortChannel();rende
 
 /* ---------- tier-1 guide hints (the Codex "points") ---------- */
 let hintT=6, lastHint='';
-function hintTick(dt){
+function hintTick(dt){if(S?.ranked)return;
   if(S?.publicCase)return;
   if(!S||S.T.feedback!=='guide'||S.over||S.paused||S.hardcore) return;
   hintT-=dt; if(hintT>0) return; hintT=15;
@@ -6969,7 +7028,7 @@ $('btnBriefGo').onclick=()=>{ sfx.ui(); $('ov-brief').classList.remove('on');
   if(briefLesson){ if(phase==='aar') show('scr-game'); startGame(briefLesson.tierEq, lessonCfgOf(briefLesson)); } };
 $('btnLobby').onclick=()=>{ sfx.ui(); phase='lobby'; renderLobby(); show('scr-lobby'); };
 $('btnRewind').onclick=()=>{ if(!S||!S.training) return;
-  const idx=+$('rwSlider').value; restoreSnapshot(idx);
+  const idx=+$('rwSlider').value; if(S?.ranked)return; restoreSnapshot(idx);
   phase='game'; show('scr-game');
   buildBody(); wireBody();
   $('logbox').innerHTML=''; S.events.forEach(e=>{ const d=document.createElement('div');
@@ -6983,13 +7042,13 @@ function frame(now){
   const dt=clamp((now-_last)/1000,0,0.05); _last=now;
   if(phase==='game' && S){
     if(!S.paused && !S.over){
-      const mult = (S.ffHold && canFastForwardHold(S)) ? 3 : 1;
+      if(S.ranked)rankAdvance(dt);else {const mult = (S.ffHold && canFastForwardHold(S)) ? 3 : 1;
       if(mult>1){
         const evN=S.events.length;
         for(let k=0;k<mult;k++){ if(S.over||S.paused||!S.ffHold) break; engineTick(dt); }
         if(S.events.slice(evN).some(e=>e.cls==='bad'||e.cls==='warn')){ S.ffHold=false; }
       } else { engineTick(dt); }
-      channelTick(dt); hintTick(dt);
+      channelTick(dt); hintTick(dt);}
       _rT-=dt; if(_rT<=0){ _rT=0.3; renderAll(); }
       else if(S.channel){ const cb=$('channelbox'); cb.classList.add('on');
         cb.querySelector('.bar i').style.width=(100*S.channel.t/S.channel.total)+'%'; }
@@ -7013,7 +7072,7 @@ function applyTheme(){
 }
 function setTheme(t){ if(META){ META.theme=t; try{metaSave();}catch(e){} } applyTheme(); }
 
-function curInputMode(){ return (META && META.inputMode==='tap')?'tap':'type'; }
+function curInputMode(){if(S?.ranked)return S.ranked.inputMode||'tap'; return (META && META.inputMode==='tap')?'tap':'type'; }
 function applyInputMode(){
   const typing=(curInputMode()==='type');
   const tp=$('typePanel'), bt=$('bagtabs'), bl=$('baglist');
@@ -7027,7 +7086,7 @@ function applyInputMode(){
   if(typing){ const inp=$('typeInput'), sg=$('typeSugg');
     if(inp && !inp.value && sg && !sg.children.length) renderSuggestions(''); }   // seed once, never clobber active typing
 }
-function setInputMode(m){ if(META){ META.inputMode=m; try{metaSave();}catch(e){} } applyInputMode();
+function setInputMode(m){ if(S?.ranked)S.ranked.inputMode=m;else if(META){ META.inputMode=m; try{metaSave();}catch(e){} } applyInputMode();
   if(m==='type'){ const i=$('typeInput'); if(i) setTimeout(()=>i.focus(),30); } }
 
 /* the parser: plain civilian language -> real engine actions.
@@ -7141,7 +7200,7 @@ function renderSuggestions(q){
   if(!q){ if(head) head.textContent='Common first aid'; list=(cprIndicated(S)?['evac','cpr302','cpr','aed','breaths']:STARTERS).map(id=>CMD_SYN.find(c=>c.id===id)).filter(Boolean); }
   else { if(head) head.textContent='Matches';
     list=CMD_SYN.filter(c=> c.ph.some(p=>p.indexOf(q)>=0||q.indexOf(p)>=0) || suggLabel(c).toLowerCase().indexOf(q)>=0 ); }
-  list=list.filter(c=>{if(c.kind==='diag')return diagnosticInKit(DIAG.find(d=>d.id===c.id));if(c.kind==='evac')return true;const it=BAG.find(b=>b.id===c.id);return !!(it&&(!it.show||it.show())&&(!it.item||(S.bag[it.item]||0)>0)&&!(S.peds&&it.pro));});
+  list=list.filter(c=>{if(c.kind==='diag')return diagnosticInKit(DIAG.find(d=>d.id===c.id));if(c.kind==='evac')return true;const it=BAG.find(b=>b.id===c.id);return !!(it&&(!S.ranked||rankAllowed(it.id))&&(!it.show||it.show())&&(!it.item||(S.bag[it.item]||0)>0)&&!(S.peds&&it.pro));});
   if(!list.length){ const d=document.createElement('div'); d.className='tp-help'; d.style.borderTop='none'; d.style.marginTop='0';
     d.textContent='No match yet \u2014 keep typing, or clear the box to see common actions.'; box.appendChild(d); return; }
   list.slice(0,8).forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.className='tp-chip';
@@ -7166,7 +7225,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   if($('opId') && META.opId) $('opId').value=META.opId;
   llBay('wall');
   renderLobby();
-  initDay();
+  initDay();initRank();
   requestAnimationFrame(frame);
 })();
 
@@ -7717,7 +7776,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.1 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.2 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -7837,7 +7896,7 @@ function buildDailyShareText(p){
   const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
   const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
   const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.9.1 \u00b7 '+d.date+'\n'+
+  return 'MTA LifeLine v0.9.2 \u00b7 '+d.date+'\n'+
     d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
     dots+' ('+p.seqErrors.length+' sequence errors)';
 }
@@ -9013,120 +9072,1175 @@ FIELD_CARDS.push(...PUBLIC_CARDS);
 const byCard=new Map(FIELD_CARDS.map(c=>[c.id,c]));
 const publicIds=PUBLIC_CARDS.map(c=>c.id);
 const studyChoice=(value,choices,fallback)=>choices.includes(value)?value:fallback;
+// One question per card. Index zero is the key in storage only.
+// Display order is seeded so a reload never moves the learner's choice.
+const FC_QUIZ={
+  "q-stroke": {
+    "tier": "beginner",
+    "ask": "Which pair of observations should you lead with when calling emergency services?",
+    "choices": [
+      "Sudden slurred speech and a drooping smile",
+      "The meal she ate and how much she drank",
+      "Her usual lunchtime and her work schedule",
+      "Her handedness and which side she sits on"
+    ],
+    "why": "A sudden change in speech or facial movement can mean stroke. Call emergency services immediately and report when she was last acting normally, even if the signs clear.",
+    "url": "https://www.heartandstroke.ca/stroke/signs-of-stroke"
+  },
+  "q-asthma": {
+    "tier": "beginner",
+    "ask": "Which observation tells you he needs emergency help now?",
+    "choices": [
+      "He can only speak a word at a time",
+      "He stopped after climbing stairs",
+      "He knows where his inhaler is",
+      "He has had asthma attacks before"
+    ],
+    "why": "Pausing after every word suggests severe breathing difficulty. Call emergency services, help him sit upright and assist with his own reliever according to his action plan.",
+    "url": "https://asthma.ca/get-help/living-with-asthma/asthma-attacks/"
+  },
+  "q-low-glucose": {
+    "tier": "beginner",
+    "ask": "Before helping her use her glucose tablets, what matters most?",
+    "choices": [
+      "Can she follow directions and swallow safely?",
+      "What type of meal had she planned?",
+      "Does she usually take her insulin at lunch?",
+      "Has she ever felt shaky at work before?"
+    ],
+    "why": "Fast sugar can help someone with low blood sugar who can swallow safely. If she becomes too drowsy to swallow, give nothing by mouth and call emergency services.",
+    "url": "https://www.healthlinkbc.ca/healthwise/treating-low-blood-sugar"
+  },
+  "q-heart-attack": {
+    "tier": "beginner",
+    "ask": "Which possibility needs immediate emergency assessment?",
+    "choices": [
+      "A heart attack",
+      "Indigestion after a meal",
+      "A strained shoulder muscle",
+      "A flare of jaw joint pain"
+    ],
+    "why": "New chest pressure with sweating and jaw pain can mean a heart attack. Call emergency services and help him rest. You do not have to settle the diagnosis first.",
+    "url": "https://www.heartandstroke.ca/heart-disease/conditions/heart-attack"
+  },
+  "q-ankle-sprain": {
+    "tier": "beginner",
+    "ask": "She can wiggle her toes. What does that tell you about a possible break?",
+    "choices": [
+      "A fracture is still possible",
+      "The injury must be a mild sprain",
+      "Only the toes could be fractured",
+      "A fracture would prevent all movement"
+    ],
+    "why": "Moving the toes cannot rule out a break. Support the ankle, keep weight off it and arrange prompt assessment because she could not bear weight.",
+    "url": "https://www.healthlinkbc.ca/healthwise/ankle-sprain"
+  },
+  "q-seizure": {
+    "tier": "beginner",
+    "ask": "While someone moves hazards away, what should you time?",
+    "choices": [
+      "From the first signs until the seizure stops",
+      "From the call for help until someone arrives",
+      "From the first movement until the person stands",
+      "From the final jerk until they can say their name"
+    ],
+    "why": "Time the seizure and note recovery separately. Give your best estimate if you missed the start. Call emergency services if it reaches five minutes, repeats without recovery, or there are other concerns such as injury or trouble breathing.",
+    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/"
+  },
+  "q-anaphylaxis": {
+    "tier": "beginner",
+    "ask": "Which emergency should you suspect despite the absence of a rash?",
+    "choices": [
+      "A severe allergic reaction affecting her airway",
+      "A mild reaction limited to the skin",
+      "A voice strain unrelated to the meal",
+      "A stomach upset from a food intolerance"
+    ],
+    "why": "A severe allergic reaction can affect the airway without a rash. Help her use her epinephrine injector promptly, call emergency services and follow the dispatcher.",
+    "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+  },
+  "q-dehydration": {
+    "tier": "beginner",
+    "ask": "Which follow-up question best checks whether he is replacing his fluid losses?",
+    "choices": [
+      "Can you keep small sips of fluid down?",
+      "Did you eat your usual breakfast today?",
+      "Does your mouth feel dry when you wake up?",
+      "Did anyone else eat the same food?"
+    ],
+    "why": "Vomiting and passing very little urine suggest dehydration. Seek prompt medical advice, especially if he cannot keep fluids down. New confusion or difficulty waking needs emergency help.",
+    "url": "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?hwid=tw12478"
+  },
+  "q-cardiac-arrest": {
+    "tier": "beginner",
+    "ask": "How should you interpret the occasional gasps?",
+    "choices": [
+      "Breathing is abnormal and arrest is possible",
+      "The gasps count as normal resting breaths",
+      "Each gasp confirms effective circulation",
+      "The gasps show he is waking from a faint"
+    ],
+    "why": "An unresponsive adult who is only gasping may be in cardiac arrest. Call emergency services, start CPR, get an AED and follow the dispatcher.",
+    "url": "https://www.heartandstroke.ca/en/heart-disease/conditions/cardiac-arrest/"
+  },
+  "q-heat-exhaustion": {
+    "tier": "beginner",
+    "ask": "She is resting in the shade and cooling down. Which new change would make you suspect heat stroke?",
+    "choices": [
+      "She gets confused about where she is",
+      "Her shirt is still damp with sweat",
+      "She asks for another sip of water",
+      "She remembers feeling tired earlier"
+    ],
+    "why": "Confusion in someone who has been too hot is an emergency. Call for help and keep cooling her. People with heat stroke can still sweat.",
+    "url": "https://www.canada.ca/en/health-canada/services/climate-change-health/extreme-heat/how-protect-yourself.html"
+  },
+  "q-concussion": {
+    "tier": "beginner",
+    "ask": "Which conclusion is safest about returning to play today?",
+    "choices": [
+      "A concussion is possible even though he stayed awake",
+      "Staying awake rules out a concussion",
+      "Remembering the score would clear him to play",
+      "A normal-looking helmet rules out brain injury"
+    ],
+    "why": "Repeated questions and light sensitivity after a hit raise concern for concussion. Remove him from play and get urgent medical assessment. Call emergency services for confusion or worsening symptoms.",
+    "url": "https://www.canada.ca/en/public-health/services/diseases/concussion-sign-symptoms.html"
+  },
+  "q-nosebleed": {
+    "tier": "beginner",
+    "ask": "Which combination helps control a typical nosebleed?",
+    "choices": [
+      "Lean forward and pinch the soft nose steadily",
+      "Lean forward and press the hard bridge steadily",
+      "Sit upright and dab the nostrils occasionally",
+      "Pinch the soft nose and check every few seconds"
+    ],
+    "why": "Leaning forward lets blood drain out. Pinch the soft part just below the bridge without repeatedly releasing it. Seek urgent help for heavy or persistent bleeding.",
+    "url": "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?hwid=te8195"
+  },
+  "q-opioid-overdose": {
+    "tier": "beginner",
+    "ask": "Someone is calling emergency services. What do you need to establish immediately?",
+    "choices": [
+      "Whether the person is breathing normally",
+      "The name of the suspected opioid",
+      "How long the person usually sleeps",
+      "Whether the medicine was prescribed"
+    ],
+    "why": "Snoring sounds in someone you cannot wake may signal a breathing emergency. If breathing is absent or abnormal, start CPR and follow dispatch. Use naloxone if available and stay with them.",
+    "url": "https://www.canada.ca/en/health-canada/services/opioids/overdose.html"
+  },
+  "q-fainting": {
+    "tier": "beginner",
+    "ask": "Which new information would make emergency help especially urgent?",
+    "choices": [
+      "She now describes chest pain",
+      "She felt warm before the blood draw",
+      "She remembers seeing the needle",
+      "She has felt queasy around blood before"
+    ],
+    "why": "Chest pain with a faint can signal a serious problem. Call emergency services. Even after a brief faint, check for injury and arrange medical follow-up.",
+    "url": "https://www.healthlinkbc.ca/healthwise/fainting"
+  },
+  "q-heat-stroke": {
+    "tier": "beginner",
+    "ask": "Which finding most strongly suggests a heat emergency?",
+    "choices": [
+      "He cannot tell you where he is",
+      "He finished part of a long race",
+      "His shirt is soaked with sweat",
+      "He has been outdoors all morning"
+    ],
+    "why": "New confusion in a very hot runner suggests heat stroke. Call emergency services and begin cooling immediately. Sweating does not rule it out.",
+    "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/fact-sheet-staying-healthy-heat.html"
+  },
+  "q-copd-flare": {
+    "tier": "intermediate",
+    "ask": "Which detail best measures how much his breathing has changed today?",
+    "choices": [
+      "How far he can walk compared with usual",
+      "How long ago he received his diagnosis",
+      "When he last changed his usual inhaler",
+      "How often he attended the clinic last year"
+    ],
+    "why": "A drop from a walk outdoors to a few steps indoors is a meaningful change from his usual function. He needs prompt assessment. Severe breathing difficulty warrants emergency help.",
+    "url": "https://www.healthlinkbc.ca/healthwise/copd-handling-flare"
+  },
+  "q-heart-failure": {
+    "tier": "intermediate",
+    "ask": "He sits up because lying flat makes breathing harder. Which process could explain both changes?",
+    "choices": [
+      "Fluid accumulating in the lungs and legs",
+      "A local ankle injury causing swelling",
+      "Airway narrowing causing a wheeze",
+      "A chest muscle strain causing pain on movement"
+    ],
+    "why": "Worsening heart failure can cause swelling and breathlessness when lying flat. Report both changes promptly to his care team. Call emergency services for severe breathing trouble.",
+    "url": "https://www.heartandstroke.ca/heart-disease/conditions/heart-failure"
+  },
+  "q-pneumonia": {
+    "tier": "intermediate",
+    "ask": "Which combination most strongly suggests that her illness now needs emergency assessment?",
+    "choices": [
+      "New confusion and breathlessness with little effort",
+      "A cough for several days and a hoarse voice",
+      "Tiredness after a poor night of sleep",
+      "A sore throat and reduced appetite"
+    ],
+    "why": "New confusion and breathlessness during an illness may signal serious deterioration, including pneumonia or sepsis. Call emergency services and describe the change from her usual behaviour.",
+    "url": "https://www.healthlinkbc.ca/healthwise/pneumonia"
+  },
+  "q-sepsis": {
+    "tier": "intermediate",
+    "ask": "Which complication of the kidney infection should you flag when calling emergency services?",
+    "choices": [
+      "Sepsis affecting organ function",
+      "Irritation limited to the bladder",
+      "A local recurrence of urinary discomfort",
+      "A mild rash from a new medicine"
+    ],
+    "why": "An infection with new confusion and rapid breathing raises concern for sepsis, even during treatment. Report the infection and when she was last alert.",
+    "url": "https://www.healthlinkbc.ca/healthwise/sepsis-septic-shock"
+  },
+  "q-pulmonary-embolism": {
+    "tier": "intermediate",
+    "ask": "Which possible complication makes the combination of recent surgery and sudden symptoms especially concerning?",
+    "choices": [
+      "A blood clot blocking flow in the lungs",
+      "A muscle strain from changing position",
+      "A chest infection developing gradually",
+      "A sore throat after an anaesthetic"
+    ],
+    "why": "Recent surgery increases clot risk. Sudden breathlessness and pain on breathing can occur with a pulmonary embolism. Call emergency services now.",
+    "url": "https://www.healthlinkbc.ca/healthwise/pulmonary-embolism-0"
+  },
+  "q-afib": {
+    "tier": "intermediate",
+    "ask": "Which additional finding would most directly support checking for atrial fibrillation with an ECG?",
+    "choices": [
+      "The pulse has no repeating pattern between beats",
+      "The heartbeat is easy to feel at the wrist",
+      "The pulse briefly speeds up when she stands",
+      "She notices the heartbeat more in a quiet room"
+    ],
+    "why": "An irregular pulse can suggest atrial fibrillation. An ECG records the heart’s electrical activity and helps identify the rhythm. Seek prompt assessment for new palpitations and emergency help for chest pain, fainting or severe breathlessness.",
+    "url": "https://www.heartandstroke.ca/heart-disease/conditions/atrial-fibrillation"
+  },
+  "q-gi-bleed": {
+    "tier": "intermediate",
+    "ask": "What could account for both the appearance of the vomit and the stool?",
+    "choices": [
+      "Blood altered as it passes through the digestive tract",
+      "Blood entering the urine from a kidney stone",
+      "Iron tablets darkening the stool alone",
+      "Fluid loss concentrating the urine and saliva"
+    ],
+    "why": "Partly digested blood can resemble coffee grounds in vomit and make stool black and tarry. Faintness adds concern for blood loss. Call emergency services.",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gastrointestinal-bleeding/symptoms-causes"
+  },
+  "q-appendicitis": {
+    "tier": "beginner",
+    "ask": "Which condition is particularly associated with pain that moves this way?",
+    "choices": [
+      "Appendicitis",
+      "A stone passing down a ureter",
+      "Inflammation of the gallbladder",
+      "Acid reflux after a meal"
+    ],
+    "why": "Pain that starts near the belly button and shifts to the lower right can occur with appendicitis. Seek urgent assessment. Other patterns are possible.",
+    "url": "https://www.healthlinkbc.ca/healthwise/appendicitis"
+  },
+  "q-kidney-stone": {
+    "tier": "intermediate",
+    "ask": "He thinks it is another kidney stone. Which detail raises concern about an infection as well?",
+    "choices": [
+      "Shivering or chills with the pain",
+      "Pain travelling towards the groin",
+      "Waves of pain with quieter intervals",
+      "Pain that began on one side of his back"
+    ],
+    "why": "Chills with suspected stone pain can indicate infection, which is especially dangerous if urine flow is blocked. He needs urgent medical assessment.",
+    "url": "https://www.healthlinkbc.ca/healthwise/kidney-stones"
+  },
+  "q-dka": {
+    "tier": "intermediate",
+    "ask": "Which acute complication should the crew consider given this breathing pattern?",
+    "choices": [
+      "Diabetic ketoacidosis",
+      "A mild respiratory allergy",
+      "A typical faint with rapid recovery",
+      "Low blood sugar from a missed meal"
+    ],
+    "why": "Vomiting with deep, rapid breathing in type 1 diabetes suggests acid buildup from diabetic ketoacidosis. Other emergencies can also affect alertness. Call emergency services now and give nothing by mouth if he cannot swallow safely.",
+    "url": "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html"
+  },
+  "q-hip-fracture": {
+    "tier": "beginner",
+    "ask": "What is the safest response to his request to stand?",
+    "choices": [
+      "Keep him comfortable and call for emergency help",
+      "Check how much weight the sore side will take",
+      "Compare how far he can turn each hip",
+      "Ask him to straighten both legs for comparison"
+    ],
+    "why": "A short fall can break a hip. Deep groin pain is a warning sign. Avoid moving him unnecessarily or testing the joint. Follow the dispatcher.",
+    "url": "https://www.healthlinkbc.ca/healthwise/hip-fracture"
+  },
+  "q-delirium": {
+    "tier": "intermediate",
+    "ask": "Which feature most strongly suggests an acute change such as delirium?",
+    "choices": [
+      "His attention changed over a few hours",
+      "He already has a diagnosis of dementia",
+      "He needs help remembering older events",
+      "He prefers having breakfast with family"
+    ],
+    "why": "A sudden loss of attention differs from a person’s usual memory problems. New confusion or reduced alertness needs emergency assessment. Tell the crew how he normally interacts.",
+    "url": "https://www.healthlinkbc.ca/healthwise/delirium-acute-confusional-state"
+  },
+  "q-uti": {
+    "tier": "intermediate",
+    "ask": "Which complication becomes more concerning with the new symptoms?",
+    "choices": [
+      "Infection reaching a kidney",
+      "Irritation confined to the bladder",
+      "A mild strain of the back muscles",
+      "Fluid loss without an infection"
+    ],
+    "why": "Chills and pain below the ribs after urinary symptoms can mean a kidney infection. Seek urgent medical care. New confusion or serious deterioration needs emergency help.",
+    "url": "https://www.healthlinkbc.ca/healthwise/urinary-tract-infections-teenagers-and-adults"
+  },
+  "q-gastroenteritis": {
+    "tier": "beginner",
+    "ask": "Which observation gives the strongest reason to seek urgent assessment for dehydration?",
+    "choices": [
+      "Little urine and no fluids staying down",
+      "Missing a meal because of nausea",
+      "Being the first housemate to feel ill",
+      "Having diarrhea but still tolerating drinks"
+    ],
+    "why": "Very little urine and ongoing fluid losses are concerning together. The person who cannot keep fluids down needs prompt assessment. Confusion or difficulty waking warrants emergency help.",
+    "url": "https://www.healthlinkbc.ca/healthwise/gastroenteritis-adults-and-older-children"
+  },
+  "q-pulse": {
+    "tier": "beginner",
+    "ask": "How should you describe that number to the paramedic?",
+    "choices": [
+      "106 beats per minute immediately after climbing stairs",
+      "106 beats per minute as the usual resting pulse",
+      "106 beats per minute averaged over the whole day",
+      "106 beats per minute as the highest rate during exercise"
+    ],
+    "why": "Activity can raise the pulse. Give the number, when it was taken and what the person was doing. A single reading cannot establish their usual resting rate.",
+    "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/vital-signs-body-temperature-pulse-rate-respiration-rate-blood-pressure"
+  },
+  "q-respiratory-rate": {
+    "tier": "beginner",
+    "ask": "What breathing rate would you report?",
+    "choices": [
+      "18 breaths per minute",
+      "36 breaths per minute",
+      "9 breaths per minute",
+      "72 breaths per minute"
+    ],
+    "why": "One rise and one fall together count as one breath. You counted for a full minute, so report 18. Also describe any unusual effort or pauses.",
+    "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/vital-signs-body-temperature-pulse-rate-respiration-rate-blood-pressure"
+  },
+  "q-blood-pressure": {
+    "tier": "beginner",
+    "ask": "What does the second number, 76, represent?",
+    "choices": [
+      "Arterial pressure between heartbeats",
+      "Arterial pressure as the heart contracts",
+      "The pulse rate during the reading",
+      "The difference between peak and resting pressure"
+    ],
+    "why": "The lower number is diastolic pressure, measured while the heart relaxes. The upper number is systolic pressure. Report both numbers in order.",
+    "url": "https://medlineplus.gov/vitalsigns.html"
+  },
+  "q-oxygen-saturation": {
+    "tier": "beginner",
+    "ask": "What should guide the decision to call for emergency help?",
+    "choices": [
+      "The visible struggle to breathe and speak",
+      "The single oxygen reading of 97%",
+      "The last reading taken before the symptoms",
+      "The absence of a warning on the monitor"
+    ],
+    "why": "Severe breathlessness needs emergency help even with a reassuring display. A fingertip monitor estimates oxygen saturation and can be inaccurate. It cannot tell you how hard the person is working to breathe.",
+    "url": "https://www.fda.gov/consumers/consumer-updates/pulse-oximeters-and-oxygen-concentrators-what-know-about-home-oxygen-therapy"
+  },
+  "q-temperature": {
+    "tier": "beginner",
+    "ask": "Why should you include where the temperature was taken?",
+    "choices": [
+      "Readings can differ between the mouth, ear and armpit",
+      "The site identifies which infection caused the fever",
+      "Only oral thermometers record a body temperature",
+      "The site tells you when the temperature started rising"
+    ],
+    "why": "Units, measurement site and time help others interpret the reading and compare it with later temperatures.",
+    "url": "https://medlineplus.gov/ency/article/003400.htm"
+  },
+  "q-dyspnea": {
+    "tier": "beginner",
+    "ask": "What did the paramedic mean by dyspnea?",
+    "choices": [
+      "The person feels short of breath",
+      "The person has a slow heart rate",
+      "The person makes a whistling sound",
+      "The person briefly stops breathing"
+    ],
+    "why": "Dyspnea means breathing feels difficult or uncomfortable. It describes an experience. It does not specify the cause, breathing rate or oxygen level.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/respiratory-distress-trouble-breathing"
+  },
+  "q-last-known-well": {
+    "tier": "intermediate",
+    "ask": "What time should you give for “last known well”?",
+    "choices": [
+      "10 p.m. the previous night",
+      "7 a.m. when you found him",
+      "Halfway between the two contacts",
+      "The time the ambulance arrives"
+    ],
+    "why": "Report both times. At 10 p.m. he sounded normal. At 7 a.m. you noticed symptoms. The exact onset between those contacts is unknown.",
+    "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/emergency-medical-services-management-of-acute-stroke-patients"
+  },
+  "q-sign-symptom": {
+    "tier": "beginner",
+    "ask": "Which is the symptom in this handoff?",
+    "choices": [
+      "The nausea the person describes",
+      "The sweat you see on their skin",
+      "A pulse rate you count at their wrist",
+      "A temperature you read on a thermometer"
+    ],
+    "why": "A symptom is something the person experiences and reports. An observable or measurable finding, such as sweating, is a sign. Both matter in a handoff.",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/sign"
+  },
+  "q-direct-pressure": {
+    "tier": "beginner",
+    "ask": "Emergency help is on the way and there is nothing embedded in the cut. What should you do with the cloth?",
+    "choices": [
+      "Hold firm, continuous pressure over the wound",
+      "Press lightly around the edges of the cut",
+      "Lift it frequently to check the wound",
+      "Rest it loosely over the bleeding area"
+    ],
+    "why": "For severe bleeding, press firmly over the source using a barrier if available. Repeatedly lifting the cloth interrupts pressure. Tell dispatch if bleeding continues and follow their instructions.",
+    "url": "https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf"
+  },
+  "q-choking-aid": {
+    "tier": "beginner",
+    "ask": "Which change tells you to start choking first aid immediately?",
+    "choices": [
+      "She can no longer move air or speak",
+      "She coughs loudly between breaths",
+      "She can answer a question in a sentence",
+      "She points to the food while coughing forcefully"
+    ],
+    "why": "A strong cough can help clear food. Once she cannot cough effectively, speak or breathe, start choking first aid immediately and have someone call emergency services, or call as soon as you can. If she becomes unresponsive, start CPR.",
+    "url": "https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf"
+  },
+  "q-recovery-position": {
+    "tier": "beginner",
+    "ask": "While help is coming, which position helps keep the airway clear if breathing stays normal?",
+    "choices": [
+      "On their side with the airway open",
+      "Seated upright with the chin on the chest",
+      "Flat on their back with a pillow under the head",
+      "Face down with the forehead against a cushion"
+    ],
+    "why": "The side recovery position lets fluid drain from the mouth. Stay with them and keep checking breathing. If they stop breathing normally or only gasp, alert dispatch and start CPR.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person"
+  },
+  "q-hands-only-cpr": {
+    "tier": "beginner",
+    "ask": "You are an untrained bystander. What can you start immediately?",
+    "choices": [
+      "Chest compressions in the centre of the chest",
+      "A detailed check for injuries to each limb",
+      "A count of the pulse over a full minute",
+      "A search for a medical history card"
+    ],
+    "why": "In a sudden adult collapse, unresponsiveness with only gasping calls for CPR. Push hard and fast in the centre of the chest, follow dispatch and use the AED as soon as it arrives.",
+    "url": "https://www.heartandstroke.ca/heart-disease/emergency-signs"
+  },
+  "q-aed-use": {
+    "tier": "beginner",
+    "ask": "When must you briefly stop chest compressions and make sure everyone is clear?",
+    "choices": [
+      "While the AED analyses and before any shock",
+      "Throughout the search for the nearest AED",
+      "As soon as someone brings the AED into view",
+      "While another helper opens the AED case"
+    ],
+    "why": "Touching or moving the person can interfere with analysis. Follow the device prompts, ensure everyone is clear before any shock and resume CPR promptly when instructed.",
+    "url": "https://www.heartandstroke.ca/how-you-can-help/learn-cpr/aeds"
+  },
+  "q-cooling-burn": {
+    "tier": "beginner",
+    "ask": "What should you use first to cool this small scald?",
+    "choices": [
+      "Cool running tap water",
+      "A dry cloth at room temperature",
+      "An insulated wrap around the arm",
+      "A layer of skin cream under gauze"
+    ],
+    "why": "Cool running water carries heat away. Avoid ice and creams. Remove nearby jewellery if it comes off easily, and seek help for a serious burn.",
+    "url": "https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/first-aid-safety/facts-over-myths"
+  },
+  "q-calling-911": {
+    "tier": "beginner",
+    "ask": "Which instruction would best help the arriving crew get inside?",
+    "choices": [
+      "Use the rink entrance. A helper can meet you there.",
+      "Use the main doors shown on the street map.",
+      "Look for the building’s street number out front.",
+      "Head for the main lobby once you get inside."
+    ],
+    "why": "Describe the usable entrance and the person’s exact location inside. If someone else is available, send them to guide the crew. Stay on the call and follow the dispatcher.",
+    "url": "https://www.bcehs.ca/health-info/when-to-call-9-1-1"
+  },
+  "fc-anaphylaxis": {
+    "tier": "intermediate",
+    "ask": "Which finding makes a skin-only allergic reaction unlikely?",
+    "choices": [
+      "A harsh sound as they breathe in",
+      "Itchy patches across both shoulders",
+      "Raised blotches spreading down the neck",
+      "A flushed face after eating"
+    ],
+    "why": "A tight throat and noisy breathing can mean the airway is swelling. Suspected anaphylaxis needs immediate emergency help, even if the rash fades.",
+    "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+  },
+  "fc-opioid": {
+    "tier": "intermediate",
+    "ask": "A friend suspects an opioid overdose. Which detail best describes the immediate danger to dispatch?",
+    "choices": [
+      "They take about five shallow gasps a minute.",
+      "Their pupils look unusually small in daylight.",
+      "They may have taken a pain medicine earlier.",
+      "They were last seen walking half an hour ago."
+    ],
+    "why": "One gasp every 12 seconds adds up to about five a minute. Gasping is abnormal breathing. Call emergency services immediately and follow dispatcher instructions. Do not wait to identify the drug.",
+    "url": "https://www.canada.ca/en/health-canada/services/opioids/overdose.html",
+    "scene": "A 30-year-old is slumped on a stairwell, blue around the lips and taking one shallow gasp every 12 seconds. A friend says their pupils look tiny and they took pain medicine earlier."
+  },
+  "fc-hypoglycemia": {
+    "tier": "intermediate",
+    "ask": "You learn they took insulin but missed lunch. Which problem could explain both the shaking and the change in behaviour?",
+    "choices": [
+      "A fall in blood glucose",
+      "A gradual increase in blood glucose",
+      "An isolated rise in blood pressure",
+      "A local reaction at the injection site"
+    ],
+    "why": "Insulin can lower blood glucose when a meal is missed. Sweating and trembling may appear before confusion. Other emergencies can look similar, so report the sudden change and seek help.",
+    "url": "https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html"
+  },
+  "fc-stroke": {
+    "tier": "intermediate",
+    "ask": "The symptoms disappear before the ambulance arrives. What is the best update for the crew?",
+    "choices": [
+      "Describe the original changes and when they stopped.",
+      "Report only the normal speech you hear now.",
+      "Describe the episode as a confirmed blood clot.",
+      "Use the recovery time as the symptom onset."
+    ],
+    "why": "Temporary stroke symptoms still need emergency assessment. Tell the crew when the person was last known well, what changed and when the symptoms resolved. You cannot determine the cause by looking.",
+    "url": "https://www.heartandstroke.ca/stroke/what-is-stroke/types-of-stroke/tia"
+  },
+  "fc-acs": {
+    "tier": "intermediate",
+    "ask": "Which detail helps distinguish this presentation from a person who has already gone into cardiac arrest?",
+    "choices": [
+      "They are awake and describing the pressure.",
+      "Their discomfort extends into the jaw.",
+      "Their skin feels damp and looks pale.",
+      "The discomfort is centred in the chest."
+    ],
+    "why": "Someone who is talking is responsive. A heart attack can happen while the person is awake and can progress to arrest. Call emergency services immediately and watch for changes in responsiveness and breathing.",
+    "url": "https://www.heartandstroke.ca/heart-disease/emergency-signs/heart-attack-and-stroke"
+  },
+  "fc-seizure": {
+    "tier": "intermediate",
+    "ask": "Help is on the way. Which observation would distinguish repeated seizures without recovery from two separate episodes with recovery?",
+    "choices": [
+      "Whether they became responsive between episodes",
+      "Whether both arms moved during the first episode",
+      "Whether their eyes were open during the shaking",
+      "Whether they were standing when the shaking began"
+    ],
+    "why": "Report how long each seizure lasts and whether the person recovers between them. Repeated seizures without recovery are an emergency. Eye position and limb movement cannot tell you whether awareness returned.",
+    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/"
+  },
+  "fc-asthma": {
+    "tier": "advanced",
+    "ask": "The whistle fades, but the patient is drowsier and chest movement is smaller. What best explains the quieter breathing?",
+    "choices": [
+      "Too little air is moving to produce much wheeze.",
+      "The narrowed airways have opened enough for recovery.",
+      "The patient has switched to deeper, slower breaths.",
+      "The obstruction has moved entirely above the vocal cords."
+    ],
+    "why": "A wheeze needs airflow. Less sound together with exhaustion and reduced chest movement can signal impending respiratory failure. This is an emergency.",
+    "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/asthma"
+  },
+  "fc-choking": {
+    "tier": "intermediate",
+    "ask": "Which change would most strongly suggest that some effective airflow has returned?",
+    "choices": [
+      "They produce a strong, audible cough.",
+      "Their mouth opens wider as they try to inhale.",
+      "They nod when asked if they are choking.",
+      "Their shoulders lift higher with each effort."
+    ],
+    "why": "A forceful cough needs moving air. Nodding and visible effort can occur with a severe blockage. The original silent distress calls for immediate aid and emergency help. Keep watching even if a cough returns.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking"
+  },
+  "fc-heatstroke": {
+    "tier": "intermediate",
+    "ask": "Which observation most strongly raises concern for heat stroke even though the runner is sweating?",
+    "choices": [
+      "New confusion and poor coordination",
+      "Sweat soaking through the shirt",
+      "A strong thirst after finishing",
+      "A painful cramp in one calf"
+    ],
+    "why": "Heat stroke can occur with heavy sweating. A sudden change in thinking or coordination during exertion in heat is an emergency. Get emergency help and begin cooling promptly.",
+    "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+    "scene": "Near the end of a humid 10K run, a runner staggers, speaks incoherently and collapses. Their shirt is soaked and their skin feels hot."
+  },
+  "fc-drowning": {
+    "tier": "advanced",
+    "ask": "If this swimmer progresses to cardiac arrest from drowning, which process typically comes first?",
+    "choices": [
+      "Loss of oxygen when breathing is impaired",
+      "A primary electrical disturbance of the heart",
+      "Rapid blood loss from injury below the surface",
+      "A sudden fall in core body temperature"
+    ],
+    "why": "Submersion prevents effective breathing. Falling oxygen levels can lead to cardiac arrest. This explains why rescue breaths matter in drowning CPR when the rescuer can give them. Get emergency help immediately.",
+    "url": "https://cpr.heart.org/en/-/media/CPR-Files/CPR-Guidelines-Files/Highlights/2024_Drowning/Hghlghts_2024GLFU_Drowning_240927.pdf#page=3"
+  },
+  "fc-art-bleed": {
+    "tier": "intermediate",
+    "ask": "Which description best conveys the severity to dispatch without claiming more than you know?",
+    "choices": [
+      "Blood spurts in pulses and pools rapidly.",
+      "A specific artery is definitely severed.",
+      "The injury has caused a measured litre of loss.",
+      "The patient is talking, so blood flow is adequate."
+    ],
+    "why": "Pulsing flow suggests an arterial source, but you do not need to identify the vessel to recognize life-threatening bleeding. Describe the flow, get emergency help and act immediately to control the bleeding.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+    "scene": "A worker has a deep accidental cut on the thigh. Blood spurts in time with their pulse and quickly pools on the floor. They can still answer questions."
+  },
+  "fc-comp-shock": {
+    "tier": "advanced",
+    "ask": "How could significant blood loss fit with that blood pressure?",
+    "choices": [
+      "A faster pulse and narrower vessels support pressure.",
+      "High skin blood flow is preserving core pressure.",
+      "A faster pulse means each beat pumps more blood.",
+      "Tissue blood flow stays normal until pressure falls."
+    ],
+    "why": "Early in shock the body can narrow peripheral blood vessels and increase heart rate. Blood pressure may hold up even as tissue blood flow falls. The trend and the whole examination matter.",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock"
+  },
+  "fc-junctional": {
+    "tier": "advanced",
+    "ask": "What makes this a junctional injury?",
+    "choices": [
+      "The injury sits where a limb meets the trunk.",
+      "Blood loss is visible outside the body.",
+      "The wound may involve more than one vessel.",
+      "Bleeding is rapid enough to threaten circulation."
+    ],
+    "why": "The groin is a junction between the trunk and a limb, as is the armpit. Junctional refers to the location. It does not identify the injured vessel. Severe bleeding here is an emergency.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK597371/",
+    "scene": "An adult is injured in a farm accident. Heavy external bleeding comes from the crease between the upper thigh and lower abdomen."
+  },
+  "fc-pelvic": {
+    "tier": "advanced",
+    "ask": "Which hidden complication could explain the poor circulation despite intact skin?",
+    "choices": [
+      "Bleeding into tissue spaces around the pelvis",
+      "An isolated ligament strain at the hip",
+      "A superficial bruise over the pelvic bone",
+      "A temporary spasm of the thigh muscles"
+    ],
+    "why": "A pelvic injury can damage blood vessels and allow substantial bleeding inside the body. The weak pulse and clammy skin raise concern for shock. The exact injury needs emergency evaluation.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/pelvic-fractures"
+  },
+  "fc-impaled": {
+    "tier": "intermediate",
+    "ask": "Why can the small amount of visible bleeding be misleading?",
+    "choices": [
+      "The object may be pressing against an injured vessel.",
+      "Surface oozing suggests the deeper vessels are intact.",
+      "Dark blood indicates a shallow injury to small veins.",
+      "The exposed length indicates how far the rod entered."
+    ],
+    "why": "An embedded object can press against a damaged vessel. Moving it can worsen bleeding. Leave it in place, call emergency services and follow the dispatcher.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external"
+  },
+  "fc-eviscer": {
+    "tier": "advanced",
+    "ask": "What is the most precise term for the visible injury?",
+    "choices": [
+      "Abdominal evisceration",
+      "Closed abdominal contusion",
+      "Abdominal wall haematoma",
+      "An uncomplicated covered hernia"
+    ],
+    "why": "Evisceration means internal organs protrude through an open wound. A hernia may bulge under intact skin. The appearance does not reveal how much internal bleeding has occurred. Emergency care is needed.",
+    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+    "scene": "After a serious workplace accident, a loop of bowel is visible outside an open abdominal wound."
+  },
+  "fc-fracture": {
+    "tier": "advanced",
+    "ask": "The skin is intact, but the patient becomes pale with a rapid pulse. Which complication belongs high on the list?",
+    "choices": [
+      "Substantial bleeding into the thigh",
+      "An isolated strain of the hip muscles",
+      "A superficial collection of joint fluid",
+      "Temporary compression of a skin nerve"
+    ],
+    "why": "A broken thigh bone can bleed extensively into surrounding tissue. Intact skin can conceal that loss. Report new signs of poor circulation immediately.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/femoral-shaft-fractures"
+  },
+  "fc-tongue": {
+    "tier": "intermediate",
+    "ask": "What can you reasonably infer from the sound alone?",
+    "choices": [
+      "Air is moving through a partly obstructed airway.",
+      "Each breath is delivering enough oxygen.",
+      "The sound establishes that alcohol is the cause.",
+      "The airway is completely closed throughout."
+    ],
+    "why": "Snoring in an unresponsive person can signal upper airway narrowing. The tongue or other soft tissue may contribute. Noise does not establish normal breathing. Get emergency help and follow dispatch.",
+    "url": "https://www.resus.org.uk/library/abcde-approach",
+    "scene": "An adult lies unresponsive on their back outside a bar. Each breath produces a loud snoring sound. Someone has called emergency services."
+  },
+  "fc-skullfx": {
+    "tier": "advanced",
+    "ask": "Which combination raises particular concern for a fracture at the base of the skull?",
+    "choices": [
+      "Bruising behind the ear and watery nasal leakage",
+      "A sore scalp and isolated bruising over one elbow",
+      "A stiff neck and tenderness over the collarbone",
+      "A split lip and bleeding around a loose tooth"
+    ],
+    "why": "Bruising behind the ear and fluid leaking from the nose or ear after head injury can indicate a skull-base fracture. The fluid could be cerebrospinal fluid, but appearance alone cannot confirm it.",
+    "url": "https://www.nice.org.uk/guidance/ng232/chapter/Recommendations",
+    "scene": "After a fall yesterday, an adult is now drowsy. You notice bruising around both eyes and behind one ear, with watery pink fluid draining from the nose. Emergency help is on the way."
+  },
+  "fc-openchest": {
+    "tier": "advanced",
+    "ask": "An open pneumothorax is suspected. Which space would the wound connect to outside air?",
+    "choices": [
+      "The pleural space between lung and chest wall",
+      "The pericardial space surrounding the heart",
+      "The mediastinum between the two lungs",
+      "The tissue beneath the skin of the chest"
+    ],
+    "why": "An open chest injury can let air pass through the chest wall into the pleural space. This can impair lung expansion. The sound does not establish how much air has accumulated. Emergency assessment is essential.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/open-pneumothorax",
+    "scene": "After a fall onto broken fencing, a person has an open wound on the right side of the chest. You hear air moving through the wound with each breath."
+  },
+  "fc-tension": {
+    "tier": "advanced",
+    "ask": "If this is a tension pneumothorax, which mechanism specifically explains the fall in blood pressure?",
+    "choices": [
+      "High chest pressure reduces filling of the heart.",
+      "Fluid around the heart restricts its expansion.",
+      "Blood loss into the chest reduces circulating volume.",
+      "Injury to heart muscle reduces its pumping strength."
+    ],
+    "why": "Trapped air can raise pressure enough to restrict venous return. Less blood fills the heart, so less is pumped forward. This is obstructive shock and needs immediate professional care.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax",
+    "scene": "After blunt chest trauma, one side barely moves with breathing. Oxygen saturation and blood pressure are falling together, and the neck veins look full."
+  },
+  "fc-flail": {
+    "tier": "advanced",
+    "ask": "What best explains the inward movement during inspiration?",
+    "choices": [
+      "A fractured segment moving independently",
+      "Generalized splinting from painful breathing",
+      "Symmetric retraction between the ribs",
+      "A single bruised rib moving with the chest"
+    ],
+    "why": "Multiple rib fractures can leave a segment moving opposite the rest of the chest. This paradoxical movement suggests flail chest. Injury to the lung underneath can also impair oxygen exchange.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/flail-chest"
+  },
+  "fc-hemothorax": {
+    "tier": "advanced",
+    "ask": "Which injury best fits the combination of shock, absent breath sounds and dullness on percussion?",
+    "choices": [
+      "A large haemothorax",
+      "An isolated air-filled pneumothorax",
+      "A small uncomplicated rib fracture",
+      "An isolated pericardial effusion"
+    ],
+    "why": "Blood in the pleural space can compress the lung and deplete circulating volume. Fluid tends to sound dull on percussion, whereas air may sound more resonant. These clues support a working impression and are not definitive.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/hemothorax",
+    "scene": "After a vehicle collision, a patient turns pale and has a weak pulse. A paramedic reports almost no breath sounds on the right and a dull sound when tapping that side of the chest."
+  },
+  "fc-inhalation": {
+    "tier": "advanced",
+    "ask": "Which complication best explains the changing voice despite minor visible skin injury?",
+    "choices": [
+      "Progressive swelling near the upper airway",
+      "An isolated bruise to the lower chest wall",
+      "A small collection of fluid around one lung",
+      "A superficial burn limited to the skin of the lips"
+    ],
+    "why": "Smoke exposure can injure the airway. A worsening voice change raises concern for swelling near the larynx, which can progress after rescue. Small skin burns do not exclude serious inhalation injury.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/burns/smoke-inhalation"
+  },
+  "fc-tbi": {
+    "tier": "advanced",
+    "ask": "Which process best accounts for the change in alertness, pulse, pressure and pupil size together?",
+    "choices": [
+      "Rising pressure inside the skull with brain compression",
+      "Transient loss of brain blood flow during a faint",
+      "Circulatory shock from an isolated abdominal injury",
+      "A local eye injury with a pain-related rise in pressure"
+    ],
+    "why": "Declining responsiveness with a newly fixed pupil is concerning after head injury. Rising blood pressure with a slowing pulse adds concern for high intracranial pressure. Irregular breathing would complete the classic Cushing triad.",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi"
+  },
+  "fc-triad": {
+    "tier": "advanced",
+    "ask": "Why might bleeding become harder to control as this injured patient cools?",
+    "choices": [
+      "Cooling impairs platelets and clotting reactions.",
+      "Cooling mainly increases blood flow to the skin.",
+      "Cooling speeds the breakdown of tissue acids.",
+      "Cooling triggers a sustained rise in arterial pressure."
+    ],
+    "why": "Cooling can impair clot formation. Continued blood loss reduces tissue blood flow and can worsen acidosis, further disrupting clotting. These interacting problems form the classic trauma triad.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10373857/"
+  },
+  "fc-burns": {
+    "tier": "advanced",
+    "ask": "Which finding most strongly suggests a full-thickness component in this mixed burn?",
+    "choices": [
+      "The waxy patch with little sensation",
+      "The intensely painful blistered margin",
+      "The red patch that remains sensitive",
+      "The edge that stings with light contact"
+    ],
+    "why": "A deeper burn can damage sensory nerves, leaving an area unusually numb. Pain intensity alone is a poor guide to burn depth. This injury needs urgent medical assessment.",
+    "url": "https://www.msdmanuals.com/home/injuries-and-poisoning/burns/burns"
+  },
+  "fc-rhythms": {
+    "tier": "advanced",
+    "ask": "A monitor shows organized electrical activity but the clinical team confirms there is no pulse. What is this called?",
+    "choices": [
+      "Pulseless electrical activity (PEA)",
+      "Ventricular fibrillation (VF)",
+      "Asystole",
+      "A normal perfusing rhythm"
+    ],
+    "why": "Electrical activity does not guarantee a circulating pulse. PEA describes organized activity without a detectable pulse. An AED can advise no shock during arrest. Follow its prompts and dispatcher instructions.",
+    "url": "https://professional.heart.org/en/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf#page=1",
+    "scene": "An adult collapses at a sports centre. CPR is underway and the AED says no shock is advised. The arriving team checks the heart rhythm."
+  },
+  "fc-agonal": {
+    "tier": "intermediate",
+    "ask": "How should you interpret the occasional snorting gasps?",
+    "choices": [
+      "Possible agonal breathing during cardiac arrest",
+      "Normal breathing during a short faint",
+      "An effective cough clearing the airway",
+      "A reliable sign of adequate circulation"
+    ],
+    "why": "Isolated gasps in an unresponsive person are abnormal. Suspect cardiac arrest, call emergency services, start CPR and use an AED as soon as available. Follow dispatcher instructions.",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support"
+  },
+  "fc-syncope": {
+    "tier": "intermediate",
+    "ask": "Which change to the story would be a particular warning sign for a possible cardiac cause?",
+    "choices": [
+      "They collapsed during vigorous exercise.",
+      "They felt warm before their vision dimmed.",
+      "They had been standing still for a long time.",
+      "They became sweaty and nauseated beforehand."
+    ],
+    "why": "Heat, prolonged standing and a warning sensation can fit a common faint. Collapse during exercise is a red flag requiring emergency assessment, even after rapid recovery.",
+    "url": "https://www.nhs.uk/symptoms/fainting/"
+  },
+  "fc-doorway": {
+    "tier": "intermediate",
+    "ask": "Which report sticks to what you can actually observe from across the room?",
+    "choices": [
+      "They pause for breath after every few words.",
+      "Their oxygen saturation is below 90%.",
+      "Their systolic blood pressure is dropping.",
+      "Their symptoms are due to a lung infection."
+    ],
+    "why": "Speech and visible breathing effort are useful first impressions. A precise oxygen level, blood pressure trend and underlying diagnosis need additional evidence. Difficulty speaking because of breathlessness warrants emergency help.",
+    "url": "https://www.resus.org.uk/library/abcde-approach",
+    "scene": "At a community centre, a seated adult leans forward. They can only get a few words out between breaths. Nobody has taken any measurements."
+  },
+  "fc-drabc-march": {
+    "tier": "intermediate",
+    "ask": "Why does a major trauma assessment draw attention to severe external bleeding immediately?",
+    "choices": [
+      "Blood loss can stop circulation within minutes.",
+      "Visible blood gives a precise measure of total loss.",
+      "Speech confirms normal blood flow to every organ.",
+      "Skin colour reveals exactly when shock begins."
+    ],
+    "why": "Severe external bleeding can become fatal very quickly. Call emergency services and address the bleeding promptly. Being able to speak at that moment does not rule out major blood loss.",
+    "url": "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines",
+    "scene": "A worker is awake and talking after an accident. A deep leg wound is bleeding rapidly and a pool is forming on the floor. A colleague is calling emergency services."
+  },
+  "fc-avpu": {
+    "tier": "intermediate",
+    "ask": "Which AVPU category describes the response you just observed?",
+    "choices": [
+      "V · Responds to voice",
+      "A · Alert without prompting",
+      "P · Responds only to painful stimulation",
+      "U · No response"
+    ],
+    "why": "A response to speech fits V even if the person cannot stay awake. Report the actual behaviour as well as the letter. A new reduction in responsiveness needs emergency assessment.",
+    "url": "https://lms.resus.org.uk/modules/m10-v2-cardiac-arrest/10346/m10/t05/content/m10_t05_005.htm",
+    "scene": "A previously alert passenger is now slumped with eyes closed. When you call their name they open their eyes briefly, then drift off again."
+  },
+  "fc-sample": {
+    "tier": "intermediate",
+    "ask": "Which unanswered SAMPLE question could identify a drug that increases bleeding risk?",
+    "choices": [
+      "What medicines do you take, including blood thinners?",
+      "Have you reacted badly to a medicine before?",
+      "What did you last eat or drink, and when?",
+      "What were you doing immediately before the fall?"
+    ],
+    "why": "M stands for medications. A history of taking an anticoagulant matters after a head injury. Pass the drug name on to the emergency team if known. The other questions cover allergies, last intake and events.",
+    "url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf#page=38",
+    "scene": "An older adult has fallen and hit their head. Help is on the way. They have told you about their headache, their medical conditions and what happened before the fall."
+  },
+  "fc-pulse-si": {
+    "tier": "advanced",
+    "ask": "Using heart rate divided by systolic pressure, what is the shock index and how should you interpret it?",
+    "choices": [
+      "About 1.19, a reason to assess circulation further",
+      "About 0.84, a reason to assess circulation further",
+      "About 1.83, confirming substantial blood loss",
+      "About 1.19, confirming substantial blood loss"
+    ],
+    "why": "128 divided by 108 is about 1.19. An elevated index can flag circulatory stress, but pain, medication and other factors affect it. A high oxygen saturation cannot establish adequate tissue blood flow.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/",
+    "scene": "After a fall, an adult looks pale and has a weak wrist pulse. Heart rate is 128, blood pressure is 108/70 and the pulse oximeter reads 99%."
+  },
+  "fc-breath-sounds": {
+    "tier": "advanced",
+    "ask": "Which description best localizes the main problem suggested by this sound?",
+    "choices": [
+      "Stridor from narrowing in the upper airway",
+      "Expiratory wheeze from smaller airway narrowing",
+      "Crackles from fluid in the lung tissue",
+      "A pleural rub from inflamed chest linings"
+    ],
+    "why": "A harsh sound on inhalation that is loudest near the neck suggests stridor. Wheezing often sounds musical and is more prominent on exhalation. New stridor with distress is an emergency.",
+    "url": "https://www.resus.org.uk/library/abcde-approach",
+    "scene": "A patient sits upright struggling to breathe. You hear a harsh, high sound mainly when they breathe in. It is loudest over the neck and their voice has changed."
+  },
+  "fc-pupils": {
+    "tier": "advanced",
+    "ask": "What can you conclude from these findings?",
+    "choices": [
+      "An opioid effect is possible but remains unconfirmed.",
+      "A brainstem cause is unlikely because the pupils match.",
+      "Pupil size helps identify the specific opioid involved.",
+      "The degree of constriction dates the onset of coma."
+    ],
+    "why": "Very small pupils together with slow breathing can suggest opioid toxicity. Some neurological emergencies can also cause small pupils. Report the findings and get emergency help without waiting for a diagnosis.",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/overview-of-coma-and-impaired-consciousness",
+    "scene": "An unresponsive adult has very small pupils on both sides and slow, shallow breathing. A bystander is on the phone with emergency services. No medical history is available."
+  },
+  "fc-skin": {
+    "tier": "intermediate",
+    "ask": "Where might a new blue or grey colour be easier to notice in this patient?",
+    "choices": [
+      "Tongue and gums",
+      "Hairline and scalp",
+      "Elbows and knees",
+      "Shoulder blades"
+    ],
+    "why": "On brown or black skin a blue or grey change may be easier to see on the tongue or gums. Colour alone cannot rule out low oxygen. Severe breathing difficulty needs emergency help regardless of skin appearance.",
+    "url": "https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/",
+    "scene": "An adult with dark brown skin is struggling to breathe. Their family says their colour looks different. Emergency help is on the way."
+  }
+};
+const FC_LEVELS={beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced'};
+const FC_HINTS={beginner:'Recognize a clue or choose a first aid response.',intermediate:'Use the history and symptoms to decide what matters most.',advanced:'Interpret clinical findings. Some terms assume responder training.'};
+const fcLevels=Object.keys(FC_LEVELS);
+const inTier=(id,t)=>FC_QUIZ[id]?.tier===t;
+const freshSeed=()=>Math.floor(Math.random()*4294967296);
+const validPick=x=>Number.isInteger(x)&&x>=0&&x<4;
+const goodSeed=x=>Number.isInteger(x)&&x>=0&&x<=4294967295?x:0;
+function cleanHand(raw,tier,legacy=false){
+ if(!raw||typeof raw!=='object')return null;
+ let ids=raw.ids;
+ if(legacy&&!ids&&Number.isInteger(raw.start)&&raw.start>=0&&raw.start<15&&raw.start%3===0)ids=publicIds.slice(raw.start,raw.start+3);
+ if(!Array.isArray(ids)||ids.length!==3)return null;
+ ids=ids.map(id=>typeof id==='string'?(byCard.has(id)?id:'q-'+id):'');
+ if(new Set(ids).size!==3||!ids.every(id=>byCard.has(id)))return null;
+ const carried=legacy||raw.carried===true;
+ if(!carried&&!ids.every(id=>inTier(id,tier)))return null;
+ if(legacy&&raw.step===3)return null;
+ const picks=!legacy&&Array.isArray(raw.picks)&&raw.picks.length<=3&&raw.picks.every(validPick)?raw.picks.slice():[];
+ const step=Number.isInteger(raw.step)&&!legacy&&raw.step>=0&&raw.step<=3&&picks.length>=raw.step&&picks.length<=raw.step+1?raw.step:picks.length;
+ return {ids,step,picks,seed:goodSeed(raw.seed),carried};
+}
 function cleanStudy(raw){
-  const d=raw||{}, h=d.hand||d, b=d.deck||{};
-  let ids=h.ids;
-  // Earlier standalone builds stored either a fixed round offset or three unprefixed ids.
-  if(!ids && Number.isInteger(h.start) && h.start>=0 && h.start<15 && !(h.start%3)) ids=publicIds.slice(h.start,h.start+3);
-  ids=Array.isArray(ids)&&ids.length===3?ids.map(x=>publicIds.includes(x)?x:typeof x==='string'?'q-'+x:''):[];
-  const valid=new Set(ids).size===3&&ids.every(id=>publicIds.includes(id));
-  const step=Number.isInteger(h.step)&&h.step>=0&&h.step<=3?h.step:0;
-  const order=Array.isArray(b.order)&&b.order.length===byCard.size&&new Set(b.order).size===byCard.size&&b.order.every(id=>byCard.has(id))?b.order:null;
-  return {
-    view:studyChoice(d.view,['quick','deck','glossary'],valid?'quick':'deck'),
-    deck:{cat:studyChoice(b.cat,FC_CATS.map(c=>c.k),'all'),queue:studyChoice(b.queue,['all','todo','done','new'],'all'),
-      idx:Number.isInteger(b.idx)&&b.idx>=0&&b.idx<byCard.size?b.idx:0,flipped:b.flipped===true,order},
-    again:Array.isArray(d.again)?[...new Set(d.again.slice(0,200).filter(id=>byCard.has(id)))]:[],
-    hand:valid?{ids,step,revealed:step<3&&h.revealed===true,
-      quiz:step===3&&h.quiz===true,quizOrder:Array.isArray(h.quizOrder)&&h.quizOrder.length===3&&new Set(h.quizOrder).size===3&&h.quizOrder.every(x=>ids.includes(x))?h.quizOrder:ids,answers:step===3&&Array.isArray(h.answers)?h.answers.slice(0,3).filter(x=>ids.includes(x)):[]}:null
-  };
+ const d=raw||{},b=d.deck||{},legacy=d.format!==2;
+ const order=Array.isArray(b.order)&&b.order.length===byCard.size&&new Set(b.order).size===byCard.size&&b.order.every(id=>byCard.has(id))?b.order:null;
+ const tier=studyChoice(d.tier,fcLevels,'beginner'),hands={},results={},attempts={};
+ for(const t of fcLevels){const h=cleanHand(d.hands?.[t],t);if(h)hands[t]=h}
+ const hand=cleanHand(d.hand||d,tier,legacy)||hands[tier]||null;
+ if(hand)hands[tier]=hand;
+ for(const id of byCard.keys()){
+  const r=d.results?.[id],a=d.attempts?.[id];
+  if(r&&Number.isSafeInteger(r.total)&&r.total>0&&Number.isSafeInteger(r.correct)&&r.correct>=0&&r.correct<=r.total&&validPick(r.last))
+   results[id]={total:r.total,correct:r.correct,last:r.last};
+  if(a)attempts[id]={seed:goodSeed(a.seed),pick:validPick(a.pick)?a.pick:null};
+ }
+ let deckTier=studyChoice(b.tier,fcLevels,'beginner'),idx=Number.isInteger(b.idx)&&b.idx>=0&&b.idx<byCard.size?b.idx:0;
+ const cat=studyChoice(b.cat,FC_CATS.map(c=>c.k),'all'),queue=studyChoice(b.queue,['all','todo','done','new','missed'],'all');
+ const again=Array.isArray(d.again)?[...new Set(d.again.filter(id=>byCard.has(id)))]:[];
+ if(legacy&&d.deck){
+  const old=(order||FIELD_CARDS.map(c=>c.id)).filter(id=>(cat==='all'||byCard.get(id).cat===cat)&&(queue!=='todo'||again.includes(id)));
+  const id=old[idx];if(id){deckTier=FC_QUIZ[id].tier;idx=old.filter(x=>inTier(x,deckTier)).indexOf(id)}
+ }
+ return {format:2,view:studyChoice(d.view,['quick','deck','glossary'],hand?'quick':'deck'),tier,hands,hand,results,attempts,again,
+  deck:{tier:deckTier,cat,queue,idx,flipped:b.flipped===true,order,pin:byCard.has(b.pin)?b.pin:null}};
 }
 let studyOwner=null;
 function getStudy(){
-  if(!META.study||studyOwner!==META.study){
-    const d=studyOwner=META.study=cleanStudy(META.study);
-    Object.assign(fcState,d.deck,{view:d.view,search:''});
-    if($('fcSearch')) $('fcSearch').value='';
-    if($('fcSearchClear')) $('fcSearchClear').hidden=true;
-  }
-  return studyOwner;
+ if(!META.study||studyOwner!==META.study){
+  const d=studyOwner=META.study=cleanStudy(META.study);
+  Object.assign(fcState,d.deck,{view:d.view,search:''});
+  if($('fcSearch'))$('fcSearch').value='';
+  if($('fcSearchClear'))$('fcSearchClear').hidden=true;
+ }
+ return studyOwner;
 }
 function rememberDeck(){
-  const d=getStudy();
-  const {cat,queue,idx,flipped,order}=fcState;
-  d.deck={cat,queue,idx,flipped,order};
-  d.view=fcState.view;
-  metaSave();
+ const d=getStudy(),{tier,cat,queue,idx,flipped,order,pin}=fcState;
+ d.deck={tier,cat,queue,idx,flipped,order,pin:pin||null};
+ d.view=fcState.view;metaSave();
 }
 function markCard(id,familiar){
-  const d=getStudy();
-  META.cardsDone=fcDoneMap();
-  d.again=d.again.filter(x=>x!==id);
-  if(familiar) META.cardsDone[id]=1;
-  else { delete META.cardsDone[id]; d.again.push(id); }
+ const d=getStudy();META.cardsDone=fcDoneMap();d.again=d.again.filter(x=>x!==id);
+ if(familiar)META.cardsDone[id]=1;
+ else {delete META.cardsDone[id];d.again.push(id)}
 }
 function drawHand(){
-  const d=getStudy(), last=d.hand?.ids||[];
-  const pool=publicIds.filter(id=>!last.includes(id));
-  const ids=Array.from({length:3},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  d.hand={ids,step:0,revealed:false,quiz:false,quizOrder:ids.slice(),answers:[]};
+ const d=getStudy(),last=d.hands[d.tier]?.ids||[];
+ const pool=FIELD_CARDS.map(c=>c.id).filter(id=>inTier(id,d.tier)&&!last.includes(id));
+ const ids=Array.from({length:3},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ d.hand=d.hands[d.tier]={ids,step:0,picks:[],seed:freshSeed(),carried:false};
 }
 function fcQuick(){
-  const d=getStudy();
-  if(!d.hand||d.hand.step===3) drawHand();
-  fcState.view='quick'; rememberDeck();
-  phase='lobby'; show('scr-lobby'); llBay('cards');
-  focusStudy('fcQuickView');
+ const d=getStudy();if(!d.hand||d.hand.step===3)drawHand();
+ fcState.view='quick';rememberDeck();phase='lobby';show('scr-lobby');llBay('cards');focusStudy('fcLevels');
 }
 function focusStudy(id){
-  const el=$(id);
-  el.focus({preventScroll:true});
-  el.scrollIntoView({block:'start'});
+ const el=$(id);if(!el)return;
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start'});
 }
-function publicFace(c,back){
+function fcOpenCard(c){
+ getStudy();const tier=FC_QUIZ[c.id].tier;
+ Object.assign(fcState,{view:'deck',tier,cat:'all',queue:'all',search:'',order:null,pin:null,
+  idx:FIELD_CARDS.filter(x=>inTier(x.id,tier)).indexOf(c),flipped:false});
+ rememberDeck();llBay('cards');focusStudy('fcCard');
+}
+function fcTierBar(){
+ const d=getStudy(),quick=fcState.view==='quick',tier=quick?d.tier:fcState.tier,box=$('fcLevels');
+ box.hidden=fcState.view==='glossary';if(box.hidden)return;
+ const rows=Object.entries(d.results).filter(([id])=>inTier(id,tier)).map(([,r])=>r);
+ const total=rows.reduce((n,r)=>n+r.total,0),correct=rows.reduce((n,r)=>n+r.correct,0);
+ box.innerHTML='<div class="quiz-levels" role="group" aria-label="Question difficulty">'+fcLevels.map(t=>
+  '<button data-fc-tier="'+t+'" aria-pressed="'+(tier===t)+'">'+FC_LEVELS[t]+'<small>'+FIELD_CARDS.filter(c=>inTier(c.id,t)).length+' cards</small></button>').join('')+'</div>'+
+  '<p>'+FC_HINTS[tier]+'</p><small>'+(total?correct+' / '+total+' correct across attempts · '+rows.length+' different cards tried':'Choose one of four answers. You’ll see the reasoning after you answer.')+'</small>';
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.fcTier;
+  if(quick){d.tier=t;d.hand=d.hands[t]||null;if(!d.hand)drawHand()}
+  else if(t!==tier)Object.assign(fcState,{tier:t,idx:0,cat:'all',queue:'all',flipped:false,pin:null});
+  rememberDeck();renderFieldCards();focusStudy('fcLevels');
+ });
+}
+function fcRecord(id,pick){
+ const d=getStudy(),r=d.results[id]||{correct:0,total:0};
+ d.results[id]={total:r.total+1,correct:r.correct+(pick===0?1:0),last:pick};
+}
+function fcNotes(c){
+ if(c.category){
   const labels=STUDY_CATEGORIES[c.category];
-  if(!back) return '<span class="eyebrow">'+esc(labels.label)+'</span><div class="fc-scene">'+esc(c.scene)+'</div><p>'+esc(c.prompt)+'</p>';
-  return '<h2>'+esc(c.term)+'</h2><div class="fc-blocks">'+
-    [[labels.reveal,c.meaning],[labels.detail,c.assess],[labels.action,c.action],['Remember',c.takeaway]]
-      .map(([k,v])=>'<div class="fc-blk"><div class="fc-blk-k">'+esc(k)+'</div><p>'+esc(v)+'</p></div>').join('')+
-    '</div><small>Source · '+esc(c.source)+'</small>';
+  return '<h3>'+esc(c.term)+'</h3>'+[[labels.reveal,c.meaning],[labels.detail,c.assess],[labels.action,c.action],['Remember',c.takeaway]].map(([k,v])=>'<p><b>'+esc(k)+'</b><br>'+esc(v)+'</p>').join('')+'<small>'+esc(c.source)+'</small>';
+ }
+ return '<h3>'+esc(c.term)+'</h3><p>'+esc(c.aka)+'</p><p><b>Original case</b><br>'+esc(c.scene)+'</p>'+
+  '<div class="fc-vitals-grid">'+[['Response',c.v.loc],['Breathing',c.v.air],['Circulation',c.v.circ],['Clue',c.v.clue]].map(([k,v])=>'<div class="fc-vbox"><b>'+k+'</b><br>'+esc(v)+'</div>').join('')+'</div>'+
+  [['What’s happening',c.what],['Response in this training scenario',c.first],['Watch for',c.trap]].map(([k,v])=>'<p><b>'+k+'</b><br>'+esc(v)+'</p>').join('')+
+  (c.terms||[]).map(([k,v])=>'<span class="fc-term-chip"><b>'+esc(k)+'</b> '+esc(v)+'</span>').join('');
 }
-function studyButton(action,label,style=''){
-  return '<button type="button" class="'+style+'" data-study="'+action+'">'+esc(label)+'</button>';
+function quizBody(c,seed,pick,label){
+ const q=FC_QUIZ[c.id],answered=validPick(pick);
+ const order=dayShuffle([0,1,2,3],'field/'+seed+'/'+c.id);
+ return '<div class="quiz-meta"><span>'+FC_LEVELS[q.tier]+'</span><span>'+esc(label)+'</span></div>'+
+  '<p class="quiz-scene">'+esc(q.scene||c.scene)+'</p><fieldset><legend>'+esc(q.ask)+'</legend>'+
+  order.map((v,i)=>{
+   const state=answered?(v===0?'right':v===pick?'miss':''):'';
+   return '<button class="quiz-choice '+state+'" data-fc-answer="'+v+'" '+(answered?'disabled':'')+'><b aria-hidden="true">'+
+    (state==='right'?'✓':state==='miss'?'×':'ABCD'[i])+'</b><span>'+esc(q.choices[v])+
+    (state?'<small>'+(v===pick?'Your answer · ':'')+(v===0?'Correct':'Incorrect')+'</small>':'')+'</span></button>';
+  }).join('')+'</fieldset>'+
+  (answered?'<section class="quiz-feedback '+(pick?'review':'')+'" tabindex="-1" id="fcQuizFeedback" role="status"><strong>'+
+   (pick?'Review this one':'Correct')+' · '+esc(c.term)+'</strong>'+(pick?'<p><b>Best answer</b> · '+esc(q.choices[0])+'</p>':'')+
+   '<p>'+esc(q.why)+'</p>'+(q.url||c.url?'<a href="'+esc(q.url||c.url)+'" target="_blank" rel="noopener noreferrer">Read the source (online)</a>':'')+'</section>':'');
+}
+function wireQuiz(box,answer){
+ box.querySelectorAll('[data-fc-answer]').forEach(b=>b.onclick=()=>{
+  if(!b.isConnected||b.disabled)return;
+  const v=Number(b.dataset.fcAnswer);if(!validPick(v)||!answer(v))return;
+  rememberDeck();renderFieldCards();
+  const fb=$('fcQuizFeedback');if(fb){fb.focus({preventScroll:true});fb.scrollIntoView({block:'center'})}
+ });
 }
 function renderQuick(){
-  const d=getStudy(), pane=$('fcQuickView');
-  if(!d.hand){drawHand();rememberDeck();}
-  const h=d.hand, cards=h.ids.map(id=>byCard.get(id)), n=h.answers.length, order=h.quizOrder||h.ids;
-  const steps='<div class="quick-steps" aria-hidden="true">'+cards.map((_,i)=>'<i class="'+(i<=h.step?'lit':'')+'"></i>').join('')+'</div>';
-  let body='',buttons='';
-  if(h.step<3){
-    const c=cards[h.step];
-    body='<div class="fc-head-row"><strong>Quick Draw</strong><span class="mono">Card '+(h.step+1)+' of 3</span></div>'+steps+publicFace(c,h.revealed);
-    buttons=h.revealed?studyButton('again','Study again')+studyButton('familiar','Feels familiar','primary'):studyButton('flip','Reveal answer','primary');
-    if(h.revealed) body+='<a style="color:var(--ink)" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">Read source online</a><p class="note">How familiar does this feel? Either choice moves to the next card.</p>';
-  }else if(h.quiz&&n<3){
-    const i=h.ids.indexOf(order[n]);
-    body='<span class="eyebrow">Recall · '+(n+1)+' of 3</span><h2>Which card went with this scene?</h2><p>'+esc(cards[i].scene)+'</p>';
-    if(n){
-      const prev=byCard.get(order[n-1]);
-      body+='<small>Previous answer · '+(h.answers[n-1]===prev.id?'Correct':'Review this one')+' · '+esc(prev.term)+'</small>';
-    }
-    buttons=cards.map(c=>studyButton(c.id,c.term)).join('')+studyButton('recap','Back to recap');
-  }else{
-    const correct=h.answers.filter((id,j)=>id===order[j]).length;
-    body='<span class="eyebrow">Quick Draw · Complete</span><h2>Three things to remember</h2>'+
-      (n===3?'<p>Scene recall · '+correct+' of 3 matched. Your familiarity ratings stay separate.</p>':'')+
-      cards.map((c,i)=>'<div class="fc-blk"><b>'+esc(c.term)+'</b><p>'+esc(c.takeaway)+'</p><small>'+
-        (n===3?(h.answers[order.indexOf(c.id)]===c.id?'Matched':'Revisit')+' · ':'')+
-        (fcIsDone(c.id)?'Marked familiar':d.again.includes(c.id)?'In Study Again':'Unrated')+'</small></div>').join('');
-    buttons=studyButton('quiz',n===3?'Try recall again':'Check my recall')+studyButton('next','Draw three more','primary')+studyButton('finish','Finish');
-  }
-  pane.innerHTML=body+'<div class="fc-controls">'+buttons+'</div>';
-  pane.onclick=e=>{
-    const a=e.target.closest('[data-study]')?.dataset.study;
-    if(!a)return;
-    if(a==='finish'){llBay('wall');window.scrollTo(0,0);return;}
-    if(a==='flip') h.revealed=true;
-    else if(a==='again'||a==='familiar'){markCard(h.ids[h.step],a==='familiar'); h.step++;h.revealed=false;}
-    else if(a==='next') drawHand();
-    else if(a==='quiz'){h.quiz=true;h.answers=[];h.quizOrder=[...h.ids];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[h.quizOrder[i],h.quizOrder[j]]=[h.quizOrder[j],h.quizOrder[i]];}}
-    else if(a==='recap') h.quiz=false;
-    else if(h.ids.includes(a)) h.answers.push(a);
-    rememberDeck();renderFieldCards();focusStudy('fcQuickView');
-  };
+ const d=getStudy(),pane=$('fcQuickView');
+ if(!d.hand){drawHand();rememberDeck()}
+ const h=d.hand,n=h.step,score=h.picks.filter(v=>v===0).length;
+ pane.style.setProperty('--fc-col','var(--tg)');
+ if(n===3){
+  pane.innerHTML='<div class="quiz-meta"><span>Round complete</span><span>'+score+' / 3 correct</span></div><h2>'+score+' out of 3</h2>'+
+   '<p>Open a decision to review the answer or study the full card.</p>'+
+   h.ids.map((id,i)=>{const c=byCard.get(id),q=FC_QUIZ[id],v=h.picks[i];
+    return '<details class="quiz-review"><summary>'+(v===0?'✓ Correct':'× Review')+' · '+esc(c.term)+'</summary><p>'+esc(q.scene||c.scene)+'</p><p><b>'+esc(q.ask)+'</b></p><p>You chose '+esc(q.choices[v])+'</p>'+(v?'<p>Best answer · '+esc(q.choices[0])+'</p>':'')+'<p>'+esc(q.why)+'</p><button data-open-card="'+id+'">Open full card</button></details>';
+   }).join('')+'<button class="primary" data-fc-deal>Draw three more</button>';
+  pane.querySelector('[data-fc-deal]').onclick=()=>{drawHand();rememberDeck();renderFieldCards();focusStudy('fcLevels')};
+  pane.querySelectorAll('[data-open-card]').forEach(b=>b.onclick=()=>fcOpenCard(byCard.get(b.dataset.openCard)));
+  return;
+ }
+ const c=byCard.get(h.ids[n]),picked=h.picks[n];
+ pane.innerHTML=(h.carried?'<p class="note">Your previous set is here. All three questions start fresh under the new scoring. Your next draw uses the selected level.</p>':'')+
+  '<div class="quick-steps" aria-hidden="true">'+h.ids.map((_,i)=>'<i class="'+(i<=n?'lit':'')+'"></i>').join('')+'</div>'+
+  quizBody(c,h.seed,picked,'Card '+(n+1)+' of 3 · '+score+' correct')+
+  (validPick(picked)?'<button class="primary" data-fc-next>'+(n===2?'See my score':'Next card →')+'</button><details class="quiz-review"><summary>Read the full notes</summary>'+fcNotes(c)+'</details>':'');
+ wireQuiz(pane,v=>{if(h.picks.length!==n)return false;h.picks.push(v);fcRecord(c.id,v);return true});
+ const next=pane.querySelector('[data-fc-next]');if(next)next.onclick=()=>{
+  if(h.step!==n||!validPick(h.picks[n]))return;
+  h.step++;rememberDeck();renderFieldCards();focusStudy('fcQuickView');
+ };
 }
-
 // Search folds typography, subscript digits and common everyday descriptions.
 const libAliases={
   stroke:['stroke','mini stroke','face droop','slurred speech','FAST','CVA','TIA'],
@@ -9225,6 +10339,8 @@ function fcFilteredList(){
   let list = fcState.order ? fcState.order.map(id=>FIELD_CARDS.find(c=>c.id===id)).filter(Boolean) : FIELD_CARDS.slice();
   if(fcState.cat!=='all') list=list.filter(c=>c.cat===fcState.cat);
   if(fcState.view==='deck'){
+    list=list.filter(c=>inTier(c.id,fcState.tier));
+    if(fcState.queue==='missed')list=list.filter(c=>c.id===fcState.pin||getStudy().results[c.id]?.last>0);
     if(fcState.queue==='todo') list=list.filter(c=>getStudy().again.includes(c.id));
     else if(fcState.queue==='new') list=list.filter(c=>!dm[c.id]&&!getStudy().again.includes(c.id));
     else if(fcState.queue==='done') list=list.filter(c=>!!dm[c.id]);
@@ -9235,7 +10351,9 @@ function fcFilteredList(){
 function renderFcTop(){
   const dm=fcDoneMap();
   const againBtn=document.querySelector('#fcQueueSeg [data-q=todo]');
-  if(againBtn) againBtn.textContent='Study Again ('+getStudy().again.length+')';
+  const onTier=id=>inTier(id,fcState.tier);
+  if(againBtn)againBtn.textContent='Study Again ('+getStudy().again.filter(onTier).length+')';
+  document.querySelector('[data-q=missed]').textContent='Missed ('+Object.entries(getStudy().results).filter(([id,r])=>onTier(id)&&r.last>0).length+')';
   const doneCount=FIELD_CARDS.filter(c=>dm[c.id]).length, tot=FIELD_CARDS.length;
   if($('fcProgFill')) $('fcProgFill').style.width=Math.round(100*doneCount/Math.max(1,tot))+'%';
   if($('fcProgTxt')) $('fcProgTxt').textContent=doneCount+' / '+tot+' marked familiar';
@@ -9243,11 +10361,12 @@ function renderFcTop(){
   const bar=$('fcCatBar'); if(!bar) return;
   bar.innerHTML='';
   FC_CATS.forEach(ct=>{
-    const cnt = ct.k==='all' ? FIELD_CARDS.length : FIELD_CARDS.filter(x=>x.cat===ct.k).length;
+    const cnt=FIELD_CARDS.filter(x=>(fcState.view!=='deck'||onTier(x.id))&&(ct.k==='all'||x.cat===ct.k)).length;
+    if(!cnt&&fcState.cat!==ct.k)return;
     const b=document.createElement('button'); b.type='button';
     b.className='fc-cat'+(fcState.cat===ct.k?' on':'');
     b.textContent=ct.label+' ('+cnt+')';
-    b.onclick=()=>{ sfx.tab(); fcState.cat=ct.k; fcState.idx=0; fcState.flipped=false; renderFieldCards();rememberDeck(); };
+    b.onclick=()=>{ sfx.tab(); fcState.pin=null;fcState.cat=ct.k; fcState.idx=0; fcState.flipped=false; renderFieldCards();rememberDeck(); };
     bar.appendChild(b);
   });
 }
@@ -9263,87 +10382,53 @@ function launchCardSim(c){
   }
 }
 
-function renderFcDeck(animateFlip){
-  const list=fcFilteredList();
-  const cardEl=$('fcCard'), ctr=$('fcCounter');
-  if(!cardEl) return;
-  $('fcLinks').hidden=true;
-  if(!list.length){
-    if(ctr) ctr.textContent='0 / 0';
-    cardEl.style.setProperty('--fc-col','var(--tg)');
-    cardEl.style.cursor='default';
-    cardEl.innerHTML='<div class="fc-empty" style="margin:auto;border:none;box-shadow:none;">'+
-      '<h3>'+(fcState.queue==='todo'?'All caught up in this category!':'No cards in this filter yet.')+'</h3>'+
-      '<p class="note" style="margin:8px 0 14px;">Switch queue back to <b>All</b> to review any card again, or try another category.</p>'+
-      '<button type="button" class="primary" id="btnFcResetFilter" style="border-radius:999px;">Show All Cards</button></div>';
-    if($('btnFcResetFilter')) $('btnFcResetFilter').onclick=(e)=>{ e.stopPropagation(); sfx.ui(); fcState.queue='all';fcState.cat='all'; syncFcButtons(); renderFieldCards();rememberDeck(); };
-    ['btnFcPrev','btnFcFlip','btnFcAgain','btnFcGotIt','btnFcSim','btnFcNext'].forEach(id=>{ if($(id)) $(id).style.display='none'; });
-    return;
-  }
-  if(fcState.idx>=list.length) fcState.idx=0;
-  if(fcState.idx<0) fcState.idx=list.length-1;
-  const c=list[fcState.idx];
-  const col=fcColorOf(c), done=fcIsDone(c.id);
-  if(ctr) ctr.textContent=(fcState.idx+1)+' / '+list.length;
-  cardEl.style.setProperty('--fc-col',col);
-  cardEl.style.cursor='pointer';
-
-  if(animateFlip){
-    cardEl.classList.remove('flip-anim');
-    void cardEl.offsetWidth;
-    cardEl.classList.add('flip-anim');
-  }
-
-  const doneBadge=done?'<span class="daily-badge sent">\u2713 Familiar</span>':'';
-  if(c.category){
-    cardEl.innerHTML=publicFace(c,fcState.flipped)+(fcState.flipped?'':'<span class="fc-flip-pill">Tap or press Space to reveal</span>');
-  } else if(!fcState.flipped){
-    cardEl.innerHTML=
-      '<div class="fc-head-row">'+
-        '<span class="fc-side-lbl">'+(c.cat==='lingo'?'PARAMEDIC CONCEPT \u00b7 QUESTION':'INITIAL ASSESSMENT \u00b7 DOORWAY READ')+'</span>'+
-        '<div style="display:flex;gap:6px;align-items:center;">'+doneBadge+'<span class="pill" style="font-size:.7rem;">'+esc(fcCatName(c.cat))+'</span></div>'+
-      '</div>'+
-      '<div class="fc-scene">\u201c'+esc(c.scene)+'\u201d</div>'+
-      '<div class="fc-vitals-grid">'+
-        '<div class="fc-vbox"><div class="vk2">LOC / Response</div><div class="vv2">'+esc(c.v.loc)+'</div></div>'+
-        '<div class="fc-vbox"><div class="vk2">Airway &amp; Breathing</div><div class="vv2">'+esc(c.v.air)+'</div></div>'+
-        '<div class="fc-vbox"><div class="vk2">Pulse &amp; Skin</div><div class="vv2">'+esc(c.v.circ)+'</div></div>'+
-        '<div class="fc-vbox"><div class="vk2">Key Scene Clue</div><div class="vv2">'+esc(c.v.clue)+'</div></div>'+
-      '</div>'+
-      '<div class="fc-prompt-bar">'+
-        '<span>What do you notice? What worries you most? What could you safely do first?</span>'+
-        '<span class="fc-flip-pill">\u21BB Tap or Space to reveal</span>'+
-      '</div>';
-  } else {
-    const termsHtml=(c.terms&&c.terms.length)
-      ? '<div class="fc-terms">'+c.terms.map(t=>'<span class="fc-term-chip"><b>'+esc(t[0])+':</b> '+esc(t[1])+'</span>').join('')+'</div>'
-      : '';
-    cardEl.innerHTML=
-      '<div class="fc-head-row">'+
-        '<span class="tagchip '+c.tag+'">'+esc(c.badge)+'</span>'+
-        '<div style="display:flex;gap:6px;align-items:center;">'+doneBadge+'<span class="fc-flip-pill">\u21BB Tap to see front</span></div>'+
-      '</div>'+
-      '<div class="fc-title-block"><h2>'+esc(c.term)+'</h2><div class="fc-aka">'+esc(c.aka)+'</div></div>'+
-      '<div class="fc-blocks">'+
-        '<div class="fc-blk"><div class="fc-blk-k">What is happening (plain English)</div><p>'+esc(c.what)+'</p></div>'+
-        '<div class="fc-blk do"><div class="fc-blk-k">First move &amp; priorities</div><p>'+esc(c.first)+'</p></div>'+
-        '<div class="fc-blk trap"><div class="fc-blk-k">Red-flag trap / myth to avoid</div><p>'+esc(c.trap)+'</p></div>'+
-      '</div>'+
-      termsHtml;
-  }
-
-  if(fcState.flipped) renderCardLinks(c);
-  if($('btnFcPrev')) $('btnFcPrev').style.display='';
-  if($('btnFcNext')) $('btnFcNext').style.display='';
-  if($('btnFcFlip')){ $('btnFcFlip').style.display=fcState.flipped?'none':''; }
-  if($('btnFcAgain')) $('btnFcAgain').style.display=fcState.flipped?'':'none';
-  if($('btnFcGotIt')) $('btnFcGotIt').style.display=fcState.flipped?'':'none';
-  if($('btnFcSim')){
-    $('btnFcSim').style.display=(fcState.flipped&&c.sim)?'':'none';
-    $('btnFcSim').onclick=()=>launchCardSim(c);
-  }
+function renderFcDeck(){
+ const d=getStudy(),box=$('fcCard'),list=fcFilteredList();
+ $('fcLinks').hidden=true;
+ for(const id of ['btnFcFlip','btnFcAgain','btnFcGotIt','btnFcSim'])$(id).style.display='none';
+ $('fcControls').hidden=!list.length;
+ if(!list.length){
+  $('fcCounter').textContent='0 cards';
+  box.innerHTML='<h3>No cards in this selection</h3><p>Try another level, topic or review filter.</p><button id="fcClear">Show all cards at this level</button>';
+  $('fcClear').onclick=()=>{Object.assign(fcState,{cat:'all',queue:'all',idx:0,pin:null,flipped:false});renderFieldCards();rememberDeck()};
+  return;
+ }
+ fcState.idx=(fcState.idx%list.length+list.length)%list.length;
+ const c=list[fcState.idx],a=d.attempts[c.id]??={seed:strSeed(c.id),pick:null},answered=validPick(a.pick);
+ const counter=(fcState.idx+1)+' / '+list.length;
+ $('fcCounter').textContent=counter;
+ box.style.setProperty('--fc-col','var(--accent)');
+ box.innerHTML=quizBody(c,a.seed,a.pick,counter)+
+  (answered?'<button data-fc-retry>Try this card again</button>':'<button id="fcReadNotes">'+(fcState.flipped?'Hide notes':'Read notes without answering')+'</button>')+
+  (fcState.flipped?'<section class="quiz-notes" id="fcNotes" tabindex="-1">'+fcNotes(c)+'</section>':'');
+ wireQuiz(box,v=>{
+  if(validPick(a.pick))return false;
+  a.pick=v;fcRecord(c.id,v);fcState.flipped=false;
+  if(fcState.queue==='missed')fcState.pin=c.id;
+  return true;
+ });
+ if(answered){
+  $('btnFcFlip').style.display='';$('btnFcFlip').textContent=fcState.flipped?'Hide notes':'Read full notes';
+  box.querySelector('[data-fc-retry]').onclick=()=>{d.attempts[c.id]={seed:freshSeed(),pick:null};fcState.flipped=false;renderFieldCards();rememberDeck();focusStudy('fcCard')};
+ }else $('fcReadNotes').onclick=fcFlip;
+ if(answered||fcState.flipped){
+  renderCardLinks(c);
+  for(const id of ['btnFcAgain','btnFcGotIt'])$(id).style.display='';
+  $('btnFcSim').style.display=c.sim?'':'none';$('btnFcSim').onclick=()=>launchCardSim(c);
+ }
 }
-
+function fcMove(delta,rate){
+ const list=fcFilteredList(),c=list[fcState.idx];if(!c)return;
+ const target=list[(fcState.idx+delta+list.length)%list.length];
+ if(typeof rate==='boolean')markCard(c.id,rate);
+ fcState.pin=null;fcState.flipped=false;
+ const next=fcFilteredList();fcState.idx=Math.max(0,next.indexOf(target));
+ renderFieldCards();rememberDeck();focusStudy('fcCard');
+}
+function fcFlip(){
+ fcState.flipped=!fcState.flipped;renderFcDeck();rememberDeck();focusStudy(fcState.flipped?'fcNotes':'fcCard');
+}
+function fcRate(gotIt){fcMove(1,gotIt)}
 function renderFcGlossary(){
   const grid=$('glGrid'), lbl=$('glCountLbl');
   if(!grid) return;
@@ -9376,10 +10461,7 @@ function renderFcGlossary(){
       '</div>';
     el.querySelector('.gl-open-card').onclick=()=>{
       sfx.tab();
-      fcState.view='deck'; fcState.cat='all'; fcState.queue='all'; fcState.order=null;
-      fcState.idx=FIELD_CARDS.findIndex(x=>x.id===c.id); fcState.flipped=false;
-      syncFcButtons(); renderFieldCards(true);rememberDeck();
-      window.scrollTo({top:0,behavior:'smooth'});
+      fcOpenCard(c);
     };
     const simB=el.querySelector('.gl-run-sim');
     if(simB) simB.onclick=()=>launchCardSim(c);
@@ -9398,7 +10480,9 @@ function syncFcButtons(){
 }
 
 function renderFieldCards(animateFlip){
-  getStudy();
+  getStudy();fcTierBar();
+  if(fcState.view!=='deck')$('fcCard').replaceChildren();
+  if(fcState.view!=='quick')$('fcQuickView').replaceChildren();
   renderFcTop();
   syncFcButtons();
   $('deckFilters').textContent=fcState.cat==='all'?'Filter by topic':'Topic filter active · Change topic';
@@ -9407,21 +10491,7 @@ function renderFieldCards(animateFlip){
   else renderFcGlossary();
 }
 
-function fcFlip(){
-  const list=fcFilteredList(); if(!list.length) return;
-  aInit(); sfx.tab();
-  fcState.flipped=!fcState.flipped;
-  renderFcDeck(true);rememberDeck();focusStudy('fcCard');
-}
-function fcRate(gotIt){
-  const list=fcFilteredList(); if(!list.length) return;
-  const c=list[fcState.idx]; if(!c) return;
-  if(!fcState.flipped)return;
-  markCard(c.id,gotIt); if(gotIt)sfx.ok();else sfx.ui();
-  fcState.flipped=false;
-  if(fcFilteredList().some(x=>x.id===c.id))fcState.idx++;
-  renderFieldCards(true);rememberDeck();focusStudy('fcCard');
-}
+
 function fcShuffle(){
   aInit(); sfx.start();
   const ids=FIELD_CARDS.map(c=>c.id);
@@ -9437,16 +10507,12 @@ function wireFieldCards(){
     b.onclick=()=>{ sfx.tab(); fcState.view=b.dataset.fcview; renderFieldCards();rememberDeck(); if(fcState.view==='glossary'&&$('fcSearch')) setTimeout(()=>$('fcSearch').focus(),30); };
   });
   document.querySelectorAll('#fcQueueSeg button').forEach(b=>{
-    b.onclick=()=>{ sfx.tab(); fcState.queue=b.dataset.q; fcState.idx=0; fcState.flipped=false; renderFieldCards();rememberDeck(); };
+    b.onclick=()=>{ sfx.tab(); fcState.pin=null;fcState.queue=b.dataset.q; fcState.idx=0; fcState.flipped=false; renderFieldCards();rememberDeck(); };
   });
   if($('btnFcShuffle')) $('btnFcShuffle').onclick=()=>fcShuffle();
-  if($('fcCard')){
-    $('fcCard').onclick=(e)=>{ if(e.target.closest('button')) return; fcFlip(); };
-    $('fcCard').onkeydown=(e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); fcFlip(); } };
-  }
-  if($('btnFcFlip'))  $('btnFcFlip').onclick=()=>fcFlip();
-  if($('btnFcPrev'))  $('btnFcPrev').onclick=()=>{ sfx.ui(); fcState.idx--; fcState.flipped=false; renderFcDeck(true);rememberDeck();focusStudy('fcCard'); };
-  if($('btnFcNext'))  $('btnFcNext').onclick=()=>{ sfx.ui(); fcState.idx++; fcState.flipped=false; renderFcDeck(true);rememberDeck();focusStudy('fcCard'); };
+  $('btnFcFlip').onclick=fcFlip;
+  $('btnFcPrev').onclick=()=>fcMove(-1);
+  $('btnFcNext').onclick=()=>fcMove(1);
   if($('btnFcAgain')) $('btnFcAgain').onclick=()=>fcRate(false);
   if($('btnFcGotIt')) $('btnFcGotIt').onclick=()=>fcRate(true);
 
@@ -9460,17 +10526,15 @@ function wireFieldCards(){
   }
   if(clr) clr.onclick=()=>{ if(inp){ inp.value=''; fcState.search=''; clr.hidden=true; renderFcGlossary(); inp.focus(); } };
 
-  // Global keyboard shortcuts while viewing Flashcard Deck (and not typing in an input or modal)
   document.addEventListener('keydown',e=>{
-    if(phase!=='lobby'||activeBay!=='cards'||fcState.view!=='deck') return;
-    if(e.target&&(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))) return;
-    if(document.querySelector('.overlay.on')||($('kitTut')&&$('kitTut').style.display==='flex')||($('hudGuide')&&$('hudGuide').style.display==='block')) return;
-    if(e.key===' ' && document.activeElement!==$('fcCard') && !e.target.closest('button,a')){ e.preventDefault(); fcFlip(); }
-    else if(e.key==='ArrowRight'){ e.preventDefault(); sfx.ui(); fcState.idx++; fcState.flipped=false; renderFcDeck(true);rememberDeck();focusStudy('fcCard'); }
-    else if(e.key==='ArrowLeft'){ e.preventDefault(); sfx.ui(); fcState.idx--; fcState.flipped=false; renderFcDeck(true);rememberDeck();focusStudy('fcCard'); }
-    else if(e.key==='1' && fcState.flipped){ e.preventDefault(); fcRate(false); }
-    else if(e.key==='2' && fcState.flipped){ e.preventDefault(); fcRate(true); }
+    if(phase!=='lobby'||activeBay!=='cards'||fcState.view==='glossary'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('.overlay.on'))return;
+    if(/^[1-4]$/.test(e.key)){
+      const box=$(fcState.view==='deck'?'fcCard':'fcQuickView'),b=box.querySelectorAll('[data-fc-answer]')[Number(e.key)-1];
+      if(b&&!b.disabled){e.preventDefault();b.click()}
+    }else if(fcState.view==='deck'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();fcMove(e.key==='ArrowLeft'?-1:1)}
   });
+
 }
 
 
@@ -10533,8 +11597,7 @@ function renderLibrary(){
     rankedStudy(PUBLIC_CARDS,libState.search).slice(0,3).forEach(c=>{
       const b=document.createElement('button');b.type='button';b.textContent='Field card · '+c.term;
       b.onclick=()=>{
-        getStudy();Object.assign(fcState,{view:'deck',cat:'all',queue:'all',order:null,idx:FIELD_CARDS.indexOf(c),flipped:true});
-        rememberDeck();llBay('cards');focusStudy('fcCard');
+        fcOpenCard(c);
       };
       related.append(b);
     });
@@ -12191,7 +13254,7 @@ function dayHomeRender(){
  const action=r?.done?'See my result':r?.picks.length?'Continue today’s case':'Play today’s case';
  for(const id of ['playDaily','wallDaily']){$(id).textContent=action+' →';$(id).disabled=!active}
  $('dayHomeStats').textContent=stats.played?stats.streak+' day streak  ·  '+stats.played+' played':'Same case worldwide  ·  Resets at 00:00 UTC';
- $('inviteDaily').disabled=!active;
+ $('inviteDaily').disabled=$('copyInvite').disabled=!active;
  $('yesterdayDaily').hidden=!active||dayNum(d)<=1;
 }
 function dayHash(value){
@@ -12260,19 +13323,19 @@ function renderDay(){
  if($('dailyNext'))$('dailyNext').onclick=()=>dayAdvance(i);
 }
 function dayShareText(){
- const {date:d,record:r}=dailySession,bits=dayBits(r);
- return 'LifeLine · Daily First Aid #'+dayNum(d)+(r.practice?' (practice)':'')+'\n'+daySquares(bits)+' '+dayScore(bits)+'/3\nHow would you do?\n'+dayURL(d)+'&r='+bits+(r.practice?'&p=1':'');
+ const {date:d,record:r}=dailySession;
+ return dayURL(d)+'&r='+dayBits(r)+(r.practice?'&p=1':'');
 }
 async function shareDayText(text,native,status,field){
  const say=t=>{if(status)status.textContent=t};
  if(native&&navigator.share){
-  try{await navigator.share({text});say('Share sheet opened.');return}
+  try{await navigator.share({url:text});say('Share sheet opened.');return}
   catch(e){if(e.name==='AbortError'){say('Sharing cancelled.');return}}
  }
  try{await navigator.clipboard.writeText(text);say('Copied. Paste it into your group chat.');return}catch{}
  field.hidden=false;field.value=text;field.focus();field.select();
  let ok=false;try{ok=document.execCommand('copy')}catch{}
- say(ok?'Copied. Paste it into your group chat.':'Select and copy the text above to share it.');
+ say(ok?'Copied. Paste it into your group chat.':'Select and copy the link to share it.');
 }
 function renderDayResult(){
  const {date:d,record:r,friend,replay,friendPractice}=dailySession,c=dayCase(d),bits=dayBits(r),stats=dayStats();
@@ -12285,9 +13348,9 @@ function renderDayResult(){
  row(r.practice?'Practice':'You',bits)+(friend?row(friendPractice?'Friend (practice)':'Friend',friend):'')+
  '<p class="day-small">✓ Correct &nbsp; × Review'+(friend?' · Shared scores are self-reported.':'')+'</p>'+
  '<div class="day-feedback"><strong>'+(missed<0?'Remember this':'One to review')+'</strong><p>'+esc(c.steps[key].why)+'</p></div>'+
- '<div class="day-actions"><button class="primary" id="dailyShare">Challenge a friend</button><button id="dailyCopy">Copy result</button></div>'+
+ '<div class="day-actions"><button class="primary" id="dailyShare">Challenge a friend</button><button id="dailyCopy">Copy link</button></div>'+
  '<p id="dayShareStatus" role="status" class="day-small">Friends see your three marks after they play. The link contains no name or answer text.</p>'+
- '<div class="day-follow"><strong>Keep practising</strong><div class="day-more">'+(related?.sim?'<button class="primary" id="daySim">Try the related patient</button>':'')+
+ '<div class="day-follow"><strong>Keep practising</strong><div class="day-more"><button data-grade="1">Treat a patient · Daily calls</button>'+(related?.sim?'<button class="primary" id="daySim">Try the related patient</button>':'')+
  (card?'<button id="dayCard">Study '+esc(card.term)+'</button>':'')+
  '<button id="dailyCardsNext">Three quick cards</button><button id="dayWall">Open the Wall</button></div></div>'+
  '<div class="day-stats"><span><b>'+stats.streak+'</b>Day streak</span><span><b>'+stats.best+'</b>Best streak</span><span><b>'+stats.played+'</b>Days played</span></div>'+
@@ -12296,7 +13359,7 @@ function renderDayResult(){
  '<p class="day-small">Read more · <a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source)+'</a> (online)</p>'+
  '<div class="day-more"><button id="dailyPractice">Replay for practice</button>'+
  (replay?'<button id="dayOriginal">See original result</button>':'')+'</div>'+
- '<label for="dailyText" class="day-small">Your group chat result</label><textarea id="dailyText" rows="6" readonly></textarea></section>';
+ '<label for="dailyText" class="day-small">Your comparison link</label><textarea id="dailyText" rows="2" readonly></textarea></section>';
  $('dailyText').value=dayShareText();
  $('dailyGame').querySelectorAll('[data-play-date]').forEach(b=>b.onclick=()=>openDaily(b.dataset.playDate));
  for(const id of ['dailyShare','dailyCopy'])$(id).onclick=()=>shareDayText(dayShareText(),id==='dailyShare',$('dayShareStatus'),$('dailyText'));
@@ -12307,8 +13370,7 @@ function renderDayResult(){
  $('dayWall').onclick=()=>explore(()=>llBay('wall'));
  if($('daySim'))$('daySim').onclick=()=>explore(()=>launchCardSim(related));
  if($('dayCard'))$('dayCard').onclick=()=>explore(()=>{
-  getStudy();Object.assign(fcState,{view:'deck',cat:'all',queue:'all',search:'',order:null,idx:FIELD_CARDS.indexOf(card),flipped:false});
-  rememberDeck();llBay('cards');focusStudy('fcCard');
+  fcOpenCard(card);
  });
 }
 function initDay(){
@@ -12317,8 +13379,8 @@ function initDay(){
  $('playDaily').onclick=$('wallDaily').onclick=()=>openDaily();
  $('dailyHome').onclick=leaveDay;$('dayNew').onclick=()=>openDaily();
  $('yesterdayDaily').onclick=()=>openDaily(dayISO(Date.now()-DAY_MS));
- $('inviteDaily').onclick=()=>shareDayText('Try today’s first aid case with me.\n'+dayURL(globalDay()),true,$('inviteStatus'),$('inviteText'));
- window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#daily'))readDayLink();else if(phase==='daily')leaveDay()});
+ for(const id of ['inviteDaily','copyInvite'])$(id).onclick=()=>shareDayText(dayURL(globalDay()),id==='inviteDaily',$('inviteStatus'),$('inviteText'));
+ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#daily'))readDayLink();else if(phase==='daily'&&!location.hash.startsWith('#ranked='))leaveDay()});
  window.addEventListener('storage',e=>{
   if(e.key!=='mta_save')return;
   try{META.challenge=cleanChallenge(JSON.parse(e.newValue||'{}').challenge)}catch{return}
@@ -12332,6 +13394,304 @@ function initDay(){
  document.addEventListener('visibilitychange',dayClock);
  setInterval(dayClock,1000);readDayLink();
 }
+// Shared by the offline simulator and leaderboard. Only short event codes and
+// simulated elapsed milliseconds cross this boundary. A valid trace is still
+// self-reported. It cannot establish who played or prove clinical competence.
+// First aid principles: American Red Cross, Bleeding (Life-Threatening External)
+// https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external
+// Timers, required kit and scoring weights below are game rules.
+const RANK_CASES = [
+ [
+  ['glass','Broken display','A shop worker has a deep, steadily bleeding cut on the right forearm.', ['venForearm'],4800],
+  ['trail','A fall on the trail','A walker fell onto their right hand. The wrist looks bent. The trail is remote and they need help getting out.', ['fxWrist'],4900],
+  ['rink','At the rink','A skater fell on the left arm. The forearm looks bent and they cannot use it.', ['fxArm'],4900]
+ ],
+ [
+  ['rain','Out in the rain','A soaked cyclist has a deep cut on the right forearm. Blood wells up steadily and they are shivering.', ['venForearm'],4550,true],
+  ['steps','The station steps','A commuter fell through a glass panel. The right forearm is bleeding steadily and the left forearm looks bent.', ['venForearm','fxArm'],4600],
+  ['fence','Climbing a fence','A walker has a steadily bleeding cut on the right thigh. They are cold after waiting outside.', ['venThigh'],4550,true]
+ ],
+ [
+  ['mill','The loading bay','A worker has life-threatening bleeding from the left thigh despite pressure. A coworker can keep pressing while you prepare the kit. The patient feels cold.', ['artThigh'],4250,true],
+  ['pane','A falling pane','A glazier has life-threatening bleeding from the right wrist despite a coworker holding pressure. Their left forearm looks bent after a fall.', ['artRadial','fxArm'],4200],
+  ['stairs','Down the stairs','A fall left two steadily bleeding cuts, one on the right thigh and one on the right forearm. The patient feels cold.', ['venThigh','venForearm'],4250,true]
+ ],
+ [
+  ['shed','The shed roof','A roof panel fell. A helper is pressing on life-threatening bleeding from the left thigh without success. The right forearm also bleeds steadily. The patient is cold.', ['artThigh','venForearm'],4100,true],
+  ['ice','Through the ice hut wall','A helper cannot control life-threatening bleeding at the right wrist with pressure. The right thigh is also bleeding steadily and the left forearm looks bent. The patient is shivering.', ['artRadial','venThigh','fxArm'],4100,true],
+  ['platform','A collapsed platform','A worker has life-threatening bleeding from the left thigh despite a helper holding pressure. The right wrist is bent. The patient is cold and pale.', ['artThigh','fxWrist'],4050,true]
+ ]
+];
+const RANK_LIMBS={venForearm:'right forearm',venThigh:'right thigh',artThigh:'left thigh',artRadial:'right wrist',fxArm:'left forearm',fxWrist:'right wrist'};
+function rankedSpec(date,tier){
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(tier)||tier<1||tier>4)return null;
+ const day=Date.parse(date+'T00:00:00Z');
+ if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==date)return null;
+ const n=(day-Date.UTC(2026,11,5))/86400000;
+ const pool=RANK_CASES[tier-1], index=((n*(tier%2?1:-1)+tier-1)%pool.length+pool.length)%pool.length;
+ const [id,title,scene,injuries,vol,cold=false]=pool[index];
+ const tasks=[['call','Call for help or request evacuation early.']];
+ injuries.forEach((inj,i)=>{
+  const site=RANK_LIMBS[inj];
+  if(inj.startsWith('ven'))tasks.push(['dress'+i,'Expose the '+site+', hold direct pressure and secure a pressure dressing.']);
+  if(inj.startsWith('art'))tasks.push(['tq'+i,'As the trained responder, expose the '+site+' wound and control life-threatening bleeding with the limb tourniquet.']);
+  if(inj.startsWith('fx'))tasks.push(['splint'+i,'Check the '+site+' and use the splint once bleeding is controlled.']);
+ });
+ if(cold)tasks.push(['warm','Use the thermal blanket.']);
+ tasks.push(['check','After treatment, check response (AVPU) or pulse.'],['safe','Hand off alive with no outstanding concerns or action in progress.']);
+ return {date,tier,id,title,scene,injuries:[...injuries],vol,cold,tasks,goals:tasks.map(x=>x[1])};
+}
+function verifyRanked(date,tier,trace){
+ const spec=rankedSpec(date,tier);
+ const invalid=(reason='This attempt could not be verified.')=>({eligible:false,reason,score:0,accuracy:0,completion:0,timeMs:0,goals:[],feedback:[]});
+ if(!spec||!Array.isArray(trace)||trace.length>256)return invalid();
+ const done=new Set(),pressed=new Map(),open=new Set(),seen=new Set();
+ const injuries=spec.injuries, needs=spec.tasks.slice(1,-2).map(x=>x[0]);
+ const treated=()=>needs.every(x=>done.has(x));
+ const bleeding=()=>needs.some(x=>/^(dress|tq)/.test(x)&&!done.has(x));
+ let time=0,start=null,called=null,penalty=0,ended=false,reason='',risk=false;
+ const feedback=[];
+ const deduct=(points,why)=>{penalty+=points;feedback.push(why+' (−'+points+')');};
+ for(const row of trace){
+  if(ended||!Array.isArray(row)||row.length!==2)return invalid();
+  const [t,raw]=row;
+  if(!Number.isInteger(t)||t%50!==0||t<time||t>3600000||typeof raw!=='string'||raw.length>24)return invalid();
+  time=t;
+  if(called!==null&&t-called>180050)return invalid();
+  // Single-wound traces may omit index zero.
+  const code=injuries.length===1&&['press','release','dress','tq','splint'].includes(raw)?raw+'0':raw;
+  if(code==='call'){if(called!==null)return invalid();called=t;done.add('call');if(t>=25000)deduct(15,'Help requested after the early-call window');continue;}
+  if(code==='error'){deduct(15,'The simulator flagged the order of care');continue;}
+  if(code==='miss'){deduct(5,'A tool did not address the selected injury');continue;}
+  if(code==='unsafe'){risk=true;continue;}
+  if(code==='begin'){if(start!==null)return invalid();start=t;continue;}
+  if(code==='safe'||code==='fail'){
+   ended=true;
+   if(code==='safe'&&called!==null&&start===null&&!risk)done.add('safe');
+   else reason=risk?'An unsafe intervention makes this practice only.':'A safe, completed handoff is required.';
+   continue;
+  }
+  const m=/^(press|release|dress|tq|splint)([0-2])$/.exec(code);
+  const i=m?Number(m[2]):-1, action=m?m[1]:code, inj=injuries[i]||'';
+  if(action==='press'||action==='release'){
+   if(!open.has(i)||!inj.startsWith('ven')||done.has('dress'+i)||pressed.has(i)===(action==='press'))return invalid();
+   if(action==='press')pressed.set(i,t);else{pressed.delete(i);deduct(10,'Pressure released before dressing');}
+   continue;
+  }
+  if(start===null)return invalid();
+  const elapsed=t-start, began=start;start=null;
+  if(code==='cancel'||code==='other')continue;
+  if(/^open[1-7]$/.test(code)||/^see[1-7]$/.test(code)){
+   const mask=Number(code.slice(-1)), expose=code.startsWith('open');
+   const multiple=!!(mask&(mask-1));
+   if(mask>=2**injuries.length||elapsed<(expose?(multiple?4000:3000):(multiple?10000:4000)))return invalid();
+   if(expose&&elapsed<4000&&!injuries.some((inj,k)=>(mask&(1<<k))&&(seen.has(k)||inj.startsWith('art'))))return invalid();
+   for(let k=0;k<injuries.length;k++)if(mask&(1<<k)){seen.add(k);if(expose)open.add(k);}
+   continue;
+  }
+  if(code==='response'||code==='pulse'){
+   if(elapsed<(code==='response'?4000:3000))return invalid();
+   if(treated())done.add('check');
+   continue;
+  }
+  if(!needs.includes(code)||done.has(code))return invalid();
+  if(action==='dress'){
+   if(!pressed.has(i)||pressed.get(i)>began||elapsed<6000)return invalid();
+   pressed.delete(i);
+   if(needs.some(x=>x.startsWith('tq')&&!done.has(x)))deduct(20,'A less urgent wound was dressed before the life-threatening bleed was controlled');
+  }else if(action==='tq'){
+   if(!open.has(i)||elapsed<5000)return invalid();
+  }else if(action==='splint'){
+   if(!seen.has(i)||elapsed<7000)return invalid();
+   if(bleeding())deduct(25,'Splint applied before bleeding was controlled');
+  }else if(action==='warm'){
+   if(elapsed<4000)return invalid();
+   if(bleeding()&&!pressed.size)deduct(10,'Blanket applied before bleeding was addressed');
+  }else return invalid();
+  done.add(code);
+ }
+ const goals=spec.tasks.map(([key,txt])=>({txt,ok:done.has(key)}));
+ const completion=Math.round(100*goals.filter(g=>g.ok).length/goals.length);
+ const accuracy=risk?0:Math.max(0,100-penalty);
+ const eligible=ended&&!risk&&completion===100;
+ if(!eligible&&!reason)reason=ended?'Finish all the listed steps before handoff.':'Complete the case and hand off to the crew.';
+ return {eligible,reason,score:Math.round(accuracy*completion/100),accuracy,completion,timeMs:time,goals,feedback};
+}
+
+// Daily hands-on drills share the Wall's actual patient, inventory, actions and
+// handoff. Only completed effects produce evidence. Never serialize case notes,
+// patient logs, player names or free-text commands into the trace.
+function startRanked(tier,date=new Date().toISOString().slice(0,10)){
+ const spec=rankedSpec(date,tier);
+ if(!spec)return false;
+ startGame(tier,rankConfig(spec),{rankedDate:date});
+ return true;
+}
+function rankConfig(spec){
+ return {moi:spec.scene,injuries:spec.injuries,vol:spec.vol,temp:spec.cold?35.7:36.6,
+  acidosis:0.05,gag:true,skullFx:false,diaphoretic:false,spineRisk:false,decay:{tq:[3600,3600]},
+  bag:{dressing:3,tq:1,splint:1,blanket:1,shears:1}};
+}
+function rankInit(p,date,cfg){
+ const spec=rankedSpec(date,p.tier);
+ if(!spec)return;
+ const invalid=!!cfg.pre||JSON.stringify(cfg)!==JSON.stringify(rankConfig(spec));
+ p.ranked={...spec,trace:[],carry:0,seed:Date.parse(date)/86400000+p.tier,invalid};
+ p.attachRipT=1e9;
+}
+function rankRandom(p){
+ if(!p?.ranked)return Math.random();
+ p.ranked.seed=(Math.imul(p.ranked.seed,1664525)+1013904223)>>>0;
+ return p.ranked.seed/4294967296;
+}
+function rankAdvance(dt){
+ const r=S.ranked;r.carry+=dt;
+ while(r.carry+1e-9>=.05&&!S.paused&&!S.over){
+  r.carry-=.05;engineTick(.05);
+  if(!S.over){channelTick(.05);hintTick(.05);}
+ }
+}
+function rankEvent(code){
+ const r=S?.ranked;
+ if(!r||r.finished)return;
+ if(r.trace.length>=256){r.invalid=true;return;}
+ r.trace.push([Math.round(S.t*1000),code]);
+}
+function rankAllowed(id){return ['shears','pressure','dressing','tq','blanket','splint'].includes(id);}
+function rankCanUse(it){
+ if(!rankAllowed(it.id))return false;
+ if(it.id==='splint'&&!S.injuries.some(j=>j.fract&&j.found&&!j.ctl.splint)){
+  rankEvent('miss');toast('Check the injured limb before using a splint.','warnc');return false;
+ }
+ return true;
+}
+function rankApply(it){
+ const before=JSON.stringify(rankState());
+ it.act();
+ if(before===JSON.stringify(rankState()))rankEvent('miss');
+}
+function rankState(){
+ return {warm:S.blanket,inj:S.injuries.map(j=>({found:j.found,open:j.exposed,...j.ctl})),
+  response:S.checks?.avpuChk,pulse:S.checks?.pulse};
+}
+function rankEffect(before,timed){
+ let effect='other',open=0,seen=0;
+ S.injuries.forEach((j,i)=>{
+  const a=before.inj[i],b=j.ctl;
+  if(j.found&&!a.found)seen|=1<<i;
+  if(j.exposed&&!a.open)open|=1<<i;
+  if(j.vessel==='ven'&&a.pressure!==b.pressure&&!b.dressed&&!b.tq)rankEvent((b.pressure?'press':'release')+i);
+  if(b.dressed&&!a.dressed){
+   if(j.vessel!=='ven')rankEvent('unsafe');else effect='dress'+i;
+  }
+  if(b.tq&&!a.tq){
+   if(j.vessel!=='art')rankEvent('unsafe');else effect='tq'+i;
+  }
+  if(b.splint&&!a.splint)effect='splint'+i;
+ });
+ if(!timed)return;
+ if(open)effect='open'+open;else if(seen)effect='see'+seen;
+ if(S.blanket&&!before.warm&&S.ranked.cold)effect='warm';
+ if(S.checks?.avpuChk!==before.response)effect='response';
+ if(S.checks?.pulse!==before.pulse)effect='pulse';
+ rankEvent(effect);
+}
+function rankFinish(){
+ const p=S,r=p.ranked;
+ if(!r||r.finished)return;
+ const original=rankedSpec(r.date,p.tier);
+ const same=original&&original.id===r.id&&original.injuries.join()===p.injuries.map(j=>j.id).join()
+  &&!p.assessment&&!p.training&&!p.lesson&&!p.peds&&!p.blind&&!p.hardcore;
+ if(!same)r.invalid=true;
+ const safe=p.over==='handoff'&&!p.channel&&!p.deadReason&&!p.everArrest&&!concernsAtTransfer(p).length
+  &&p.injuries.every(j=>j.vessel!=='art'||(j.ctl.tq&&j.ctl.tqTight>.5));
+ rankEvent(safe?'safe':'fail');r.finished=true;
+}
+function rankedResult(p){
+ const r=p?.ranked;
+ if(!r)return null;
+ const result=verifyRanked(r.date,r.tier,r.trace);
+ if(r.invalid){result.eligible=false;result.reason='A modified, rewound or overlong attempt is practice only.';}
+ return {...result,date:r.date,tier:r.tier,id:r.id,title:r.title,trace:r.trace.map(row=>row.slice())};
+}
+
+// Daily calls stay offline until a player explicitly opens or posts to the board.
+const rankAPI='https://mtall-leaderboard.nightfalllabs-mtall.workers.dev',rankNames=['','Green','Yellow','Red','Black'],rankCache=new Map();
+let rankSessionId='';
+function rankPlayer(create){
+ if(rankSessionId)return rankSessionId;
+ try{const id=localStorage.getItem('ll.board.id');if(/^[a-f0-9]{32}$/.test(id))return rankSessionId=id}catch{}
+ if(!create)return '';
+ rankSessionId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ try{localStorage.setItem('ll.board.id',rankSessionId)}catch{}
+ return rankSessionId;
+}
+function rankBest(date,tier){
+ const key='ll.board.'+tier;
+ let saved=rankCache.get(key);
+ try{const disk=JSON.parse(localStorage.getItem(key));if(disk?.date===date)saved=disk}catch{}
+ if(saved?.date!==date)return null;
+ try{const v=verifyRanked(date,tier,saved.trace);return v.eligible?{...saved,...v}:null}catch{return null}
+}
+function rankSave(r){
+ if(!r?.eligible||r.date!==globalDay())return;
+ const b=rankBest(r.date,r.tier);
+ if(b&&(b.score>r.score||b.score===r.score&&b.timeMs<=r.timeMs))return;
+ const key='ll.board.'+r.tier,v={date:r.date,trace:r.trace};
+ rankCache.set(key,v);try{localStorage.setItem(key,JSON.stringify(v))}catch{}
+}
+function rankGoals(gs){return (gs||[]).map(g=>'<div class="'+(g.ok?'met':'unmet')+'">'+(g.ok?'✓ ':'○ ')+esc(g.txt)+'</div>').join('')}
+function rankStats(r){return esc(r.accuracy)+'% accuracy · '+esc(r.completion)+'% complete · '+(r.timeMs/1000).toFixed(2)+' s simulated'}
+function renderRankAAR(p){
+ $('reviewLabel').textContent=p.ranked?'General practice review · Does not affect rank':'AFTER-ACTION DEBRIEF';
+ const box=$('rankAAR'),r=rankedResult(p);box.hidden=!r;box.innerHTML='';if(!r)return;
+ rankSave(r);
+ box.innerHTML='<b>'+rankNames[r.tier]+' · Daily call</b><h2>'+(r.eligible?'Safe handoff · '+r.score+'/100':'Practice only')+'</h2><p>'+rankStats(r)+'</p>'+rankGoals(r.goals)+'<p>'+esc(r.reason||'Your best qualifying run can be posted on the day of the call, before midnight UTC.')+'</p>'+(r.feedback||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'<button class="primary">View leaderboard or post a run →</button><p class="day-small">Daily accuracy follows this case’s checklist. The general simulation review uses a separate score.</p>';
+ box.querySelector('button').onclick=()=>{rankOpen(r.date,r.tier);$('rankBoard').scrollIntoView({block:'start'});($('rankPost')||$('rankRead')||$('rankToday'))?.focus({preventScroll:true})};
+}
+function rankOpen(date,tier){
+ const spec=rankedSpec(date,tier);if(!spec||!dayValid(date)||date>globalDay())return;
+ const hash='#ranked='+date+'&tier='+tier,old=date!==globalDay(),best=rankBest(date,tier);
+ dailySession=null;phase='ranked';dayHash(hash);show('scr-ranked');
+ $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily calls</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready or keep watching until the crew arrives.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+(best?'<p><b>Your best here · '+best.score+'/100</b><br>'+rankStats(best)+'</p>':'<p>Complete a qualifying run to post your score.</p>')+'<div class="day-actions"><button id="rankRead">Load global top 10</button>'+(best?'<button class="primary" id="rankPost">Post my best run</button>':'')+'</div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Your best scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Scores expire after about 30 days. Your profile and notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
+ $('rankTitle').focus({preventScroll:true});
+ $('rankBack').onclick=()=>{dayHash('');phase='title';show('scr-title')};
+ $('rankStart').onclick=()=>{dayHash('');startRanked(tier,date)};
+ $('rankCopy').onclick=()=>shareDayText('https://nightfalllabs.github.io/mta-lifeline/'+hash,false,$('rankMsg'),$('rankText'));
+ if(old){$('rankToday').onclick=()=>rankOpen(globalDay(),tier);return}
+ $('rankRead').onclick=()=>rankFetch(date,tier,null);
+ if(best)$('rankPost').onclick=()=>rankFetch(date,tier,best.trace);
+}
+async function rankFetch(date,tier,trace){
+ const status=$('rankStatus'),rows=$('rankRows'),buttons=[$('rankRead'),$('rankPost')].filter(Boolean);
+ buttons.forEach(b=>b.disabled=true);status.textContent=trace?'Checking your run…':'Loading scores…';rows.replaceChildren();
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+ try{
+  const player=rankPlayer(!!trace),path=trace?'board':player?'read':'board?date='+date+'&tier='+tier;
+  const res=await fetch(rankAPI+'/v1/'+path,{signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',...(player?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,tier,player,trace:trace||undefined})}:{})});
+  const data=await res.json();
+  if(!res.ok){status.textContent=data.error||'Could not load scores. Please retry.';return}
+  if(data.date!==date||data.tier!==tier||!Array.isArray(data.rows))throw Error();
+  const row=r=>'<div class="rank-row"><b>#'+esc(r.rank)+' · '+esc(r.name)+'</b><b>'+esc(r.score)+'/100</b><span>'+rankStats(r)+'</span></div>';
+  status.textContent=(trace?(data.improved?'Best run posted. ':'Your existing best stands. '):'')+(data.total?data.total+' ranked · Top 10':'No qualifying runs posted yet.');
+  rows.innerHTML=(data.mine?'<h3>Your place</h3>'+row(data.mine):'')+(data.rows.length?'<h3>Worldwide</h3>'+data.rows.map(row).join(''):'');
+ }catch{status.textContent='Couldn’t reach the leaderboard. You can keep practising offline and retry before midnight UTC.'}
+ finally{clearTimeout(timer);buttons.forEach(b=>b.disabled=false)}
+}
+function initRank(){
+ document.addEventListener('click',e=>{const b=e.target.closest('button[data-grade]');if(b)rankOpen(b.closest('#rankShell')?new URLSearchParams(location.hash.slice(1)).get('ranked'):globalDay(),Number(b.dataset.grade))});
+ function route(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  if(!q.has('ranked')||['game','mci'].includes(phase))return;
+  const d=q.get('ranked')==='today'?globalDay():q.get('ranked'),t=Number(q.get('tier'));
+  if(!rankedSpec(d,t)||!dayValid(d)||d>globalDay()){dayHash('');toast('This daily call is unavailable.');return}
+  rankOpen(d,t);
+ }
+ window.addEventListener('hashchange',route);route();
+ let today=globalDay();
+ setInterval(()=>{const d=globalDay();if(today!==d){today=d;if(phase==='ranked')route()}},1000);
+}
+
 </script>
 </body>
 </html>

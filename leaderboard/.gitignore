@@ -1,0 +1,7 @@
+worker.bundle.mjs
+wrangler.local.json
+.wrangler/
+.dev.vars*
+.env*
+node_modules/
+dist/

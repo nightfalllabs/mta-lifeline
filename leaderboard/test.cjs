@@ -1,0 +1,117 @@
+// Node 22.13+ with node:sqlite. No network, account, Wrangler or deployed database required.
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {DatabaseSync}=require('node:sqlite');
+const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mtall-board-'));
+const dbPath=path.join(temp,'test.sqlite');
+let sql;
+function connect(){
+  sql=new DatabaseSync(dbPath);
+  sql.exec(read('schema.sql'));
+}
+// Minimal D1 adapter. Execute the real prepared statements, triggers and transaction in SQLite.
+const DB={
+  prepare(text){return {bind(...args){return {run(){
+    const stmt=sql.prepare(text);
+    if(/^SELECT/.test(text))return {results:stmt.all(...args)};
+    return {meta:{changes:stmt.run(...args).changes},results:[]};
+  }}}}},
+  batch(queries){
+    sql.exec('BEGIN');
+    try{const rows=queries.map(q=>q.run());sql.exec('COMMIT');return rows}
+    catch(e){sql.exec('ROLLBACK');throw e}
+  }
+};
+const worker=async rules=>(await import('data:text/javascript;base64,'+Buffer.from(rules+'\n;\n'+read('worker.js')).toString('base64'))).default;
+const permit={limit:async()=>({success:true})},env={DB,READ_LIMIT:permit,WRITE_LIMIT:permit};
+const origin='https://nightfalllabs.github.io',api='https://test.invalid/v1/',today='2026-12-05';
+const player=i=>i.toString(16).padStart(32,'0');
+const board=(i=1,tier=1)=>({date:today,tier,player:player(i)});
+const submit=(i,code,tier=1)=>({...board(i,tier),trace:[[0,code]]});
+let service;
+async function req(name,body,status=200,opts={}){
+  const method=opts.method||(body===undefined?'GET':'POST');
+  const headers={Origin:origin,'Content-Type':'application/json',...opts.headers};
+  const request=new Request(api+name,{method,headers,body:typeof body==='string'?body:JSON.stringify(body)});
+  const res=await service.fetch(request,opts.env||env);
+  if(status!==403)assert.equal(res.headers.get('access-control-allow-origin'),headers.Origin);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  const json=res.status===204?null:await res.json();
+  assert.equal(res.status,status,JSON.stringify(json));
+  if(status>=400)assert.equal(typeof json.error,'string');
+  return json;
+}
+async function main(){
+  const realDate=Date;
+  global.Date=class extends realDate {
+    constructor(...args){super(...(args.length?args:[today+'T12:00:00Z']))}
+    static now(){return realDate.parse(today+'T12:00:00Z')}
+  };
+  connect();
+  // Synthetic outcomes isolate database sorting, ties, throttling and validation from the game.
+  service=await worker(`
+    function rankedSpec(){return {}}
+    function verifyRanked(_d,_t,trace){
+      const [score,accuracy,completion,timeMs]=trace[0][1].split('-').map(Number);
+      return {eligible:true,score,accuracy,completion,timeMs};
+    }`);
+  const list='board?date='+today+'&tier=1';
+  assert.deepEqual(await req(list),{date:today,tier:1,total:0,rows:[],mine:null});
+  await req('board',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
+  await req(list,undefined,403,{headers:{Origin:'https://example.net'}});
+  await req(list+'&player='+player(1),undefined,400);
+  await req('read',undefined,405);
+  await req('board','{',400);
+  await req('board','x'.repeat(17000),413);
+  await req('board',submit(1,'x'),415,{headers:{'Content-Type':'text/plain'}});
+  await req('board',{...submit(1,'x'),score:100},400);
+  await req('board',{...board(1),trace:Array(257).fill([0,'x'])},400);
+  await req('board',{...board(1),trace:[[1,'x',{}]]},400);
+  await req('read',{...board(1),player:'not a player'},400);
+  await req('read',board(1,5),400);
+  await req('read',{...board(1),date:'2026-12-04'},409);
+  await req('read',board(1),429,{env:{...env,READ_LIMIT:{limit:()=>({success:false})}}});
+  await req('board',submit(1,'x'),429,{env:{...env,WRITE_LIMIT:{limit:()=>({success:false})}}});
+  await req('board',submit(1,'x'),422);
+  await req('read',board(1),503,{env:{...env,DB:{}}});
+  let first=await req('board',submit(1,'55-80-90-2000'));
+  assert(first.improved);assert.equal(first.total,1);
+  assert.match(first.mine.name,/^[A-Za-z]+ [A-Za-z]+ [0-9A-F]{6}$/);
+  assert(!JSON.stringify(first).includes(player(1)));
+  for(const code of ['55-80-90-2000','54-99-99-1000','55-79-99-1000','55-80-89-1000','55-80-90-3000']){
+    const res=await req('board',submit(1,code));assert.equal(res.improved,false);assert.deepEqual(res.mine,first.mine);
+  }
+  for(const code of ['55-80-90-1950','55-80-91-2500','55-81-80-3000','80-80-80-4000'])
+    assert((await req('board',submit(1,code))).improved);
+  await req('board',submit(2,'80-80-80-4000'));
+  await req('board',submit(3,'80-80-80-4050'));
+  await req('board',submit(4,'80-80-79-1000'));
+  await req('board',submit(5,'80-79-100-500'));
+  assert.deepEqual((await req(list)).rows.map(r=>r.rank),[1,1,3,4,5]);
+  for(let i=6;i<=20;i++)await req('board',submit(i,'90-80-80-'+i*50));
+  const own=await req('read',board(5));assert.equal(own.total,20);assert.equal(own.rows.length,10);assert.equal(own.mine.rank,20);
+  const separate=await req('board',submit(1,'10-20-30-4000',2));
+  assert.equal(separate.total,1);assert.equal(separate.mine.name,first.mine.name);
+  sql.close();connect();
+  assert.deepEqual(await req('read',board(5)),own);
+  assert(!sql.prepare('SELECT player FROM runs').all().some(r=>r.player===player(1)));
+  sql.prepare('INSERT INTO runs VALUES(?,?,?,?,?,?,?)').run('2026-11-05',1,'expired',10,10,10,1000);
+  await service.scheduled({},env);
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM score_counts WHERE day<'2026-12-05'").get().n,0);
+  assert.equal(sql.prepare('SELECT COUNT(*) n FROM runs').get().n,21);
+  console.log('PASS SQL persistence, isolation, ties, exact personal ranks, idempotency, expiry, input limits, CORS and rate controls.');
+  service=await worker(read('rules.js'));
+  const trace=[[0,'call'],[0,'begin'],[4000,'open1'],[4000,'press'],[4000,'begin'],[10000,'dress'],[10000,'begin'],[14000,'response'],[14000,'safe']];
+  const real=await req('board',{...board(88),trace});assert(real.improved);assert(real.mine.score>0);
+  const duplicate=await req('board',{...board(88),trace});assert(!duplicate.improved);
+  await req('board',{...board(89),trace:[[0,'call']]},422);
+  await req('board',{...board(89),trace:trace.map(([_,code])=>[0,code])},422);
+  await req('board',{...board(89),trace:[[0,'injected']]},422);
+  assert.equal((await req('read',board(89))).mine,null);
+  console.log('PASS real ranked replay, duplicate, incomplete, impossible timing and unknown action.',real.mine);
+}
+main().catch(e=>{console.error(String(e).slice(0,500));process.exitCode=1}).finally(()=>{
+  if(sql?.isOpen)sql.close();
+  if(fs.existsSync(dbPath))fs.unlinkSync(dbPath);
+  fs.rmdirSync(temp);
+});

@@ -96,8 +96,14 @@ async function finish(p, answers) {
     await fits(west);
     await west.click('#inviteDaily');
     const invite = await west.evaluate(() => window.sent);
-    assert(invite.text.includes(web + '#daily=' + day));
-    assert(!invite.text.includes('&r='));
+    assert.deepEqual(invite, {url:web + '#daily=' + day});
+    await west.click('#copyInvite');
+    assert.equal(await west.evaluate(() => window.copied), invite.url);
+    await west.evaluate(() => Object.defineProperty(navigator, 'share', {value:undefined, configurable:true}));
+    await west.evaluate(() => {window.copied = undefined;});
+    await west.click('#inviteDaily');
+    assert.equal(await west.evaluate(() => window.copied), invite.url);
+    await west.evaluate(() => Object.defineProperty(navigator, 'share', {value:async data => {window.sent=data;}, configurable:true}));
     await west.click('#playDaily');
     const first = await options(west);
     assert.deepEqual(await options(east), first, 'Shared date must present identical choices across time zones');
@@ -125,9 +131,10 @@ async function finish(p, answers) {
     assert.equal(original.done, true);
     assert.equal(await west.locator('.day-stats b').first().innerText(), '1');
     const share = await west.inputValue('#dailyText');
-    assert.match(share, /2\s*(?:\/|of)\s*3/i);
-    assert.match(await east.inputValue('#dailyText'), /3\s*(?:\/|of)\s*3/i);
-    const link = share.match(/https:\/\/\S+/)?.[0];
+    assert.match(await west.locator('.day-line').first().innerText(), /2\s*\/\s*3/);
+    assert.match(await east.locator('.day-line').first().innerText(), /3\s*\/\s*3/);
+    assert.equal(await east.inputValue('#dailyText'), web + '#daily=' + day + '&r=111');
+    const link = share;
     assert.equal(link, web + '#daily=' + day + '&r=011', 'Share only the challenge date and correct/missed pattern');
     for (const answer of [...first, ...second, ...third]) {
       assert(!share.includes(answer), 'Shared result must not reveal answers');
@@ -136,11 +143,11 @@ async function finish(p, answers) {
     assert.equal(await west.evaluate(() => window.copied), share);
     await west.click('#dailyShare');
     const sent = await west.evaluate(() => window.sent);
-    assert([sent.text, sent.url].join(' ').includes(link));
-    assert.match(sent.text, /2\s*(?:\/|of)\s*3/i);
+    assert.deepEqual(sent, {url:link});
     assert.deepEqual(await west.evaluate(k => validateProfile(exportPayload()).meta.challenge[k], day), original);
     await west.click('#dailyPractice');
     await finish(west, [0, 0, 0]);
+    assert.equal(await west.inputValue('#dailyText'), web + '#daily=' + day + '&r=111&p=1');
     assert.deepEqual(await saved(west), original, 'Practice must preserve the official result');
     await west.goto(file + '#daily=' + day);
     await west.reload();
@@ -162,13 +169,16 @@ async function finish(p, answers) {
     await finish(archive, [0, 1, 2]);
     assert(!await saved(archive), 'An older shared link must not finish today’s call');
     assert.equal(await archive.locator('.day-stats b').first().innerText(), '0');
-    assert.match(await archive.inputValue('#dailyText'), /practice/i);
+    assert.equal(await archive.inputValue('#dailyText'), web + '#daily=2027-03-15&r=100&p=1');
 
     const launch = await open(browser, 'UTC', 390, '#daily=2026-12-05');
     await finish(launch, [0, 0, 0]);
     await launch.click('#dayCard');
     await launch.locator('#fcCard').waitFor();
     assert.equal(await launch.evaluate(() => fcFilteredList()[fcState.idx].id), 'q-stroke');
+    assert.equal(await launch.locator('#fcCard [data-fc-answer]').count(), 4);
+    await launch.click('#fcCard [data-fc-answer="0"]');
+    await launch.locator('#fcQuizFeedback').waitFor();
     await launch.click('#btnFcFlip');
     assert.match(await launch.locator('#fcCard').innerText(), /stroke/i);
     await launch.goto(file + '#daily=2026-12-05');
@@ -199,7 +209,8 @@ async function finish(p, answers) {
     const privatePage = await open(browser, 'Europe/London', 390, '', false);
     await privatePage.click('#playDaily');
     await finish(privatePage, [2, 1, 1]);
-    assert.match(await privatePage.inputValue('#dailyText'), /0\s*(?:\/|of)\s*3/i);
+    assert.match(await privatePage.locator('.day-line').first().innerText(), /0\s*\/\s*3/);
+    assert.equal(await privatePage.inputValue('#dailyText'), web + '#daily=' + day + '&r=000');
     await privatePage.evaluate(() => {
       Object.defineProperty(navigator, 'share', { value: undefined });
       Object.defineProperty(navigator, 'clipboard', { value: undefined });
