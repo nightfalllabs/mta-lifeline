@@ -1,0 +1,147 @@
+// Disposable browser, real simulator, intercepted rating API. Never post QA scores.
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const file=pathToFileURL(process.argv[2]||'index.html').href;
+const date='2026-12-05', link=file+'#ranked='+date+'&tier=1';
+const title='I Need Healing', name='Amber Wren A1B2C3';
+const errors=[], calls=[];
+let unavailable=false, started=false, finished=false, loseReply=true, equipped='';
+function profile(){
+  const delta=finished?8:-24;
+  return {name,rating:1000+(started?delta:0),rank:2,elite:false,title:equipped,
+    unlocked:[title],today:[started?delta:null,null,null,null],played:started?2:1,
+    history:started?[{date,tier:1,delta}]:[]};
+}
+async function mock(route){
+  const req=route.request(),url=new URL(req.url()),method=req.method();
+  if(url.protocol==='file:')return route.continue();
+  const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type',
+    'Access-Control-Allow-Methods':'GET,POST,OPTIONS'};
+  const reply=(json,status=200)=>route.fulfill({headers,json,status});
+  if(method==='OPTIONS')return route.fulfill({headers,status:204});
+  const body=method==='POST'?req.postDataJSON():Object.fromEntries(url.searchParams);
+  const path=url.pathname;
+  calls.push({path,method,body,url:url.href});
+  if(path==='/v1/profile'){
+    if('title' in body)equipped=body.title;
+    return reply({date,mine:profile()});
+  }
+  if(path==='/v1/ratings'){
+    return reply({date,page:0,total:2,rows:[
+      {...profile(),rank:1,name:'Arctic Fox 123ABC',rating:2800,elite:true},profile()]});
+  }
+  if(path==='/v1/start'){
+    if(unavailable)return reply({error:'Rating service unavailable.'},503);
+    const already=started;started=true;
+    return reply({date,tier:1,already,delta:-24,mine:profile()});
+  }
+  if(path==='/v1/finish'){
+    const already=finished;
+    finished=true;
+    if(loseReply){loseReply=false;return reply({error:'Response lost. Retry.'},503)}
+    return reply({date,tier:1,already,eligible:true,delta:8,mine:profile()});
+  }
+  if(path==='/v1/overall')return reply({date,page:0,total:0,rows:[]});
+  errors.push('Unexpected request '+url);return route.abort();
+}
+function completeGreen(){
+  S.paused=false;
+  const finish=()=>{for(let i=0;i<500&&S.channel&&!S.over;i++)rankAdvance(.05)};
+  callEvac();
+  for(const id of ['shears','pressure','dressing']){
+    applyBagItem(BAG.find(x=>x.id===id),id==='shears'?undefined:S.injuries[0].site);
+    finish();
+  }
+  runDiagnostic(DIAG.find(x=>x.id==='avpuChk'));finish();handoff();
+  return rankedResult(S).eligible;
+}
+async function fits(p,selector){
+  assert(await p.evaluate(sel=>[document.documentElement,document.querySelector(sel)]
+    .every(el=>el.scrollWidth<=el.clientWidth+1),selector),'Overflow in '+selector);
+}
+async function main(){
+  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'});
+  try{
+    const p=await browser.newPage({viewport:{width:320,height:740},hasTouch:true,
+      reducedMotion:'reduce',timezoneId:'America/Toronto',serviceWorkers:'block'});
+    p.setDefaultTimeout(5500);
+    p.on('pageerror',e=>errors.push(String(e)));
+    await p.context().route('**/*',mock);
+    await p.clock.setFixedTime(new Date(date+'T15:00:00Z'));
+    const response=path=>p.waitForResponse(r=>r.request().method()!=='OPTIONS'&&new URL(r.url()).pathname==='/v1/'+path);
+    async function clickAndWait(id,path){await Promise.all([response(path),p.click('#'+id)])}
+    async function openCall(){
+      await p.goto(link);await p.reload();await p.waitForSelector('#rankStart');
+      await p.evaluate(()=>{META.prebrief=META.hudSeen=true;META.opId='PRIVATE-TEST-NAME'});
+    }
+    await p.goto(file);
+    await p.click('#llProfileOpen');await p.waitForSelector('#llPanel');
+    assert.deepEqual(calls,[],'Opening a local profile should not send anything');
+    await p.click('#llConnect');
+    assert.deepEqual(calls,[],'Reading an unregistered profile stays local');
+    await p.evaluate(()=>localStorage.setItem('ll.board.id','ab'.repeat(16)));
+    await clickAndWait('llConnect','profile');
+    await p.selectOption('#llTitle',title);
+    await clickAndWait('llEquip','profile');
+    assert.equal(equipped,title);
+    await clickAndWait('llStandings','ratings');
+    await p.locator('#llList').getByText(/Arctic Fox/).first().waitFor();
+    assert.match(await p.innerText('#llList'),/LifeLine Elite/);
+    assert.deepEqual(await p.evaluate(()=>[599,600,899,900,2699,2700].map(r=>llTier(r).name)),
+      ['Iron Deficiency III','Bronze Bystander I','Bronze Bystander III','Silver Elite I','Immortal III','Challenger of Death']);
+    await fits(p,'#llPanel');
+    const player=await p.evaluate(()=>localStorage.getItem('ll.board.id'));
+    assert.match(player,/^[a-f0-9]{32}$/);
+    const expected={player,date,tier:1};
+    await openCall();
+    p.once('dialog',d=>d.dismiss());await p.click('#llStart');
+    assert(!calls.some(c=>c.path==='/v1/start'),'Cancellation spent a rated attempt');
+    unavailable=true;
+    p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
+    assert(await p.isVisible('#rankStart'),'Practice must remain available after a failed reservation');
+    unavailable=false;
+    p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
+    await p.waitForSelector('#scr-game.on');
+    assert.deepEqual(calls.filter(c=>c.path==='/v1/start').at(-1).body,expected);
+    const [,eligible]=await Promise.all([response('finish'),p.evaluate(completeGreen)]);
+    assert(eligible);
+    const submitted=calls.filter(c=>c.path==='/v1/finish');
+    assert.equal(submitted.length,1);
+    const {trace,...fields}=submitted[0].body;
+    assert.deepEqual(fields,expected);
+    assert(await p.evaluate(({date,tier,trace})=>verifyRanked(date,tier,trace).eligible,submitted[0].body));
+    await p.waitForSelector('#rankAAR');await fits(p,'#rankAAR');
+    await p.waitForSelector('#llResult button');
+    await p.goto(file);await p.reload();await p.click('#llProfileOpen');
+    await clickAndWait('llPending button','finish');
+    await p.locator('#llMine').getByText('Silver Elite II · 1008 LLR').waitFor();
+    assert.deepEqual(calls.filter(c=>c.path==='/v1/finish').at(-1).body,submitted[0].body);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('ll.pending1')),null);
+    await openCall();
+    if(await p.isVisible('#llStart')&&await p.isEnabled('#llStart')){
+      p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
+      assert(await p.isVisible('#rankStart'),'Duplicate reservation must not launch a second rated run');
+    }
+    await p.click('#rankStart');await p.waitForSelector('#scr-game.on');
+    assert(await p.evaluate(completeGreen));
+    assert.equal(calls.filter(c=>c.path==='/v1/finish').length,2,'Practice modified the rating');
+    // A fresh browser identity gets the direct success path, including its receipt.
+    await p.evaluate(()=>localStorage.clear());
+    started=finished=false;equipped='';
+    await p.setViewportSize({width:1280,height:850});
+    await openCall();
+    p.once('dialog',d=>d.accept());await clickAndWait('llStart','start');
+    await p.waitForSelector('#scr-game.on');
+    const [,success]=await Promise.all([response('finish'),p.evaluate(completeGreen)]);
+    assert(success);
+    await p.locator('#llResult').getByText(/\+8 LLR/).waitFor();
+    assert.match(await p.innerText('#llResult'),/1008 LLR/);
+    assert.notEqual(calls.filter(c=>c.path==='/v1/finish').at(-1).body.player,player);
+    assert(calls.every(c=>!c.url.includes(player)),'Browser ID exposed in URL');
+    assert(!JSON.stringify(calls).includes('PRIVATE-TEST-NAME'));
+    assert.deepEqual(errors,[]);
+    console.log('PASS mobile profile, title, lifetime board, consent, unavailable service, rated handoff, privacy and practice.');
+  } finally {await browser.close()}
+}
+main().catch(e=>{console.error(e,errors);process.exitCode=1});

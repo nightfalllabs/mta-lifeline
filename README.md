@@ -1,6 +1,6 @@
 # MTA: LifeLine
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.2/mta-lifeline-v0.9.2.html) · [v0.9.2](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.2)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.3/mta-lifeline-v0.9.3.html) · [v0.9.3](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.3)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -11,6 +11,14 @@ MTA stands for **Medical Training Aid**. My intent is to raise the average level
 Pick Green, Yellow, Red or Black. You get the same patient as everyone else playing that colour today. You have to assess them, use the kit and get them to the crew safely. Copy the link and see how your friends do.
 
 The website loads the daily standings on the front page. Your best posted score in each colour counts towards 400. Combined simulation time breaks ties. Each colour also has its own leaderboard. You have to finish the whole call to get on it. If two people are equally accurate, whoever finished in less simulation time places higher. You can practise as much as you want and decide whether to post your best run. The calls change at midnight UTC. There are currently three per colour.
+
+## LifeLine Rating
+
+You can now be hardstuck Silver in first aid. Pick **Play for rating** on a daily call. You get one rated attempt per colour each day. You can practise as much as you want before or after it. Your daily best and your rating are tracked separately.
+
+Everyone starts at 1,000 LLR. Open **Rating & titles** on the front page to see where you stand, equip a title or share your rating. [How the trial works](RELEASE-v0.9.3.md)
+
+![LifeLine rating badges from Iron Deficiency through LifeLine Elite](docs/images/lifeline-ranks.png)
 
 ## Daily First Aid on the Wall
 
@@ -30,11 +38,11 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.2/mta-lifeline-v0.9.2.html) and open it directly. That one file contains the whole app. You can play offline. The leaderboard, sending challenges and opening online references need a connection.
+You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.3/mta-lifeline-v0.9.3.html) and open it directly. That one file contains the whole app. You can play offline. The leaderboard, sending challenges and opening online references need a connection.
 
 Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
 
-The optional [leaderboard](leaderboard/README.md) gives you a name tied to this browser. Posting sends a random ID and the timing and order of your actions. The server checks the run and keeps your best scores for about 30 days. Your leaderboard identity and daily simulation scores are separate from exported saves.
+The optional [leaderboard](leaderboard/README.md) gives you a name tied to this browser. Posting sends a random ID and the timing and order of your actions. The server checks the run and keeps daily scores for about 30 days. Rated attempts submit automatically and rating history is kept indefinitely. Your leaderboard identity and daily simulation scores are separate from exported saves.
 
 LifeLine is for practice. A score tells you how you did against the rules of that case. The simulations simplify treatment and timing and haven’t had independent clinical validation. In a real emergency, call local emergency services and follow the dispatcher’s instructions.
 

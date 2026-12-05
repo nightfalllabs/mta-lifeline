@@ -31,24 +31,39 @@ The [D1 setup guide](https://developers.cloudflare.com/d1/get-started/), [rate l
 
 ## API
 
-All requests use the current UTC date and numeric tier 1–4. POST requests use JSON.
+Daily calls use the current UTC date and numeric tier 1–4. POST requests use JSON. Pages are zero-based.
 
 | Request | Input |
 | --- | --- |
 | GET /v1/board | Query parameters `date` and `tier` only |
 | POST /v1/read | `date`, `tier`, `player` |
 | POST /v1/board | `date`, `tier`, `player`, `trace` |
+| GET /v1/overall | Optional `page` for daily totals out of 400 |
+| GET /v1/ratings | Optional `page` for lifetime ratings |
+| POST /v1/start | `date`, `tier`, `player` |
+| POST /v1/finish | `date`, `tier`, `player`, `trace` |
+| POST /v1/profile | `player` and optionally `title` to equip an unlocked title, or an empty string to remove it |
 
 Generate the player identifier with 16 random bytes in the browser, encoded as 32 lowercase hexadecimal characters. Keep it out of URLs. A trace contains up to 256 pairs of simulated milliseconds and action code. The entire body must fit in 16 KiB. Never send chat, patient notes, names or profile exports.
 
-Successful replies include `date`, `tier`, `total`, the top ten `rows`, and a personal row in `mine` when requested and available. Each row includes rank, generated name, score, accuracy, completion and simulated time in milliseconds. Submissions also report `improved`. Only a better performance replaces a previous result. Higher score wins, then accuracy, then completion, then shorter simulated time. Exact ties share a rank. A stable ordering selects the displayed rows at the cutoff.
+Successful single-colour daily board replies include `date`, `tier`, `total`, the top ten `rows`, and a personal row in `mine` when requested and available. Each row includes rank, generated name, score, accuracy, completion and simulated time in milliseconds. Submissions also report `improved`. Only a better performance replaces a previous result. Higher score wins, then accuracy, then completion, then shorter simulated time. Exact ties share a rank. A stable ordering selects the displayed rows at the cutoff.
 
-Errors return an `error` message. A 409 means the board date changed, 422 indicates an ineligible run, 429 requests a pause and 503 means the service is unavailable. Keep local practice available during outages.
+Errors return an `error` message. A 409 indicates a missing start or changed board date, 422 indicates an ineligible run, 429 requests a pause and 503 means the service is unavailable. Keep local practice available during outages.
 
 ## Privacy and fair play
 
 Cloudflare processes request metadata, including the network address. The Worker uses a daily hash of that address for short-lived throttling. It does not write addresses, raw browser identifiers or action traces to D1. Worker observability is disabled in the template. Platform operational data and backups can have separate retention periods.
 
-D1 stores a hashed browser identifier, date, tier and verified scores. Public names come from a fixed word list and a short suffix derived from that hash. They can link performances across days. Clearing browser data can change a player’s identity. An hourly task removes up to 500 records older than the 30-day window per run, so deletion can lag during heavy use. Only the current board is served.
+D1 stores a hashed browser identifier, date, tier and verified scores. Public names come from a fixed word list and a short suffix derived from that hash. They can link performances across days. Clearing browser data can change a player’s identity. For daily best scores, an hourly task removes up to 500 records older than the 30-day window per run, so deletion can lag during heavy use. Only the current daily board is served. Rated play separately retains the hashed identifier, chosen title, rating and attempt history across days without automatic expiry. Attempt records include date, tier, starting rating, rating change, outcome, comeback flags and qualifying score and time. Public standings include the generated name, rating, equipped title, rank and attempt count. The private profile returns the latest 30 attempts.
 
 The public endpoint accepts the Nightfall Labs Pages origin and the opaque origin used by downloaded files. Other opaque documents can also send that origin. CORS cannot authenticate a player. Per-location rate limits are approximate and people on a shared network may share a limit. The verifier rejects inconsistent action sequences, but someone can still fabricate a valid sequence or create a new identifier. Treat this as informal competition. There are no verified identities or clinical credentials.
+
+## Rating trial
+
+Apply the additive schema before deploying the updated Worker. Reuse the existing database and the same schema command as the first deployment. Old daily posts remain eligible for the daily board and never change a rating.
+
+A rated start creates a profile at 1,000 if needed. One start per browser ID, UTC date and colour is allowed. The database books a loss immediately. Duplicate starts return `already: true` and must not launch another rated attempt. Abandoning or missing the UTC deadline leaves that loss in place. A finish before midnight settles the attempt once. Send an empty trace to concede. Duplicate finishes return the recorded outcome. A qualifying finish also competes for the daily best in the same transaction. Other daily posts and retries remain available.
+
+The game uses a fixed scenario difficulty of 800, 1,200, 1,600 or 2,000 from Green through Black. The initial loss is the rounded value of `32 / (1 + 10^((difficulty - rating) / 400))`, limited to 1–31 points and capped at the available rating. A qualifying finish credits `round(32 × score / 100)`. For example, a 1,000 player starting Green drops provisionally to 976. A perfect finish adds 32 for 1,008. Time only breaks daily ties. Lifetime ties share rank. The Elite badge requires at least 2,700 points and one of the first 100 places, using stable identifier order at a tie cutoff.
+
+Titles come from rated results. Two comeback titles additionally recognise a qualifying daily post after a settled loss on the same call. A player can practise beforehand, reset their identity or fabricate plausible events. This is an informal game rating.
