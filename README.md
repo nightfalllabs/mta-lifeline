@@ -2,52 +2,47 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.9/mta-lifeline-v0.9.9.html) · [v0.9.9](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.9) · [Changelog](CHANGELOG.md)
+**[Play LifeLine](https://nightfalllabs.github.io/mta-lifeline/)** · [Download v0.9.10](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.10/mta-lifeline-v0.9.10.html) · [Changelog](CHANGELOG.md)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
 MTA stands for **Medical Training Aid**. My intent is to raise the average level of medical literacy in the general public. I’d like someone with no medical background to get something useful out of it the very first time they open it.
 
-## Daily calls
+## Daily Emergency Scenario (DES)
 
-Pick Green, Yellow, Red or Black. You get the same patient as everyone else playing that colour today. You have to assess them, use the kit and get them to the crew safely. Copy the link and see how your friends do.
+<!-- Author space. What gave you the idea for DES and playing with friends? Leave the author's wording intact. -->
 
-Once help is on the way, hold the countdown to run the simulation at **12× speed**. Release it to slow down. If you’re ready to finish, choose **Hand off now**.
+--
 
-You get one shot per colour. Reading the brief is free. Confirming Start uses that attempt, even if you quit or reload. Today's calls need a connection and qualifying results post automatically. Each colour is worth up to 100 points. Combined simulation time breaks ties.
+<!-- End author space. -->
 
-The calls change at midnight UTC. You can replay previous days as often as you like under **Daily injury log**. [How daily seeds work](CHANGELOG.md#v094)
+Everyone gets the same four patients each day. Pick a colour, open your kit and see if you can get your patient to handoff. If you’ve never played before, [start with Green](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1).
 
-Everyone starts at **0 Elo**. Your daily score resets at midnight UTC and your Elo carries over. Open **My Elo** to see your history and worldwide standing.
-
-## Daily First Aid on the Wall
-
-I wanted something you could do with your friends on a lunch break. Everyone gets the same patient and has to make three decisions. Once you're done you can send the result to your group chat. Anyone who opens your link gets the same case and can see which decisions each of you got right once they finish.
-
-The case changes at midnight UTC. You can go back and practise without changing your original score.
-
-## If you want to spend a bit longer
-
-- **Quick Draw** gives you three scenarios with four choices each. Pick Beginner, Intermediate or Advanced. You can also work through all 82 cards and revisit the ones you missed.
-- **The Wall** still has the Everyday and Critical simulations.
-- **Guided Routes** has 20 lessons. You can jump straight to the one you’re interested in.
-- **MCI Triage** puts you in a mass casualty incident with several patients competing for your attention.
-- **Codex & Tools** lets you export your progress or share a custom fictional scenario with someone else.
+You get one shot per colour. Starting counts even if you quit or reload. Each call is worth 100 points. Your daily score resets at midnight UTC and your Elo carries over.
 
 ## One HTML file
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.9/mta-lifeline-v0.9.9.html) and open it directly. That one file contains the whole app. The Wall, cards and archived calls work offline. Today’s calls, standings and online references need a connection.
+Download the HTML file and open it in your browser. You can practise on the Wall, play past scenarios or do three quick cards offline. Today’s DES and the leaderboard need an internet connection.
 
-Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
+<details>
+<summary>Saving progress and sharing scores</summary>
 
-The [leaderboard](leaderboard/README.md) gives you a name tied to this browser. Posting sends a random ID and the timing and order of your actions. The server checks the run and keeps daily scores for about 30 days. Rated attempts submit automatically and rating history is kept indefinitely. Your leaderboard identity and daily simulation scores are separate from exported saves.
+Use **The Wall → Codex & Tools → Export Save** before switching devices or replacing your offline copy. Importing replaces your local progress.
 
-LifeLine is for practice. A score tells you how you did against the rules of that case. The simulations simplify treatment and timing and haven’t had independent clinical validation. In a real emergency, call local emergency services and follow the dispatcher’s instructions.
+Rated calls send a browser ID and your timed actions to the leaderboard. Qualifying scores post automatically under a generated name. Daily scores expire after about 30 days. Elo history is kept indefinitely. Your online identity and scores aren’t included in exported saves. [Scoring and privacy](dev/leaderboard/README.md)
 
-## Found something wrong?
+</details>
 
-[Open an issue](https://github.com/nightfalllabs/mta-lifeline/issues/new/choose). If something medical looks off, tell me which card, entry or scenario you were looking at and what you think needs changing. A reference helps. Please leave real patients’ details out of it.
+## Where I want to take LifeLine
 
-A [Nightfall Labs](https://github.com/nightfalllabs) project.
+<!-- Author space. What do you want people to get out of LifeLine as it grows? Leave the author's wording intact. -->
+
+--
+
+<!-- End author space. -->
+
+LifeLine is a training simulator. Its cases simplify real treatment and haven’t been independently clinically validated. In an emergency, call local emergency services and follow the dispatcher’s instructions.
+
+[Report a problem](https://github.com/nightfalllabs/mta-lifeline/issues/new/choose) · [Contributing](docs/CONTRIBUTING.md) · [Nightfall Labs](https://github.com/nightfalllabs)
