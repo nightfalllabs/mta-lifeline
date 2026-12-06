@@ -1,8 +1,16 @@
 # MTA LifeLine changelog
 
-[v0.9.10](#v0910) · [v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
+[v0.9.11](#v0911) · [v0.9.10](#v0910) · [v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
 
 Older entries describe how LifeLine worked at the time. See the [README](README.md) for the current rules.
+
+## v0.9.11
+
+6 December 2026 · [Release and download](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.11)
+
+- Discovered injuries stay marked on the patient. Tap a numbered marker to read the finding. Exposed wounds show the bleeding pattern and what you’ve applied. The display updates if bleeding resumes.
+- If a tourniquet or dressing misses a DES checklist requirement, the debrief identifies the site. The scoring rules are unchanged.
+- The global leaderboard is built into DES on the home page and the Wall. The chart shows everyone with a qualifying score today, including players outside the top ten. Each player counts once, using their combined score out of 400.
 
 ## v0.9.10
 
