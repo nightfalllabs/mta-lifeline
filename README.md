@@ -2,7 +2,7 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play LifeLine](https://nightfalllabs.github.io/mta-lifeline/)** · [Download v0.9.10](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.10/mta-lifeline-v0.9.10.html) · [Changelog](CHANGELOG.md)
+**[Play LifeLine](https://nightfalllabs.github.io/mta-lifeline/)** · [Download v0.9.11](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.11/mta-lifeline-v0.9.11.html) · [Changelog](CHANGELOG.md)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -31,7 +31,7 @@ Download the HTML file and open it in your browser. You can practise on the Wall
 
 Use **The Wall → Codex & Tools → Export Save** before switching devices or replacing your offline copy. Importing replaces your local progress.
 
-Rated calls send a browser ID and your timed actions to the leaderboard. Qualifying scores post automatically under a generated name. Daily scores expire after about 30 days. Elo history is kept indefinitely. Your online identity and scores aren’t included in exported saves. [Scoring and privacy](dev/leaderboard/README.md)
+The website uses your existing browser ID to mark your place on the daily chart. In the offline file, use Refresh to load the board. Rated calls send a browser ID and your timed actions to the leaderboard. Qualifying scores post automatically under a generated name. Daily scores expire after about 30 days. Elo history is kept indefinitely. Your online identity and scores aren’t included in exported saves. [Scoring and privacy](dev/leaderboard/README.md)
 
 </details>
 
