@@ -127,20 +127,21 @@ async function main(){
   await req('start',{...start,rating:2000},400);
   const [a,b]=await Promise.all([req('start',start),req('start',start)]);
   assert.notEqual(a.already,b.already);
-  assert.equal(a.mine.rating,976);assert.equal(a.mine.played,1);
-  assert.deepEqual(a.mine.today,[-24,null,null,null]);
+  assert.equal(a.mine.rating,0);assert.equal(a.mine.played,1);
+  assert.deepEqual(a.mine.today,[0,null,null,null]);
   await req('profile',{...who,title:'I Need Healing'},400);
   const win=await req('finish',finish);
   assert(win.eligible&&!win.already);assert.equal(win.delta,8);
-  assert.equal(win.mine.rating,1008);assert(win.mine.unlocked.includes('I Need Healing'));
+  assert.equal(win.mine.rating,8);assert.deepEqual(win.mine.unlocked,[]);
   assert.equal((await req('read',start)).mine.score,100);
   const replay=await req('finish',{...start,trace:[]});
-  assert(replay.already&&replay.eligible);assert.equal(replay.mine.rating,1008);
-  const title='I Need Healing';
-  assert.equal((await req('profile',{...who,title})).mine.title,title);
+  assert(replay.already&&replay.eligible);assert.equal(replay.mine.rating,8);
   const overall=(await req('overall')).rows.find(r=>r.name===win.mine.name);
-  assert.equal(overall.title,title);assert.equal(overall.rating,1008);
-  assert.equal((await req('profile',{...who,title:''})).mine.title,'');
+  assert.equal(overall.rating,8);
+  for(const record of [overall,win.mine]){
+    assert(!Object.hasOwn(record,'title'));assert(!Object.hasOwn(record,'elite'));
+  }
+  await req('profile',{...who,title:''},400);
   const loss=board(92);await req('start',loss);
   assert(!(await req('finish',{...loss,trace:[]})).eligible);
   assert(!(await req('finish',{...loss,trace})).eligible);
@@ -149,17 +150,17 @@ async function main(){
   assert((await req('start',loss)).already);
   assert((await req('start',start)).already);
   const unchanged=(await req('profile',{player:loss.player})).mine;
-  assert(!unchanged.unlocked.includes('Git Gud'));assert.equal(unchanged.rating,976);
+  assert.equal(unchanged.rating,0);assert.equal(unchanged.history[0].delta,0);
   const standings=await req('ratings');
   assert.equal(standings.total,2);assert.equal(standings.rows[0].rank,1);
   assert.equal(standings.rows[0].name,win.mine.name);
   assert(!JSON.stringify(standings).includes('"player"'));
   for(let i=0;i<101;i++)sql.prepare('INSERT INTO ratings(player,rating) VALUES(?,2700)').run('a'.repeat(60)+i.toString(16).padStart(4,'0'));
-  assert((await req('ratings?page=9')).rows.every(r=>r.elite&&r.rank===1));
-  assert(!(await req('ratings?page=10')).rows[0].elite);
+  assert((await req('ratings?page=9')).rows.every(r=>r.rank===1&&r.rating===2700));
+  assert.deepEqual(Object.keys((await req('ratings?page=10')).rows[0]).sort(),['name','played','rank','rating']);
   sql.close();connect();
-  assert.equal((await req('profile',who)).mine.rating,1008);
-  console.log('PASS rated starts, losses, duplicate settlement, one-shot posting, comeback, titles, Elite cutoff and persistence.');
+  assert.equal((await req('profile',who)).mine.rating,8);
+  console.log('PASS rated starts, losses, duplicate settlement, one-shot posting, numeric standings and persistence.');
   clock='2026-12-06';
   await service.scheduled({scheduledTime:Date.parse(clock+'T00:00:00Z')},env);
   const count=()=>sql.prepare('SELECT COUNT(*) n FROM daily_seeds').get().n;
@@ -182,25 +183,33 @@ async function main(){
   assert.equal((await req('finish',{...call,seed,trace:[]})).already,false);
   assert((await req('finish',{...call,seed,trace:[[0,'safe']]})).already);
   await req('board',{...call,seed,trace},405);
-  // Exercise comeback achievements and legacy preservation without constructing
-  // specific treatment traces for every generated Black case.
-  service=await worker(read('rules.js')+'\nverifyRanked=(_d,_t,trace)=>trace.length?{eligible:true,score:100,timeMs:90000}:{eligible:false};');
-  const next={...loss,date:clock,seed};
-  assert.equal((await req('start',next)).already,false);
-  const recovered=await req('finish',{...next,trace});
-  assert(recovered.mine.unlocked.includes('Git Gud'));
-  assert(!recovered.mine.unlocked.includes('The Chosen Undead'));
-  const black={...next,tier:4,seed:fresh.cases[3].seed};
-  await req('start',black);
-  const failed=await req('finish',{...black,trace:[]});
-  assert(!failed.mine.unlocked.includes('The Chosen Undead'));
-  const later='2026-12-07';clock=later;
-  const nextBlack={...black,date:clock,seed:(await req('seeds')).cases[3].seed};
-  await req('start',nextBlack);
-  assert((await req('finish',{...nextBlack,trace})).mine.unlocked.includes('The Chosen Undead'));
-  clock='2026-12-06';
-  sql.prepare('UPDATE attempts SET comeback=2 WHERE player=?').run(digest(91));
-  assert((await req('profile',who)).mine.unlocked.includes('Git Gud'));
+  // Synthetic results isolate Elo arithmetic from case-specific actions.
+  service=await worker(read('rules.js')+'\nverifyRanked=(_d,_t,trace)=>trace.length?{eligible:true,score:Number(trace[0][1]),timeMs:90000}:{eligible:false};');
+  const slot=(i,t)=>({player:player(i),tier:t,date:clock,seed:fresh.cases[t-1].seed});
+  const settle=(s,score)=>req('finish',{...s,trace:[[0,String(score)]]});
+  // Concurrent slots must each use their own starting rating. At zero,
+  // perfect Green earns 8 and perfect Yellow earns 24, even in reverse order.
+  const g=slot(401,1),y=slot(401,2);
+  await req('start',g);await req('start',y);
+  assert.equal((await settle(y,100)).mine.rating,24);
+  assert.equal((await settle(g,100)).mine.rating,32);
+  assert.equal((await settle(g,100)).mine.rating,32);
+  // A low rating cannot go negative, and finishing a loss cannot collect
+  // points earned by an overlapping attempt.
+  const green=slot(91,1),black=slot(91,4);
+  const held=await req('start',green);assert.equal(held.delta,-8);assert.equal(held.mine.rating,0);
+  await req('start',black);assert.equal((await settle(black,100)).mine.rating,31);
+  const low=await settle(green,25);assert.equal(low.delta,-8);assert.equal(low.mine.rating,31);
+  // Once above the floor, a weaker finish can deduct points.
+  const a2=slot(402,4),b2=slot(402,1);
+  await req('start',a2);await settle(a2,100);
+  const before=await req('start',b2);assert(before.delta<0);
+  const after=await settle(b2,50);
+  assert.equal(after.delta,before.delta+16);assert(after.delta<0);
+  assert.equal(after.mine.rating,31+after.delta);
+  // Retain the scheduled archive coverage from before the title retirement.
+  await service.scheduled({scheduledTime:Date.parse('2026-12-07T00:00:00Z')},env);
+  console.log('PASS zero floor, overlapping reservations, partial credit and losses.');
   service=await worker(read('rules.js')+`
     const original=rankedSpec;
     rankedSpec=(d,t)=>({...original(d,t),title:'Changed after publication'});

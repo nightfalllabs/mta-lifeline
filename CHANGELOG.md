@@ -1,8 +1,16 @@
 # MTA LifeLine changelog
 
-[v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
+[v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
 
 Older entries describe how LifeLine worked at the time. See the [README](README.md) for the current rules.
+
+## v0.9.7
+
+5 December 2026 · [Release and download](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.7)
+
+Everyone starts at **0 Elo**. Removed rank badges, divisions and player titles. Your rating is now a single number on your profile, results, shared cards and the worldwide leaderboard.
+
+Open **My Elo** to see how each call changed your rating. A perfect first Green call earns 8 Elo. Your rating can’t drop below zero. The one-shot daily rules and separate score out of 400 are unchanged.
 
 ## v0.9.6
 

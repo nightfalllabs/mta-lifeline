@@ -2,7 +2,7 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) · [v0.9.6](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.6) · [Changelog](CHANGELOG.md)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.7/mta-lifeline-v0.9.7.html) · [v0.9.7](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.7) · [Changelog](CHANGELOG.md)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -16,13 +16,7 @@ You get one shot per colour. Reading the brief is free. Confirming Start uses th
 
 The calls change at midnight UTC. You can replay previous days as often as you like under **Daily injury log**. [How daily seeds work](CHANGELOG.md#v094)
 
-## LifeLine Rating
-
-You can now be hardstuck Silver in first aid. Your daily score resets at midnight UTC and your LifeLine Rating carries over.
-
-Everyone starts at 1,000 LLR. Open **Rating & titles** on the front page to see where you stand, equip a title or share your rating. [One-shot rules](CHANGELOG.md#v095)
-
-![LifeLine rating badges from Iron Deficiency through LifeLine Elite](docs/images/lifeline-ranks.png)
+Everyone starts at **0 Elo**. Your daily score resets at midnight UTC and your Elo carries over. Open **My Elo** to see your history and worldwide standing.
 
 ## Daily First Aid on the Wall
 
@@ -42,7 +36,7 @@ The case changes at midnight UTC. You can go back and practise without changing 
 
 I deliberately kept LifeLine small and able to be run on anything.
 
-You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) and open it directly. That one file contains the whole app. The Wall, cards and archived calls work offline. Today’s calls, standings and online references need a connection.
+You can [use it in your browser](https://nightfalllabs.github.io/mta-lifeline/) or [download the HTML file](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.7/mta-lifeline-v0.9.7.html) and open it directly. That one file contains the whole app. The Wall, cards and archived calls work offline. Today’s calls, standings and online references need a connection.
 
 Progress stays in your browser when local storage is available. Before switching devices, clearing browser data or replacing an offline copy, go to **The Wall → Codex & Tools → Export Save**. Keep the JSON file somewhere safe. Importing a save replaces the current profile.
 

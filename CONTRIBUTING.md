@@ -47,4 +47,4 @@ Keep past daily cases reproducible. A shared link identifies a UTC date, and sav
 
 Add each release to the top of [CHANGELOG.md](CHANGELOG.md) and update its version links. Include the date, a short summary and a link to the GitHub release. Keep longer notes under the same entry. Do not create separate release notes files.
 
-Increment the patch number for every published update, including small refinements. The release after v0.9.6 is v0.9.7. Keep published tags and downloads intact.
+Increment the patch number for every published update, including small refinements. The release after v0.9.7 is v0.9.8. Keep published tags and downloads intact.

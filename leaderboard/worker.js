@@ -115,8 +115,7 @@ async function apiFetch(request,env) {
       if(!get||!/^\d{1,7}$/.test(raw))return fail(400,'Use GET and a page number.');
       const date=apiToday(),page=Number(raw);
       if(action==='ratings'){
-        const {results}=await env.DB.prepare(`SELECT *,RANK() OVER (ORDER BY rating DESC) place,
-          ROW_NUMBER() OVER (ORDER BY rating DESC,player) position,COUNT(*) OVER () total
+        const {results}=await env.DB.prepare(`SELECT player,rating,played,RANK() OVER (ORDER BY rating DESC) place,COUNT(*) OVER () total
           FROM ratings ORDER BY rating DESC,player LIMIT 10 OFFSET ?`).bind(page*10).all();
         return reply(200,{date,page,mine:null,total:results[0]?.total||0,rows:results.map(publicRating)});
       }
@@ -125,14 +124,12 @@ async function apiFetch(request,env) {
         MAX(CASE WHEN tier=1 THEN score END) green,MAX(CASE WHEN tier=2 THEN score END) yellow,
         MAX(CASE WHEN tier=3 THEN score END) red,MAX(CASE WHEN tier=4 THEN score END) black
         FROM runs WHERE day=? GROUP BY player)
-        SELECT totals.*,r.rating,r.title,
-        CASE WHEN r.rating>=2700 THEN (SELECT COUNT(*) FROM ratings p WHERE p.rating>r.rating OR
-          (p.rating=r.rating AND p.player<r.player))<100 ELSE 0 END elite,
+        SELECT totals.*,r.rating,
         RANK() OVER (ORDER BY points DESC,elapsed) place,COUNT(*) OVER () total
         FROM totals LEFT JOIN ratings r ON totals.player=r.player
         ORDER BY points DESC,elapsed,totals.player LIMIT 10 OFFSET ?`).bind(date,page*10).all();
       return reply(200,{date,page,total:results[0]?.total||0,rows:results.map(r=>({
-        rank:r.place,name:apiAlias(r.player),score:r.points,timeMs:r.elapsed,rating:r.rating,title:r.title||'',elite:!!r.elite,
+        rank:r.place,name:apiAlias(r.player),score:r.points,timeMs:r.elapsed,rating:r.rating,
         grades:[r.green,r.yellow,r.red,r.black]}))});
     }
     let data;
@@ -148,7 +145,7 @@ async function apiFetch(request,env) {
       if(Number(request.headers.get('Content-Length'))>apiMaxBytes)return fail(413,'Submission too large.');
       try{data=await apiReadJSON(request)}catch{return fail(400,'Invalid JSON.')}
       if(data===undefined)return fail(413,'Submission too large.');
-      const fields=action==='profile'?(Object.hasOwn(data||{},'title')?['player','title']:['player']):write?['date','tier','player','trace']:['date','tier','player'];
+      const fields=action==='profile'?['player']:write?['date','tier','player','trace']:['date','tier','player'];
       if((write||action==='start')&&Object.hasOwn(data||{},'seed'))fields.push('seed');
       if(!data||typeof data!=='object'||Object.keys(data).length!==fields.length||fields.some(k=>!Object.hasOwn(data,k)))
         return fail(400,'Unexpected submission fields.');
@@ -195,42 +192,16 @@ export default {
 // Integer thresholds are generated here so D1 needs no optional SQLite math
 // extensions. The INSERT reads the current rating inside the write transaction.
 // Stake = clamp(round(32 / (1 + 10^((difficulty-rating)/400))), 1, 31).
-function stakeSQL(tier){
-  const difficulty=[800,1200,1600,2000][tier-1],clauses=[];
+function stakeSQL(tier,column){
+  const difficulty=[-200,200,600,1000][tier-1],clauses=[];
   for(let n=1;n<31;n++){
     const threshold=Math.ceil(difficulty+400*Math.log10((n+.5)/(32-n-.5)));
-    clauses.push('WHEN rating<'+threshold+' THEN '+n);
+    clauses.push('WHEN '+column+'<'+threshold+' THEN '+n);
   }
   return '(CASE '+clauses.join(' ')+' ELSE 31 END)';
 }
 function publicRating(r){
-  return {name:apiAlias(r.player),rating:r.rating,rank:r.place,elite:r.rating>=2700&&r.position<=100,title:r.title,played:r.played};
-}
-function earned(rows,date){
-  let wins=0,perfect=0,streak=0,longest=0,black=false,perfectRetry=false;
-  // Rows are newest first. Only count a loss once settled or its UTC day closed.
-  // Historical comeback flags preserve titles earned before one-shot calls.
-  let laterPerfect=false,laterBlack=false;
-  const silver=new Set();
-  for(const r of rows){
-    if(r.initial>=900&&r.initial<1200)silver.add(r.day);
-    if(r.score===null)streak=0;
-    else{wins++;longest=Math.max(longest,++streak);if(r.score===100)perfect++}
-    if(r.score===null&&(r.settled||r.day<date)){
-      if(laterPerfect)perfectRetry=true;
-      if(laterBlack&&r.tier===4)black=true;
-    }
-    if(r.score===100)laterPerfect=true;
-    if(r.score!==null&&r.tier===4)laterBlack=true;
-    if(r.comeback&&r.tier===4)black=true;
-    if(r.comeback===2)perfectRetry=true;
-  }
-  return [
-    wins>=1&&'I Need Healing',wins>=25&&'Praise the Pulse',longest>=10&&'Heroes Never Die',
-    perfect>=50&&'The Good Doctor',wins>=100&&'Medic Gaming',wins>=500&&'Touch Grass',
-    wins>=1000&&'The Medical Industrial Complex',perfectRetry&&'Git Gud',
-    black&&'The Chosen Undead',silver.size>=30&&'Hardstuck Silver'
-  ].filter(Boolean);
+  return {name:apiAlias(r.player),rating:r.rating,rank:r.place,played:r.played};
 }
 async function ratingAction(db,action,player,data,verified,reply,fail){
   const date=data.date||apiToday(),q=(sql,...args)=>db.prepare(sql).bind(...args),writes=[];
@@ -239,34 +210,31 @@ async function ratingAction(db,action,player,data,verified,reply,fail){
     // A legacy practice post also spends this slot. Test inside the same D1
     // transaction so a denied start cannot create a profile or deduct points.
     const vacant=' NOT EXISTS(SELECT 1 FROM runs WHERE player=? AND day=? AND tier=?)';
-    writes.push(q('INSERT OR IGNORE INTO ratings(player) SELECT ? WHERE'+vacant,player,...keys));
+    writes.push(q('INSERT OR IGNORE INTO ratings(player,rating) SELECT ?,0 WHERE'+vacant,player,...keys));
     writes.push(q('INSERT OR IGNORE INTO attempts(player,day,tier,initial,delta) '+
-      'SELECT player,?,?,rating,-MIN(rating,'+stakeSQL(data.tier)+') FROM ratings WHERE player=? AND'+vacant,date,data.tier,player,...keys));
+      'SELECT player,?,?,rating,-MIN(rating,'+stakeSQL(data.tier,'rating')+') FROM ratings WHERE player=? AND'+vacant,date,data.tier,player,...keys));
   }else if(action==='finish'){
     const score=verified?.eligible?verified.score:null;
-    writes.push(q('UPDATE attempts SET settled=1,score=?,time_ms=?,delta=delta+? WHERE player=? AND day=? AND tier=? AND settled=0',
+    // At zero the booked loss may be smaller than the expected stake. Use
+    // the full stake to score the attempt, then floor the net change at the
+    // amount already booked. Other open attempts cannot change this stake.
+    writes.push(q('UPDATE attempts SET settled=1,score=?,time_ms=?,delta=MAX(delta,?-'+stakeSQL(data.tier,'initial')+') WHERE player=? AND day=? AND tier=? AND settled=0',
       score,score===null?null:verified.timeMs,Math.round(32*(score||0)/100),...keys));
   }
   const results=await db.batch([...writes,
-    q(`SELECT p.*,1+(SELECT COUNT(*) FROM ratings WHERE rating>p.rating) place,
-      1+(SELECT COUNT(*) FROM ratings WHERE rating>p.rating OR (rating=p.rating AND player<p.player)) position
+    q(`SELECT p.player,p.rating,p.played,1+(SELECT COUNT(*) FROM ratings WHERE rating>p.rating) place
       FROM ratings p WHERE player=?`,player),
-    q('SELECT day,tier,initial,delta,settled,score,comeback FROM attempts WHERE player=? ORDER BY id DESC',player)
+    q('SELECT day,tier,delta,settled,score FROM attempts WHERE player=? ORDER BY id DESC LIMIT 30',player)
   ]);
   const row=results[writes.length].results[0],history=results[writes.length+1].results;
   if(action==='start'&&!history.some(r=>r.day===date&&r.tier===data.tier))
     return fail(409,'You already posted this colour today. Choose another colour or return after midnight UTC.');
-  if(!row)return action==='profile'&&!data.title?reply(200,{date,mine:null}):fail(409,'Start a rated call first.');
-  const unlocked=earned(history,date);
-  if(action==='profile'&&Object.hasOwn(data,'title')){
-    if(data.title!==''&&!unlocked.includes(data.title))return fail(400,'This title is locked.');
-    await q('UPDATE ratings SET title=? WHERE player=?',data.title,player).run();
-    row.title=data.title;
-  }
+  if(!row)return action==='profile'?reply(200,{date,mine:null}):fail(409,'Start a rated call first.');
   const today=[null,null,null,null];
   for(const r of history)if(r.day===date)today[r.tier-1]=r.delta;
-  const mine={...publicRating(row),unlocked,today,
-    history:history.slice(0,30).map(r=>({date:r.day,tier:r.tier,delta:r.delta,settled:!!r.settled,eligible:r.score!==null}))};
+  // Older downloads call mine.unlocked.slice() immediately after a start.
+  const mine={...publicRating(row),unlocked:[],today,
+    history:history.map(r=>({date:r.day,tier:r.tier,delta:r.delta,settled:!!r.settled,eligible:r.score!==null}))};
   if(action==='profile')return reply(200,{date,mine});
   const attempt=history.find(r=>r.day===date&&r.tier===data.tier);
   if(!attempt)return fail(409,'No rated start was recorded for this call.');
