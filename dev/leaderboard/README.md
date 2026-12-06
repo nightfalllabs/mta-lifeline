@@ -39,12 +39,15 @@ Daily calls use the current UTC date and numeric tier 1–4. POST requests use J
 | GET /v1/board | Query parameters `date` and `tier` only |
 | POST /v1/read | `date`, `tier`, `player` |
 | GET /v1/overall | Optional `page` for daily totals out of 400 |
+| POST /v1/overall | `player`, `page` for the same board with your personal position |
 | GET /v1/ratings | Optional `page` for lifetime ratings |
 | POST /v1/start | `date`, `tier`, `seed`, `player` |
 | POST /v1/finish | `date`, `tier`, `seed`, `player`, `trace` |
 | POST /v1/profile | `player` |
 
 Generate the player identifier with 16 random bytes in the browser, encoded as 32 lowercase hexadecimal characters. Keep it out of URLs. A trace contains up to 256 pairs of simulated milliseconds and action code. The entire body must fit in 16 KiB. Never send chat, patient notes, names or profile exports.
+
+Both overall requests return ten or fewer rows per page. The `histogram` covers every page. Its 401 entries count players at each combined score from 0 through 400. Each player with a qualifying score counts once. Shorter combined simulation time breaks ties. Exact ties share a rank. The read-only POST also returns the caller's row in `mine`, including the page where it appears. GET and players without a qualifying score receive `mine: null`.
 
 Successful single-colour daily board replies include `date`, `tier`, `total`, the top ten `rows`, and a personal row in `mine` when requested and available. Each row includes rank, generated name, score, accuracy, completion and simulated time in milliseconds. Only the first settled daily attempt can publish a score. The retired POST /v1/board endpoint returns 405, including for older clients. Higher score wins, then accuracy, then completion, then shorter simulated time. Exact ties share a rank. A stable ordering selects the displayed rows at the cutoff.
 

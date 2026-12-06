@@ -18,6 +18,40 @@ function apiSame(a,b) {
   return a.score===b.score && a.accuracy===b.accuracy && a.completion===b.completion && a.time_ms===b.time_ms;
 }
 
+// One snapshot for the entire distribution, visible page and optional personal
+// marker. Only the page and personal row need a rating lookup. The histogram
+// returns at most 401 counts, regardless of how many people played.
+async function apiOverall(db,date,page,player){
+  const skip=page*10;
+  const {results}=await db.prepare(`WITH totals AS (
+    SELECT player,SUM(score) points,SUM(time_ms) elapsed,
+      MAX(CASE WHEN tier=1 THEN score END) green,MAX(CASE WHEN tier=2 THEN score END) yellow,
+      MAX(CASE WHEN tier=3 THEN score END) red,MAX(CASE WHEN tier=4 THEN score END) black
+    FROM runs WHERE day=? GROUP BY player
+  ), ranked AS (
+    SELECT totals.*,RANK() OVER (ORDER BY points DESC,elapsed) place,
+      ROW_NUMBER() OVER (ORDER BY points DESC,elapsed,player) pos
+    FROM totals
+  )
+  SELECT p.player,p.points,p.elapsed,p.green,p.yellow,p.red,p.black,p.place,p.pos,r.rating,NULL n
+    FROM ranked p LEFT JOIN ratings r ON p.player=r.player
+    WHERE p.pos BETWEEN ? AND ? OR p.player=?
+  UNION ALL
+  SELECT NULL,points,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,COUNT(*)
+    FROM totals GROUP BY points
+  ORDER BY pos`).bind(date,skip+1,skip+10,player).all();
+  const histogram=Array(401).fill(0),rows=[];
+  let mine=null,total=0;
+  for(const r of results){
+    if(r.n!=null){histogram[r.points]=r.n;total+=r.n;continue}
+    const row={rank:r.place,name:apiAlias(r.player),score:r.points,timeMs:r.elapsed,rating:r.rating,
+      grades:[r.green,r.yellow,r.red,r.black]};
+    if(r.player===player)mine={...row,page:Math.floor((r.pos-1)/10)};
+    if(r.pos>skip&&r.pos<=skip+10)rows.push(row);
+  }
+  return {date,page,total,rows,histogram,mine};
+}
+
 // Only a settled attempt can publish. Board requests are read-only.
 async function apiBoard(db,date,tier,player) {
   const args=[date,tier], statements=[];
@@ -87,16 +121,16 @@ async function apiFetch(request,env) {
   const board=url.pathname==='/v1/board', read=url.pathname==='/v1/read'||overall;
   const action=/^\/v1\/(start|finish|profile|ratings)$/.exec(url.pathname)?.[1];
   if(!board&&!read&&!action&&!seeds)return fail(404,'Unknown endpoint.');
-  const getOnly=board||overall||seeds||action==='ratings';
+  const getOnly=board||seeds||action==='ratings';
   if(request.method==='OPTIONS'){
-    headers.set('Access-Control-Allow-Methods',getOnly?'GET, OPTIONS':'POST, OPTIONS');
+    headers.set('Access-Control-Allow-Methods',overall?'GET, POST, OPTIONS':getOnly?'GET, OPTIONS':'POST, OPTIONS');
     headers.set('Access-Control-Allow-Headers','Content-Type');
     headers.set('Access-Control-Max-Age','600');
     return new Response(null,{status:204,headers});
   }
   const get=request.method==='GET',write=action==='finish';
   if(board&&!get)return fail(405,'Daily calls allow one attempt. Update LifeLine to play the next call.');
-  if(get?!getOnly:request.method!=='POST'||getOnly)return fail(405,'Method not allowed.');
+  if(get?!(getOnly||overall):request.method!=='POST'||getOnly)return fail(405,'Method not allowed.');
   try {
     // Per-edge throttling only. Never log the request or persist the source IP in our database.
     const ip=request.headers.get('CF-Connecting-IP')||'local';
@@ -112,27 +146,15 @@ async function apiFetch(request,env) {
       const cases=await dailyCases(env.DB,date,date===today);
       return cases.length===4?reply(200,{date,cases}):fail(404,'No calls logged for that day.');
     }
-    if(overall||action==='ratings'){
+    if(get&&(overall||action==='ratings')){
       const raw=url.searchParams.get('page')||'0';
-      if(!get||!/^\d{1,7}$/.test(raw))return fail(400,'Use GET and a page number.');
+      if(!/^\d{1,7}$/.test(raw)||[...url.searchParams].length!==Number(url.searchParams.has('page')))
+        return fail(400,'Use a page number only.');
       const date=apiToday(),page=Number(raw);
-      if(action==='ratings'){
-        const {results}=await env.DB.prepare(`SELECT player,rating,played,RANK() OVER (ORDER BY rating DESC) place,COUNT(*) OVER () total
-          FROM ratings ORDER BY rating DESC,player LIMIT 10 OFFSET ?`).bind(page*10).all();
-        return reply(200,{date,page,mine:null,total:results[0]?.total||0,rows:results.map(publicRating)});
-      }
-      const {results}=await env.DB.prepare(`WITH totals AS (
-        SELECT player,SUM(score) points,SUM(time_ms) elapsed,
-        MAX(CASE WHEN tier=1 THEN score END) green,MAX(CASE WHEN tier=2 THEN score END) yellow,
-        MAX(CASE WHEN tier=3 THEN score END) red,MAX(CASE WHEN tier=4 THEN score END) black
-        FROM runs WHERE day=? GROUP BY player)
-        SELECT totals.*,r.rating,
-        RANK() OVER (ORDER BY points DESC,elapsed) place,COUNT(*) OVER () total
-        FROM totals LEFT JOIN ratings r ON totals.player=r.player
-        ORDER BY points DESC,elapsed,totals.player LIMIT 10 OFFSET ?`).bind(date,page*10).all();
-      return reply(200,{date,page,total:results[0]?.total||0,rows:results.map(r=>({
-        rank:r.place,name:apiAlias(r.player),score:r.points,timeMs:r.elapsed,rating:r.rating,
-        grades:[r.green,r.yellow,r.red,r.black]}))});
+      if(overall)return reply(200,await apiOverall(env.DB,date,page,null));
+      const {results}=await env.DB.prepare(`SELECT player,rating,played,RANK() OVER (ORDER BY rating DESC) place,COUNT(*) OVER () total
+        FROM ratings ORDER BY rating DESC,player LIMIT 10 OFFSET ?`).bind(page*10).all();
+      return reply(200,{date,page,mine:null,total:results[0]?.total||0,rows:results.map(publicRating)});
     }
     let data;
     if(get){
@@ -147,13 +169,17 @@ async function apiFetch(request,env) {
       if(Number(request.headers.get('Content-Length'))>apiMaxBytes)return fail(413,'Submission too large.');
       try{data=await apiReadJSON(request)}catch{return fail(400,'Invalid JSON.')}
       if(data===undefined)return fail(413,'Submission too large.');
-      const fields=action==='profile'?['player']:write?['date','tier','player','trace']:['date','tier','player'];
+      const fields=overall?['player','page']:action==='profile'?['player']:write?['date','tier','player','trace']:['date','tier','player'];
       if((write||action==='start')&&Object.hasOwn(data||{},'seed'))fields.push('seed');
       if(!data||typeof data!=='object'||Object.keys(data).length!==fields.length||fields.some(k=>!Object.hasOwn(data,k)))
         return fail(400,'Unexpected submission fields.');
       if(typeof data.player!=='string'||!(/^[0-9a-f]{32}$/).test(data.player))return fail(400,'Invalid player identifier.');
     }
     const player=get?null:await apiDigest('mtall/v1/'+data.player);
+    if(overall){
+      if(!Number.isInteger(data.page)||data.page<0||data.page>9999999)return fail(400,'Use a page number.');
+      return reply(200,await apiOverall(env.DB,apiToday(),data.page,player));
+    }
     if(action==='profile')return await ratingAction(env.DB,action,player,data,null,reply,fail);
     const {date,tier}=data;
     if(date!==apiToday())return fail(409,'The board has changed. Open today’s challenge and try again.');

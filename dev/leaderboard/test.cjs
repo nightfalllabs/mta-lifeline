@@ -62,6 +62,16 @@ async function main(){
   await req('seeds',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
   await req('start',{...board(333),seed:'wrong'},409);
   const list='board?date='+today+'&tier=1';
+  const empty=await req('overall');
+  assert.deepEqual(empty,{date:today,page:0,total:0,rows:[],mine:null,histogram:Array(401).fill(0)});
+  const preflight=await service.fetch(new Request(api+'overall',{method:'OPTIONS',headers:{Origin:'null'}}),env);
+  assert.equal(preflight.status,204);
+  assert.match(preflight.headers.get('access-control-allow-methods'),/POST/);
+  await req('overall?player='+player(1),undefined,400);
+  await req('overall?page=0',{player:player(1),page:0},400);
+  await req('overall',{player:'invalid',page:0},400);
+  for(const page of [-1,0.5,'0',10000000])await req('overall',{player:player(1),page},400);
+  await req('overall',{player:player(1),page:0},429,{env:{...env,READ_LIMIT:{limit:()=>({success:false})}}});
   assert.deepEqual(await req(list),{date:today,tier:1,total:0,rows:[],mine:null});
   await req('finish',undefined,204,{method:'OPTIONS',headers:{Origin:'null'}});
   await req(list,undefined,403,{headers:{Origin:'https://example.net'}});
@@ -111,6 +121,34 @@ async function main(){
   assert.equal(combined.score,combined.grades[0]+10);
   assert.deepEqual(combined.grades.slice(1),[10,null,null]);
   assert(!JSON.stringify(all).includes('"player"'));
+  const bins=Array(401).fill(0);bins[80]=4;bins[90]=16;
+  for(const page of pages){
+    assert.deepEqual(page.histogram,bins);
+    assert.equal(page.mine,null);
+  }
+  const personal=await req('overall',{player:player(1),page:0});
+  assert.deepEqual(personal.mine,{...combined,page:1});
+  assert.deepEqual(personal.rows,pages[0].rows);
+  assert.deepEqual(personal.histogram,bins);
+  assert(!JSON.stringify(personal).includes(digest(1)));
+  assert(!JSON.stringify(personal).includes(player(1)));
+  const outside=await req('overall',{player:player(65535),page:55});
+  assert.deepEqual(outside,{...pages[0],page:55,rows:[]});
+  // Tied ranks can span pages. Each player's jump link must land on their row.
+  sql.exec('SAVEPOINT distribution');
+  for(let i=100;i<112;i++)legacy(i,99,99,100,1000);
+  for(let t=1;t<=4;t++)legacy(120,100,100,100,1000,t);
+  legacy(121,0,0,0,1000);
+  const lastTie=Array.from({length:12},(_,i)=>100+i).sort((a,b)=>digest(a).localeCompare(digest(b))).pop();
+  const tied=await req('overall',{player:player(lastTie),page:1});
+  assert.equal(tied.mine.rank,2);assert.equal(tied.mine.page,1);
+  assert(tied.rows.some(row=>row.name===tied.mine.name));
+  assert.equal(tied.histogram[0],1);assert.equal(tied.histogram[400],1);
+  assert.equal(tied.histogram[99],12);assert.equal(tied.histogram.reduce((a,b)=>a+b,0),34);
+  clock='2026-12-06';
+  assert.deepEqual(await req('overall',{player:player(lastTie),page:0}),{...empty,date:clock});
+  clock=today;sql.exec('ROLLBACK TO distribution; RELEASE distribution');
+  console.log('PASS full daily histogram, private marker, ties across pages, score endpoints and UTC rollover.');
   sql.close();connect();
   assert.deepEqual(await req('read',board(5)),own);
   assert(!sql.prepare('SELECT player FROM runs').all().some(r=>r.player===player(1)));
