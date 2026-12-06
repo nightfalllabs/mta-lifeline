@@ -1,8 +1,18 @@
 # MTA LifeLine changelog
 
-[v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
+[v0.9.10](#v0910) · [v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
 
 Older entries describe how LifeLine worked at the time. See the [README](README.md) for the current rules.
+
+## v0.9.10
+
+6 December 2026 · [Release and download](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.10)
+
+- **Daily Emergency Scenario (DES)** is now the only daily mode. You still get one shot at each of the four colours. Your Elo, scores and daily attempts carry over.
+- Removed the Daily First Aid quiz and the separate Daily Everyday and Daily Critical simulations. Old quiz links open the home page without using an attempt. Existing save history is preserved.
+- The DES panel now spans the width of the Wall and lines up with the other sections.
+- You can start an unranked Green patient from the home page or practise any colour on the Wall.
+- Grouped tests and leaderboard code under `dev/`. The old double-extension bookmark still opens LifeLine.
 
 ## v0.9.9
 
@@ -141,7 +151,7 @@ Rated play needs an internet connection. Starting a rated call opts you into aut
 
 The original daily board still takes your best posted run in each colour. It resets at midnight UTC. Your rating carries over. Earlier runs don't change it.
 
-This is friendly competition. The simulator can't verify who played or assess your real-world medical qualifications. [Scoring and privacy details](https://github.com/nightfalllabs/mta-lifeline/blob/main/leaderboard/README.md)
+This is friendly competition. The simulator can't verify who played or assess your real-world medical qualifications. [Scoring and privacy details](https://github.com/nightfalllabs/mta-lifeline/blob/main/dev/leaderboard/README.md)
 
 Download the attached HTML file to keep practising offline.
 
@@ -166,7 +176,7 @@ There are 12 calls to start with, three per colour. They rotate at midnight UTC.
 
 Each colour has a separate top ten. Finish every required step and hand off safely to qualify. Accuracy comes first. Simulated time breaks a tie. If both match, you share the rank. The debrief shows missed steps and deductions.
 
-Posting is optional. LifeLine checks the timing and order of the submitted actions and keeps your best qualifying run for that day and colour. You get a generated name tied to your browser. Your own place shows even if you’re outside the top ten. [How scores and privacy work](https://github.com/nightfalllabs/mta-lifeline/blob/main/leaderboard/README.md)
+Posting is optional. LifeLine checks the timing and order of the submitted actions and keeps your best qualifying run for that day and colour. You get a generated name tied to your browser. Your own place shows even if you’re outside the top ten. [How scores and privacy work](https://github.com/nightfalllabs/mta-lifeline/blob/main/dev/leaderboard/README.md)
 
 This is friendly competition. The checks can’t establish who played. The colours, time limits and scoring are rules for these fictional cases. The material hasn’t had independent clinical validation.
 
@@ -217,7 +227,7 @@ Progress is stored in your browser when available. Export your profile from **Co
 
 ### Checks and limits
 
-The six [browser test suites](CONTRIBUTING.md) passed in Chrome and Edge. Checks included different local dates at the same UTC instant, midnight rollover, interrupted play, comparison links, replay scoring, dark mode, offline use and the original app regressions. Additional Chrome checks covered all 36 result screens at 320 pixels, linked cards, an existing Day preference, two tabs and a profile round trip.
+The six [browser test suites](docs/CONTRIBUTING.md) passed in Chrome and Edge. Checks included different local dates at the same UTC instant, midnight rollover, interrupted play, comparison links, replay scoring, dark mode, offline use and the original app regressions. Additional Chrome checks covered all 36 result screens at 320 pixels, linked cards, an existing Day preference, two tabs and a profile round trip.
 
 The automated tests simulate the share sheet and clipboard. Actual messaging clients may handle link previews differently. Physical phones, Safari, Firefox and long-term learning outcomes remain unverified.
 
@@ -262,7 +272,7 @@ Selected references for changed material include the [Canadian Red Cross CPR lea
 
 ### Release checks
 
-Five offline browser suites are included under tests. See [Working on LifeLine](CONTRIBUTING.md) for commands. Chrome and Edge ran the following checks on Windows.
+Five offline browser suites are included under tests. See [Working on LifeLine](docs/CONTRIBUTING.md) for commands. Chrome and Edge ran the following checks on Windows.
 
 - Download, import and reload a profile with both daily tracks, an older date record, saved terms, card ratings and an unfinished hand. Reject malformed daily data.
 - Exercise title shortcuts, night theme, four Wall grades, triage assessment and tagging, and the logbook. Check horizontal overflow at widths of 320, 390, 768, 1024 and 1366 pixels.
