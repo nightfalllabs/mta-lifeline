@@ -7,7 +7,7 @@ What were you trying to do?
 
 What happened, and what did you expect?
 
-How can I reproduce it? For a Daily Call, include the date and track.
+How can I reproduce it? For a Daily Emergency Scenario, include the date, colour and seed.
 
 Which version, device and browser were you using? Did you open the website or a downloaded copy?
 
