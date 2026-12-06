@@ -165,6 +165,12 @@ async function main(){
     assert.match(await p.innerText('#llResult'),/\b8 Elo\b/);
     assert.notEqual(calls.filter(c=>c.path==='/v1/finish').at(-1).body.player,player);
     assert(!await p.isVisible('#btnAgain')||await p.isDisabled('#btnAgain'));
+    // Follow the actual return path from a settled run, including its spent colour.
+    await p.click('#btnLobby');
+    const wall=p.locator('#bay-wall');
+    await wall.waitFor();
+    assert.match(await wall.locator('.rank-feature [data-grade="1"]').innerText(),/used/i);
+    assert.doesNotMatch(await wall.innerText(),/Daily First Aid|Daily simulations|Daily Everyday|Daily Critical/i);
     // Reload after accepting but before handoff. The start already counts.
     await p.evaluate(()=>localStorage.clear());started=finished=false;
     await openCall();

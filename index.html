@@ -6,15 +6,15 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.9 · Daily First Aid</title>
-<meta property="og:title" content="LifeLine · Daily First Aid">
-<meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
+<title>MTA: LifeLine v0.9.10 · Daily Emergency Scenario</title>
+<meta property="og:title" content="LifeLine · Daily Emergency Scenario">
+<meta property="og:description" content="Four patients. One attempt per colour. Treat the same cases as your friends and compare scores at handoff.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://nightfalllabs.github.io/mta-lifeline/docs/images/daily-preview.png">
-<meta property="og:image:alt" content="MTA LifeLine Daily First Aid. Three decisions, one shared case.">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://nightfalllabs.github.io/mta-lifeline/docs/images/lifeline-header.png">
+<meta property="og:image:alt" content="MTA LifeLine">
+<meta property="og:image:width" content="675"><meta property="og:image:height" content="233">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Play today’s first aid case with friends. Three decisions, a new case every day, and offline flashcards and patient practice.">
+<meta name="description" content="Play the Daily Emergency Scenario, practise first aid with simulated patients or study offline with three quick cards.">
 <style>
 /* ============================================================
    MTA: LIFELINE v0.9 — MINI MOTORWAYS INSPIRED DESIGN SYSTEM
@@ -184,7 +184,6 @@ h3{font-weight:750;letter-spacing:-.015em;color:var(--ink);}
 .hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:4px;}
 .hero-cta{font-size:1.05rem;padding:15px 32px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;}
 .hero-quick{font-size:.95rem;padding:14px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;}
-.title-daily-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:680px;text-align:left;}
 .disc-min{max-width:660px;width:100%;background:var(--panel);border:1.5px solid var(--line);
   border-radius:var(--radius-sm);padding:12px 16px;font-size:var(--fs-xs);color:var(--dim);line-height:1.55;}
 .disc-min b{color:var(--ink);}
@@ -221,25 +220,6 @@ details.instr[open] summary{color:var(--ink);margin-bottom:8px;}
 .wall-hero-row p{color:var(--dim);font-size:var(--fs-sm);max-width:62ch;margin-top:4px;}
 .wall-quick-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 
-/* ---- Daily Call Cards (Lunch-Break Drop-In) ---- */
-.daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
-.daily-card{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;
-  background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:16px 18px;box-shadow:var(--lip);cursor:pointer;overflow:hidden;
-  transition:transform .12s ease, border-color .14s ease, box-shadow .12s ease;}
-.daily-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow);}
-.daily-card:active{transform:translateY(1px);box-shadow:var(--lip-sm);}
-.daily-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--dc-col,var(--tg));}
-.daily-pin{width:46px;height:46px;border-radius:15px;background:var(--dc-soft,var(--tg-soft));
-  color:var(--dc-col,var(--tg));display:flex;align-items:center;justify-content:center;
-  font-size:1.25rem;font-weight:900;flex:none;border:1.5px solid color-mix(in srgb,var(--dc-col,var(--tg)) 35%,transparent);}
-.daily-copy{min-width:0;flex:1;}
-.daily-kicker{font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--dc-col,var(--tg));}
-.daily-copy strong{display:block;font-size:1rem;font-weight:800;color:var(--ink);margin:2px 0;}
-.daily-copy span{display:block;font-size:var(--fs-xs);color:var(--dim);line-height:1.4;}
-.daily-badge{flex:none;font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:999px;
-  background:var(--panel2);color:var(--dim);border:1.5px solid var(--line);white-space:nowrap;}
-.daily-badge.sent{background:var(--tg-soft);color:var(--tg-ink);border-color:var(--tg);}
 
 /* ---- Climbing Wall 4-Color Grade Cards (ALL OPEN!) ---- */
 .wall-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
@@ -630,10 +610,6 @@ details.adv .feedback-box{margin:8px 20px 18px;padding:12px 16px;border:1.5px da
   background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;flex-wrap:wrap;}
 #rewindbox.on{display:flex;}
 #rewindbox input{flex:1;min-width:160px;accent-color:var(--accent);}
-#aarDailyShare{display:none;margin:12px 0;padding:13px 16px;border-radius:14px;
-  background:var(--accent-soft);border:1.5px solid var(--accent);
-  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-#aarDailyShare.on{display:flex;}
 #sessionRec{margin-top:14px;}
 .sr-head{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
   display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
@@ -1066,7 +1042,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
   .mm-topbar,.gym-header-in{padding:12px 16px;}
   .gym-nav{border-radius:18px;width:100%;justify-content:center;}
   .gym-main{padding:18px 16px 36px;}
-  .title-daily-strip,.daily-grid,.tiers,.opts-grid,#lessonGrid,.fc-vitals-grid,.gl-grid{grid-template-columns:1fr;}
+  .tiers,.opts-grid,#lessonGrid,.fc-vitals-grid,.gl-grid{grid-template-columns:1fr;}
   .fc-card{padding:20px 18px 18px;min-height:320px;}
   #fcSearch,#libSearch{font-size:16px;}
   .lib-workspace{grid-template-columns:1fr;}
@@ -1112,7 +1088,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 .shortcuts button{--route:var(--accent);display:flex;align-items:start;flex-direction:column;gap:7px;border-radius:16px;padding:20px;text-align:left;white-space:normal;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-top:5px solid var(--route)}
 .shortcuts button:hover{border-color:var(--route);background:color-mix(in srgb,var(--route) 8%,var(--panel))}
 .shortcuts #quickHome{--route:var(--ty)}
-.shortcuts #btnTitleDaily{--route:var(--tg)}
+.shortcuts #btnEveryday{--route:var(--tg)}
 .shortcuts strong{font-size:1.18rem}
 .shortcuts small{font-weight:800;text-transform:uppercase;letter-spacing:.09em}
 .shortcuts span{font-size:.88rem;font-weight:500;line-height:1.4;color:var(--dim)}
@@ -1205,7 +1181,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  #moiflash{display:none;position:static;width:100%;max-width:100%;transform:none!important;flex-shrink:0;margin:0 0 10px;padding:10px}
  #moiflash.show{display:block}
 }
-/* Daily First Aid shares the Wall palette and works without external assets. */
+/* Daily Emergency Scenario and leaderboard */
 .title-stage{justify-content:flex-start;gap:17px;padding-top:0}
 .title-stage .hero-map-art{height:42px;max-width:330px}
 .welcome h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:0}
@@ -1219,57 +1195,19 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 .day-line,.day-progress,.day-top,.day-actions,.day-more,.day-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .day-meta,.day-progress,.day-top{justify-content:space-between}
 .day-actions,.day-more{margin:15px 0 8px}
-.day-feature button,.day-shell button,#wallDaily{min-height:45px;white-space:normal;border-radius:13px;font-size:.95rem;padding:10px 16px}
-.day-feature .primary,.day-shell .primary,#wallDaily{background:#196847;border-color:#124c34;color:#fff;box-shadow:0 3px 0 #103f2c}
-.day-feature .primary:hover,.day-shell .primary:hover,#wallDaily:hover{background:#115538}
+.day-feature button,.day-shell button{min-height:45px;white-space:normal;border-radius:13px;font-size:.95rem;padding:10px 16px}
+.day-feature .primary,.day-shell .primary{background:#196847;border-color:#124c34;color:#fff;box-shadow:0 3px 0 #103f2c}
+.day-feature .primary:hover,.day-shell .primary:hover{background:#115538}
 .day-actions button,.day-more button{flex:1 1 168px}
 .day-feature .day-actions{max-width:480px}
-.day-grid{display:inline-flex;gap:5px;vertical-align:middle}
-.day-grid b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--panel2);color:var(--dim);font:700 .87rem system-ui;border:1px solid var(--line)}
-.day-grid .dg1{background:#20774e;color:white;border-color:#18623f}
-.day-grid .dg0{background:#ffcb60;color:#382600;border-color:#c28a20}
-.day-line{padding:10px 0;border-bottom:1px solid var(--line)}
-.day-line strong{margin-right:auto}
-.day-line>b{min-width:42px;text-align:right}
 .day-small,.day-progress,.day-meta{font-size:.84rem;color:var(--dim);line-height:1.45}
 .day-shell{max-width:730px;margin:auto;padding:16px 0 40px;color:var(--ink)}
 .day-top{margin-bottom:13px}
 .day-top strong{font-size:1.16rem;letter-spacing:-.03em}
-.day-sheet fieldset{padding:0;margin:18px 0 0;border:0;min-width:0}
-.day-sheet legend{font-size:1.1rem;font-weight:800;padding:0;margin:0 0 8px;line-height:1.38}
-.day-sheet .day-answer{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 10px;text-align:left;line-height:1.4;padding:13px 14px}
-.day-answer>b{display:grid;place-items:center;flex:0 0 30px;height:30px;background:var(--panel2);color:var(--ink);border-radius:8px}
-.day-answer small{display:block;margin-top:4px}
-.day-sheet .day-answer:disabled{opacity:1;filter:none;cursor:default;transform:none;box-shadow:none;color:var(--dim)}
-.day-sheet .day-answer.right:disabled{background:var(--tg-soft);color:var(--tg-ink);border:2px solid var(--tg)}
-.day-sheet .day-answer.miss:disabled{color:var(--ink);border:2px solid #c28a20}
-.day-feedback{margin:14px 0;background:var(--tg-soft);border-left:4px solid var(--tg);border-radius:10px;padding:14px 16px}
-.day-feedback.review{background:var(--panel2);border-color:#c28a20}
-.day-feedback p{margin:4px 0 0}
-.day-main{width:100%}
 .day-sheet textarea,.day-feature textarea{display:block;resize:vertical;width:100%;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
-.day-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:18px;font-size:.84rem;color:var(--dim)}
-.day-stats span{padding:8px;background:var(--panel2);border-radius:12px}
-.day-stats b{display:block;font-size:1.35rem;color:var(--ink)}
-.day-review{margin-top:15px;border-block:1px solid var(--line);padding:12px 0}
-.day-review summary{cursor:pointer;font-weight:750}
-.day-review h3{font-size:1rem;margin:16px 0 6px}
-.day-review p{font-size:.95rem}
 .day-small a{text-decoration:underline;color:var(--ink)}
 .day-shell footer{margin:15px 4px;line-height:1.5}
 .day-feature .day-small:empty{display:none}
-.day-feature .day-link{background:transparent;border:0;box-shadow:none;text-decoration:underline;padding:0 3px;color:var(--ink);font-size:.83rem;min-height:36px}
-.day-feature .day-link:hover{transform:none;text-decoration-thickness:2px}
-.day-shell :is(h1,#dayFeedback):focus{outline:none}
-.day-follow{margin-top:16px;border-block:1px solid var(--line);padding:14px 0}
-.day-follow .day-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:9px 0 0}
-.day-follow button{height:100%;padding:9px}
-.day-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0}
-.day-shell .day-week button{display:grid;justify-items:center;gap:4px;padding:8px 1px;border-radius:9px;font-size:.82rem}
-.day-week button.complete{background:var(--tg-soft);color:var(--tg-ink)}
-.day-week button[aria-current=date]{outline:2px solid var(--accent);outline-offset:1px}
-.day-week small{font-size:.72rem}
-.day-week button:focus-visible{outline:3px solid var(--ink)}
 @media(prefers-reduced-motion:reduce){.pulsepath{animation:none;stroke-dashoffset:0}}
 @media(max-width:770px){.day-shell{padding:12px 12px 30px}}
 @media(max-width:600px){
@@ -1277,13 +1215,10 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  .title-stage .hero-map-art{height:25px;width:190px}
  .day-feature .day-actions{gap:8px}
  .day-feature .day-actions button{flex:1 1 auto;padding:10px}
- .day-feature .day-grid b{width:23px;height:23px;font-size:.75rem;border-radius:6px}
- .day-shell .day-answer{padding:11px 10px}
  .day-sheet,.day-feature{border-radius:17px}
  .day-sheet .day-actions button{flex:1 1 125px;padding:10px 7px}
  .day-meta{gap:5px}
  .day-top{margin-bottom:9px}
- .day-stats span{padding:7px 3px}
 }
 #fcLevels{max-width:740px;width:100%;margin:auto;scroll-margin-top:150px}
 #fcLevels p{margin:9px 0 3px;line-height:1.4}
@@ -1324,6 +1259,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  #fcQueueSeg{flex-wrap:wrap}
 }
 .rank-feature{border-top-color:var(--line);margin:8px auto 15px}
+#bay-wall .rank-feature{max-width:none;margin:0}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
 .grades button[data-grade]{background:var(--fill);color:white;border:2px solid var(--edge,var(--fill));padding:12px 5px;font-weight:800;min-height:54px}
 .grades button[data-grade="1"]{--fill:#117447}
@@ -1373,7 +1309,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.9</span>
+      <span class="ver-pill mono">v0.9.10</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1398,7 +1334,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <h1>LifeLine</h1>
 
     </div>
-    <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. One shot per colour, online. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Each colour gives you one shot at 100 points. All four count towards 400. Faster combined simulation time breaks a tie.</p><div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">My Elo</button></div>
+    <section class="day-feature rank-feature"><span class="eyebrow">Global leaderboard · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. You get one rated attempt per colour. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Each colour gives you one shot at 100 points. All four count towards 400. Faster combined simulation time breaks a tie.</p><div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">My Elo</button></div>
 <section id="llPanel" hidden><h2>LifeLine Elo</h2><p>You start at 0 Elo. Your rating changes with the difficulty of each call and how accurately you complete it. A perfect first Green call earns 8 points. Your rating can fall as low as 0.</p><p>Your daily score resets at midnight UTC. Elo carries over. Time only breaks ties on the daily board.</p>
 <div class="day-actions"><button id="llConnect">Load my rating</button><button id="llStandings">Worldwide ratings</button></div>
 <p class="day-small">Loading your rating uses your browser ID. Clearing browser storage can lose access. The ID stays out of shared links and exported saves.</p>
@@ -1415,7 +1351,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
       <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Three scenarios · Four choices each</span></button>
-      <button id="btnTitleDaily"><small>About 5 minutes</small><strong>Everyday simulation</strong><span>Assess a patient and practise the handoff</span></button>
+      <button id="btnEveryday"><small>About 5 minutes</small><strong>Practise Green</strong><span>Random patient · No Elo · Play offline</span></button>
     </div>
     <div class="hero-cta-row">
       <button type="button" class="primary hero-cta" id="btnEnter">Open the Wall →</button>
@@ -1439,15 +1375,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
   </main>
 </div>
 
-<div class="screen" id="scr-ranked"><main class="day-shell" id="rankShell"></main></div><div class="screen" id="scr-daily">
- <main class="day-shell">
-  <header class="day-top"><button id="dailyHome">← LifeLine</button><button id="dayTheme">Day mode</button></header>
-  <div class="day-meta"><span class="eyebrow" id="dayKicker"></span><button id="dayNew" hidden>Play today’s case</button></div>
-  <p class="day-small" id="dayNotice" style="margin:10px 1px"></p>
-  <article id="dailyGame" class="day-sheet"></article>
-  <footer class="day-small">Fictional first aid practice. In an emergency, call your local emergency number and follow the dispatcher. The app cannot call for you. Cases repeat for practice. Progress stays in this browser when storage is available.</footer>
- </main>
-</div>
+<div class="screen" id="scr-ranked"><main class="day-shell" id="rankShell"></main></div>
 <!-- ============ LOBBY — THE OPEN CLIMBING WALL ============ -->
 <div class="screen" id="scr-lobby">
   <header class="gym-header">
@@ -1456,7 +1384,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.9 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.10 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1496,23 +1424,8 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         </div>
       </div>
 
-      <section class="day-feature" aria-labelledby="dayTitle">
-      <div class="day-meta"><span class="eyebrow" id="dayNumber"></span><span id="dayHomeGrid"></span></div>
-      <h2 id="dayTitle">Daily First Aid</h2>
-      <p id="dayPreview"></p>
-      <p class="day-small">Make three decisions in about a minute. Send your result to a friend and compare after they play.</p>
-      <div class="day-actions"><button class="primary" id="playDaily" disabled>Play today’s case →</button><button id="inviteDaily">Invite a friend</button><button id="copyInvite">Copy link</button></div>
-      <textarea id="inviteText" rows="2" readonly hidden aria-label="Invitation text"></textarea><p class="day-small" role="status" id="inviteStatus"></p>
-      <div class="day-meta"><span id="dayHomeStats"></span><span>Next case in <span data-day-clock></span></span></div>
-      <button class="day-link" id="yesterdayDaily" hidden>Yesterday’s case</button>
-    </section>
-      <section class="day-feature rank-feature"><span class="eyebrow">Daily calls · Global leaderboard</span><h2>Can you get them to handoff?</h2><p>Pick a patient, open your kit and treat them. One shot per colour. Everyone gets the same four calls until midnight UTC. Start with Green if this is your first shift.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><!-- Today's Daily Calls -->
+      <section class="day-feature rank-feature"><span class="eyebrow">Global leaderboard · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. You get one rated attempt per colour. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section>
       <div>
-        <div class="wall-section-head" style="margin-bottom:10px;">
-          <h2>Daily simulations</h2>
-          <span class="note mono" id="dailyDateLbl"></span>
-        </div>
-        <div class="daily-grid" id="dailyCards"></div>
         <div class="first-response" role="group" aria-label="Guided bystander cases">
           <strong>Practise a first response</strong>
           <button data-public-case="stroke">Sudden speech trouble</button>
@@ -1774,7 +1687,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.9 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.10 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -1876,14 +1789,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       </div>
 
       <div id="aarPractice" class="verdict" style="line-height:1.55;margin:10px 0"></div>
-      <!-- Daily Call Share Strip (visible on Daily Calls) -->
-      <div id="aarDailyShare">
-        <div>
-          <strong id="dailyShareTitle" style="display:block;font-size:.9rem;color:var(--ink);"></strong>
-          <span class="note mono" id="dailySharePreview"></span>
-        </div>
-        <button type="button" class="accent" id="btnCopyDaily" style="border-radius:999px;">Copy Daily Result</button>
-      </div>
 
       <div class="aar-graph-wrap">
         <canvas id="aarGraph" width="840" height="236"></canvas>
@@ -3225,7 +3130,7 @@ function newScenario(tier, training, cfg, assessment){
     avpu:'A', combatT:0, lastSpeech:0,
     // flags
     skullFx, gag, diaphoretic, spineRisk: cfg&&cfg.spineRisk!==undefined? cfg.spineRisk : tier>=2,
-    anticoag:!!(cfg&&cfg.anticoag), betaBlocker:!!(cfg&&cfg.betaBlocker), benzoSed:0, ffHold:false, daily:(cfg&&cfg.daily)||null,
+    anticoag:!!(cfg&&cfg.anticoag), betaBlocker:!!(cfg&&cfg.betaBlocker), benzoSed:0, ffHold:false,
     avpuCap: cfg&&cfg.avpuCap||null, decay: cfg&&cfg.decay||{}, lesson: cfg&&cfg.lesson||null,
     env:tpl.env||{}, scarce:!!tpl.scarce, supine:true,
     // v0.7.3 — you have surveyed nothing and been told nothing
@@ -4546,13 +4451,7 @@ function finishRun(outcome){
     S._standingMsg = (STANDINGS.indexOf(newStanding)>STANDINGS.indexOf(oldStanding))
       ? 'NEW READINESS LEVEL \u2014 '+newStanding.stage
       : 'Readiness slipped to '+newStanding.stage+'. Skills perish without practice; that is the point.';
-  if(S.daily && (handed||outcome==='gaps')){
-    META.dailyDone=META.dailyDone||{};
-    const dk=S.daily.date+':'+S.daily.track;
-    const prev=META.dailyDone[dk];
-    if(!prev || !prev.out || prev.out==='save' || (handed&&prev.out==='gaps') || (outcome===prev.out&&P>(prev.sc||0))) META.dailyDone[dk]={sc:P, t:Math.round(S.t), out:outcome};
-  }
-  META.history.push({ts:Date.now(),seed:S.ranked?.seed, m:S.lesson?('L'+S.lesson.n):S.daily?('D'+S.tier):('T'+S.tier), moi:S.tpl.moi,
+  META.history.push({ts:Date.now(),seed:S.ranked?.seed, m:S.lesson?('L'+S.lesson.n):('T'+S.tier), moi:S.tpl.moi,
     out:outcome, sc:P, t:Math.round(S.t), rated, mode:(S.lesson?'lesson':(S.assessment?'assess':'drill')),
     thc:(S.hadExtHem&&S.tHemControl!=null)?Math.round(S.tHemControl):null,
     dead:S.deadReason||null, rdy:readiness(),
@@ -5968,14 +5867,6 @@ function showAAR(){
         +missed+' injur'+(missed>1?'ies':'y')+' never found. A region you do not survey is a region you cannot clear.</div>':'');
   })();
   drawAARGraphV08(null);
-  const dsh=$('aarDailyShare');
-  if(dsh){
-    if(p.daily){
-      dsh.classList.add('on');
-      if($('dailyShareTitle')) $('dailyShareTitle').textContent=p.daily.label+' · '+p.daily.date;
-      if($('dailySharePreview')) $('dailySharePreview').textContent=buildDailyShareText(p).replace(/\n/g,'  |  ');
-    } else dsh.classList.remove('on');
-  }
   /* lesson goal card */
   const gd=$('aarGoals');
   if(p.lesson&&p.lessonResult){ gd.style.display='block';
@@ -6027,7 +5918,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.9 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.10 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -6066,10 +5957,10 @@ function buildSessionRecord(p){
 /* ============================================================
    LOBBY, SCREENS & GAME FLOW
    ============================================================ */
-const SCREENS=['scr-ranked','scr-daily','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
-function show(id){ if(id==='scr-title'){dayHomeRender();if(overallReady)overallHome()} SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
+const SCREENS=['scr-ranked','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
+function show(id){ if(id==='scr-title'){if(overallReady)overallHome()} SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
 function renderLobby(){
-  renderRank(); renderDailyCards(); renderWallTiers(); renderOpenRoutes(); renderFieldCards();
+  renderRank(); renderWallTiers(); renderOpenRoutes(); renderFieldCards();
   if(typeof activeBay!=='undefined'&&activeBay==='library') renderLibrary();
   updateStorageNote();
   renderMciLobby();
@@ -6110,7 +6001,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.9 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.10 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -6126,7 +6017,7 @@ function startGame(tier, cfg, opts){
   S=newScenario(tier,training,cfg,assess);if(opts?.rankedDate)rankInit(S,opts.rankedDate,cfg);
   S._replay = replayCfg ? {tier, cfg:replayCfg, opts:opts||null} : null;
   bagTab='M';hintT=4;lastHint='';renderAll._suggestSignature=null;renderSuggestions('');
-  $('tb-title').textContent=S.ranked?'DAILY CALL':S.daily?S.daily.label.toUpperCase():S.lesson?('ROUTE '+S.lesson.n):'OPEN WALL';
+  $('tb-title').textContent=S.ranked?'DES':S.lesson?('ROUTE '+S.lesson.n):'OPEN WALL';
   const tag=$('tb-tag'); tag.className='tagchip '+S.T.cls; tag.textContent=S.T.chip;
   // mechanism-of-injury display: flashed up front on a normal run, withheld when blind
   if(S.hardcore){
@@ -6731,7 +6622,7 @@ async function importProfileFile(file){
   META.mastery=inc.mastery; META.unlocked=inc.unlocked; META.checkrides=inc.checkrides;
   META.records=inc.records; META.campaign=inc.campaign; META.history=inc.history;
   META.repLog=inc.repLog||{}; META.gradeView=inc.gradeView||META.gradeView;
-  META.challenge=inc.challenge; dayHomeRender(); META.study=inc.study; META.cardsDone=inc.cardsDone||{}; META.dailyDone=inc.dailyDone||{}; META.libSaved=inc.libSaved||{}; META.unlocked=4;
+  META.challenge=inc.challenge;  META.study=inc.study; META.cardsDone=inc.cardsDone||{}; META.dailyDone=inc.dailyDone||{}; META.libSaved=inc.libSaved||{}; META.unlocked=4;
   metaSave(); renderLobby();
   toast('Profile imported \u2014 welcome back. Readiness level: '+standingOf(readiness()).stage+'.','good');
 }
@@ -7007,7 +6898,7 @@ if($('btnScenTemplate')) $('btnScenTemplate').onclick=()=>{ sfx.ui(); downloadSc
 if($('btnScenImport'))   $('btnScenImport').onclick=()=>{ sfx.ui(); $('fileScenImport').click(); };
 if($('fileScenImport'))  $('fileScenImport').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) importScenarioFile(f); };
 $('btnWipe').onclick=async()=>{ sfx.ui();
-  const ok=await gameConfirm('<b>Reset everything?</b><br><br>Your daily results and streak, cards, mastery profile, run history and campaign progress all go back to zero. Export first if you want a backup.','Reset it all');
+  const ok=await gameConfirm('<b>Reset everything?</b><br><br>Your local cards, mastery profile, run history and campaign progress all go back to zero. Export first if you want a backup.','Reset it all');
   if(!ok) return;
   META={unlocked:4,records:{},mastery:blankMastery(),history:[],campaign:{next:1,done:{}},checkrides:{},opId:(META.opId||''),theme:(META.theme||'dark'),inputMode:(META.inputMode||'type'),gradeView:(META.gradeView||'civ'),repLog:{},muted:!!META.muted,dailyDone:{},cardsDone:{},libSaved:{}}; metaSave(); renderLobby(); toast('Records wiped. Clean slate.','warnc'); };
 $('btnPause').onclick=()=>{ if(S&&!S.over) setPause(!S.paused); };
@@ -7132,7 +7023,6 @@ function applyTheme(){
   const dark=(META && META.theme==='dark');
   document.body.classList.toggle('light', !dark);
   document.documentElement.style.colorScheme=dark?'dark':'light';
-  $('dayTheme').textContent=dark?'Day mode':'Night mode';
   document.querySelectorAll('.theme-opt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===META.theme)));
   document.querySelectorAll('.theme-opt').forEach(b=>b.classList.toggle('on',(b.dataset.theme==='dark')===dark));
   if(phase==='mci'&&M&&!M.over) mciRender();
@@ -7292,7 +7182,7 @@ document.querySelectorAll('.theme-opt').forEach(b=>{ b.onclick=()=>{ sfx.ui(); s
   if($('opId') && META.opId) $('opId').value=META.opId;
   llBay('wall');
   renderLobby();
-  initDay();initLL();initRank();initSeeds();initOverall();
+  initLL();initRank();initSeeds();initOverall();
   requestAnimationFrame(frame);
 })();
 
@@ -7843,7 +7733,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.9 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.10 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -7897,15 +7787,10 @@ function mciExit(){ $('mciResults').style.display='none'; phase='lobby'; renderL
 
 
 /* ============================================================
-   v0.9 FEATURES — OPEN CLIMBING WALL, DAILY CALL, SMART HOLD
+   v0.9 FEATURES — OPEN CLIMBING WALL, SMART HOLD
    FAST-FORWARD, INTERACTIVE AAR GRAPH, MINI MOTORWAYS MCI, A11Y
    ============================================================ */
 
-/* ---------- 1. Deterministic Date-Seeded Daily Call (Offline) ---------- */
-function todayKey(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
 function mulberry32(seed){
   let a=seed>>>0;
   return function(){
@@ -7917,57 +7802,11 @@ function mulberry32(seed){
 }
 function strSeed(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 
-function dailySpec(track, dateStr){
-  const dk=dateStr||todayKey();
-  const rng=mulberry32(strSeed('MTALL-v0.8-DAILY-'+dk+'-'+track));
-  let tier,tpl;
-  if(track==='critical'){
-    // Preserve the original seed and both draws for the Critical calendar.
-    tier=rng()<.5?3:4;
-    tpl=SCEN[tier][Math.floor(rng()*SCEN[tier].length)];
-  }else{
-    // Curriculum mix, not an estimate of EMS call frequencies.
-    const medical=new Set(['odResp','anaphylaxis','drowning','choking','hypoglycemia','seizureDx','heatStroke']);
-    const injury=new Set(['venForearm','artRadial','hypothermiaEnv','fxWrist','scalpLac','fxAnkle','dislocShoulder','burnExtremity','venThigh','fxArm']);
-    const chooseMedical=rng()<.58;
-    const pool=[];
-    for(const level of [1,2])for(const t of SCEN[level]){
-      if(chooseMedical?t.inj.some(id=>medical.has(id)):level===1&&t.inj.every(id=>injury.has(id)))pool.push([level,t]);
-    }
-    if(chooseMedical)for(const id of Object.keys(PUBLIC_DRILLS))pool.push([1,publicTemplate(id)]);
-    [tier,tpl]=pool[Math.floor(rng()*pool.length)];
-  }
-  const cfg = promoteTemplate(tpl);
-  cfg.moi = tpl.moi;
-  cfg.injuries = tpl.inj.slice();
-  cfg.vol = tpl.vol;
-  cfg.temp = tpl.temp;
-  cfg.env = tpl.env ? Object.assign({},tpl.env) : {};
-  cfg.scarce = !!tpl.scarce;
-  cfg.daily = { date:dk, track, tier, label:(track==='critical'?'Daily Critical':'Daily Everyday') };
-  return { tier, cfg, date:dk, track, tierMeta:TIERS[tier-1] };
-}
-function startDaily(track){
-  aInit(); sfx.start();
-  const sp=dailySpec(track);
-  startGame(sp.tier, sp.cfg, { daily:sp.cfg.daily });
-}
 function startRandomWall(){
   aInit(); sfx.start();
   const tier=pick([1,2,3,4]);
   startGame(tier);
 }
-function buildDailyShareText(p){
-  const d=p.daily; if(!d) return '';
-  const crit=handoffCriteria();
-  const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
-  const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
-  const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.9.9 \u00b7 '+d.date+'\n'+
-    d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
-    dots+' ('+p.seqErrors.length+' sequence errors)';
-}
-
 /* ---------- 2. Open Climbing Wall Navigation & Rendering ---------- */
 let activeBay='wall', routeFilter='all';
 function llBay(key){
@@ -7984,39 +7823,6 @@ function llBay(key){
   if(key==='library') renderLibrary();
   if(key==='learn') renderCampaign();
   if(key==='triage') renderMciLobby();
-}
-
-function renderDailyCards(){
-  const dk=todayKey();
-  if($('dailyDateLbl')) $('dailyDateLbl').textContent=dk+' \u00b7 same call for everyone today';
-  const box=$('dailyCards'); if(!box) return;
-  const doneMap=(META&&META.dailyDone)||{};
-  const tracks=[
-    {id:'everyday', title:'Daily Everyday', kicker:'LUNCH-BREAK CALL \u00b7 3 MIN',
-     desc:'Practice recognizing illness and responding to everyday injuries.',
-     col:'var(--tg)', soft:'var(--tg-soft)', ic:'\u2600'},
-    {id:'critical', title:'Daily Critical', kicker:'HIGH-ACUITY CALL \u00b7 4 MIN',
-     desc:'Red or Black grade \u2014 full monitor, competing failures, thin margins.',
-     col:'var(--tr)', soft:'var(--tr-soft)', ic:'\u26A1'}
-  ];
-  box.innerHTML='';
-  tracks.forEach(tr=>{
-    const sp=dailySpec(tr.id,dk);
-    const rec=doneMap[dk+':'+tr.id];
-    const btn=document.createElement('button');
-    btn.type='button'; btn.className='daily-card';
-    btn.style.setProperty('--dc-col',tr.col);
-    btn.style.setProperty('--dc-soft',tr.soft);
-    const badge=rec
-      ? '<span class="daily-badge'+(rec.out==='stable'?' sent':'')+'">'+
-        (rec.out==='stable'?'✓ Goals met':rec.out==='gaps'?'Review':'Earlier run')+(Number.isFinite(rec.sc)?' · '+rec.sc:'')+'</span>'
-      : '<span class="daily-badge">'+sp.tierMeta.chip.split(' ')[0]+' \u00b7 Play \u2192</span>';
-    btn.innerHTML='<span class="daily-pin" aria-hidden="true">'+tr.ic+'</span>'+
-      '<span class="daily-copy"><span class="daily-kicker">'+tr.kicker+'</span>'+
-      '<strong>'+tr.title+'</strong><span>'+tr.desc+'</span></span>'+badge;
-    btn.onclick=()=>startDaily(tr.id);
-    box.appendChild(btn);
-  });
 }
 
 function countTierSends(tierId){
@@ -8059,7 +7865,7 @@ function renderOpenRoutes(){
   if(cn){
     if(Object.keys(doneMap).length>=CAMPAIGN.length){
       cn.innerHTML='<div class="nextlesson" style="border-left-color:var(--ty);"><span class="ln" style="color:var(--warn);">ALL 20 ROUTES SENT</span>'+
-        '<h3>You&#8217;ve completed every guided route.</h3><p>Replay any route anytime, or chase today&#8217;s Daily Calls on the Open Wall.</p></div>';
+        '<h3>You&#8217;ve completed every guided route.</h3><p>Replay any route anytime, or chase today&#8217;s DES on the Open Wall.</p></div>';
       cn.onclick=null; cn.removeAttribute('role'); cn.removeAttribute('tabindex');
     } else {
       const L=CAMPAIGN[Math.min(next,CAMPAIGN.length)-1];
@@ -8215,7 +8021,7 @@ function wireV08UI(){
   if($('gymBrandHome')) $('gymBrandHome').onclick=()=>{ sfx.ui(); phase='title'; show('scr-title'); };
   if($('btnWallKitTut')) $('btnWallKitTut').onclick=()=>{ sfx.ui(); openKitTutorial(); };
   if($('btnRandomWall')) $('btnRandomWall').onclick=()=>startRandomWall();
-  if($('btnTitleDaily')) $('btnTitleDaily').onclick=()=>startDaily('everyday');
+  $('btnEveryday').onclick=()=>{aInit();sfx.start();startGame(1)};
   if($('btnTitleQuick')) $('btnTitleQuick').onclick=()=>{ aInit(); sfx.start(); startGame(pick([1,2])); };
   if($('btnCaSources')) $('btnCaSources').onclick=()=>{ sfx.ui(); openCodex('ca-guidance'); };
 
@@ -8238,15 +8044,6 @@ function wireV08UI(){
     ag.addEventListener('pointermove',e=>{ const r=ag.getBoundingClientRect(); drawAARGraphV08(e.clientX-r.left); });
     ag.addEventListener('pointerleave',()=>drawAARGraphV08(null));
   }
-
-  // Daily Share Copy
-  if($('btnCopyDaily')) $('btnCopyDaily').onclick=()=>{
-    if(!S||!S.daily) return;
-    const txt=buildDailyShareText(S);
-    const done=()=>{ const b=$('btnCopyDaily'); b.textContent='\u2713 Copied!'; sfx.ok(); setTimeout(()=>b.textContent='Copy Daily Result',1600); };
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,()=>{ fallbackCopy(txt); done(); });
-    else { fallbackCopy(txt); done(); }
-  };
 
   // Keyboard accessibility for SVG body regions
   const enhanceRegions=()=>document.querySelectorAll('.region[id^="rg-"]').forEach(el=>{
@@ -11874,1396 +11671,18 @@ placeSceneCheck();narrowLayout.addEventListener('change',placeSceneCheck);
 
 $('leftpanel').prepend($('moiflash'));
 document.querySelectorAll('[data-public-case]').forEach(b=>b.onclick=()=>launchCardSim(FIELD_CARDS.find(c=>c.id==='fc-'+b.dataset.publicCase)));
-// Daily First Aid. The UTC date and release schedule are the only seeds.
-// Keep previous schedules immutable when adding future collections.
-const DAILY_BANK=[
-  {
-    "id": "stroke",
-    "title": "The morning phone call",
-    "scene": "At 8:00, your dad, 67, sounded normal on the phone. At 8:35 you reach his house and find his speech slurred and one side of his face drooping.",
-    "topic": "Possible stroke",
-    "card": "q-stroke",
-    "source": "Heart & Stroke Canada · Transient ischemic attack",
-    "url": "https://www.heartandstroke.ca/stroke/what-is-stroke/types-of-stroke/tia",
-    "steps": [
-      {
-        "ask": "What do you do first?",
-        "choices": [
-          "Call emergency services for a possible stroke",
-          "Book an appointment for later today",
-          "Ask your dad to call his usual clinic"
-        ],
-        "why": "Sudden facial weakness or speech trouble is enough to call immediately, even if the person is awake."
-      },
-      {
-        "ask": "The dispatcher asks when he was last known to be well. Which time do you give?",
-        "choices": [
-          "8:00, when you spoke on the phone",
-          "8:35, when you arrived",
-          "Halfway between the two times"
-        ],
-        "why": "Give both times and explain what you saw. You know he sounded normal at 8:00. You don’t know exactly when the change began."
-      },
-      {
-        "ask": "His speech sounds normal again. What now?",
-        "choices": [
-          "Update dispatch and keep help coming",
-          "Cancel the call if he can smile",
-          "Arrange a checkup next week instead"
-        ],
-        "why": "Stroke symptoms that disappear can still signal an urgent problem. Tell the crew what changed and when."
-      }
-    ]
-  },
-  {
-    "id": "kettle",
-    "title": "The office kettle",
-    "scene": "Mina, 32, splashes boiling water onto her wrist while making tea. A small patch is red and painful, and her watch sits just above it.",
-    "topic": "Small scald",
-    "card": "q-cooling-burn",
-    "source": "NHS · Burns and scalds",
-    "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
-    "steps": [
-      {
-        "ask": "There’s a sink beside her. What should she use first?",
-        "choices": [
-          "Cool running water",
-          "A dry dressing on its own",
-          "A cold pack straight from the freezer"
-        ],
-        "why": "Cool this small burn promptly under running water for about 20 minutes. Avoid ice, which can damage the skin."
-      },
-      {
-        "ask": "The watch slides off easily. When should she remove it?",
-        "choices": [
-          "Now, while cooling the skin",
-          "Once the wrist starts to swell",
-          "After putting a dressing on"
-        ],
-        "why": "Swelling can make a watch or ring tight. Leave anything stuck to burned skin in place."
-      },
-      {
-        "ask": "After cooling, how should she protect the sore patch?",
-        "choices": [
-          "Cover it loosely with a clean non-stick dressing",
-          "Wrap it tightly to limit swelling",
-          "Put adhesive tape directly over it"
-        ],
-        "why": "A loose covering protects the skin and leaves room for swelling. Seek care for a deep, extensive or worsening burn."
-      }
-    ]
-  },
-  {
-    "id": "heart-attack",
-    "title": "Halfway up the station stairs",
-    "scene": "Nadia, 54, stops on the stairs with heavy pressure across her chest and an ache in her jaw. She looks sweaty and says she feels sick.",
-    "topic": "Possible heart attack",
-    "card": "q-heart-attack",
-    "source": "Heart & Stroke Canada · Emergency signs",
-    "url": "https://www.heartandstroke.ca/heart-disease/emergency-signs/heart-attack-and-stroke",
-    "steps": [
-      {
-        "ask": "What makes this urgent?",
-        "choices": [
-          "New chest pressure with jaw pain and sweating",
-          "Only pain that travels down the left arm",
-          "Only chest pain severe enough to cause collapse"
-        ],
-        "why": "A heart attack can feel like pressure or discomfort. Jaw pain, nausea and sweating can go with it."
-      },
-      {
-        "ask": "What is the safest plan?",
-        "choices": [
-          "Call emergency services and help her rest",
-          "Call her usual doctor for an appointment",
-          "Find a ride to a walk-in clinic"
-        ],
-        "why": "Call immediately. The ambulance team can start assessing her before she reaches hospital."
-      },
-      {
-        "ask": "She is still awake. Where should she wait for the crew?",
-        "choices": [
-          "Resting in a comfortable position where it is safe",
-          "At the top of the stairs after finishing the climb",
-          "At the station exit after walking there herself"
-        ],
-        "why": "Keep her at rest, stay with her and report changes. Someone else can meet the crew."
-      }
-    ]
-  },
-  {
-    "id": "platform",
-    "title": "Waiting for the train",
-    "scene": "Eli, 46, notices blood dripping from one nostril on a dry winter morning. He feels fine and hasn’t hit his head.",
-    "topic": "Nosebleed",
-    "card": "q-nosebleed",
-    "source": "HealthLink BC · Nosebleeds",
-    "url": "https://www.healthlinkbc.ca/healthwise/nosebleeds",
-    "steps": [
-      {
-        "ask": "How should Eli position himself?",
-        "choices": [
-          "Sit up and lean forward slightly",
-          "Sit with his chin tipped up",
-          "Lie flat on the bench"
-        ],
-        "why": "Leaning forward lets blood drain out of the nose. He can spit out any blood that reaches his mouth."
-      },
-      {
-        "ask": "Where should he pinch?",
-        "choices": [
-          "The soft part just below the bony bridge",
-          "The hard bridge between his eyes",
-          "The cheek beside the bleeding nostril"
-        ],
-        "why": "Pinching the soft sides together puts pressure on a common bleeding site."
-      },
-      {
-        "ask": "He wants to look every few seconds. What would help?",
-        "choices": [
-          "Time a steady hold without peeking",
-          "Alternate pressure between nostrils",
-          "Release each time a drop appears"
-        ],
-        "why": "Hold steady pressure for 10 to 15 minutes. Frequent checks interrupt pressure. Get urgent help if bleeding is heavy, he feels faint or bleeding persists despite pressure."
-      }
-    ]
-  },
-  {
-    "id": "asthma",
-    "title": "At the bus stop",
-    "scene": "After a short walk, Leon, 29, leans forward and can only say a word or two at a time. He has asthma and says his usual reliever hasn’t helped.",
-    "topic": "Severe asthma attack",
-    "card": "q-asthma",
-    "source": "Asthma Canada · Asthma attacks",
-    "url": "https://asthma.ca/get-help/living-with-asthma/asthma-attacks/",
-    "steps": [
-      {
-        "ask": "Which detail tells you how hard he is working to breathe?",
-        "choices": [
-          "He cannot get through a sentence",
-          "He has had asthma for years",
-          "He carries his own inhaler"
-        ],
-        "why": "Being too breathless to speak normally is a warning sign. Get emergency help now."
-      },
-      {
-        "ask": "A friend is calling for help. How can you assist Leon?",
-        "choices": [
-          "Help him sit upright and follow his asthma action plan",
-          "Ask him to walk to a quieter stop",
-          "Focus on finding out what triggered it first"
-        ],
-        "why": "Help him use his own prescribed reliever according to his plan and dispatcher advice. Stay with him."
-      },
-      {
-        "ask": "Leon gets drowsy and stops answering clearly. What do you tell dispatch?",
-        "choices": [
-          "He is becoming less responsive",
-          "He seems to be settling down",
-          "His asthma history is unchanged"
-        ],
-        "why": "Drowsiness during severe breathing trouble is dangerous. Update dispatch immediately and check whether he is breathing normally."
-      }
-    ]
-  },
-  {
-    "id": "glass",
-    "title": "Clearing the table",
-    "scene": "A glass breaks as Ana, 27, clears the table and cuts her forearm. No glass is sticking out, but blood is flowing steadily and pooling on the floor.",
-    "topic": "Severe bleeding",
-    "card": "q-direct-pressure",
-    "source": "American Red Cross · Life-threatening external bleeding",
-    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
-    "steps": [
-      {
-        "ask": "A friend is beside you. What should you ask them to do while you help?",
-        "choices": [
-          "Call emergency services now",
-          "Find out when Ana last had a tetanus shot",
-          "Measure the cut before deciding whether to call"
-        ],
-        "why": "Pooling blood can mean dangerous blood loss. Get emergency help and start controlling the bleeding immediately."
-      },
-      {
-        "ask": "You have gloves and clean gauze. Where should pressure go?",
-        "choices": [
-          "Firmly over the bleeding site",
-          "Lightly around the edges of the cut",
-          "Just above the cut, away from the wound"
-        ],
-        "why": "Apply steady, firm pressure directly over this wound. Keep it up and follow dispatcher instructions."
-      },
-      {
-        "ask": "Blood shows through the gauze. What now?",
-        "choices": [
-          "Keep pressing and report ongoing bleeding",
-          "Lift the gauze repeatedly to inspect the cut",
-          "Switch to holding the arm up alone"
-        ],
-        "why": "Maintain pressure. If severe limb bleeding continues, tell the dispatcher and follow their guidance on further care, including a tourniquet if available and appropriate."
-      }
-    ]
-  },
-  {
-    "id": "allergy",
-    "title": "Dessert at a wedding",
-    "scene": "Priya, 31, tells you the cake contained a nut she is allergic to. Her voice turns hoarse and her throat feels tight, although you see no rash.",
-    "topic": "Severe allergic reaction",
-    "card": "q-anaphylaxis",
-    "source": "NHS · Anaphylaxis",
-    "url": "https://www.nhs.uk/conditions/anaphylaxis/",
-    "steps": [
-      {
-        "ask": "Could this be a severe allergic reaction?",
-        "choices": [
-          "Yes, throat symptoms alone can be enough",
-          "Only if she also develops hives",
-          "Only if she loses consciousness"
-        ],
-        "why": "Anaphylaxis can affect the airway without a visible rash. Act immediately."
-      },
-      {
-        "ask": "She hands you her prescribed emergency kit. A guest is calling for an ambulance. Which item matters first?",
-        "choices": [
-          "Her epinephrine auto-injector",
-          "Her antihistamine tablets",
-          "Her allergy identification card"
-        ],
-        "why": "Help give epinephrine immediately following the device instructions. Tell dispatch you suspect anaphylaxis."
-      },
-      {
-        "ask": "She feels better after epinephrine. What should happen next?",
-        "choices": [
-          "Stay with her and continue emergency care",
-          "End the call if her voice is normal",
-          "Ask her to walk over to the reception desk"
-        ],
-        "why": "Symptoms can return. Keep the ambulance coming, avoid standing or walking and follow the dispatcher’s instructions."
-      }
-    ]
-  },
-  {
-    "id": "curb",
-    "title": "Stepping off the bus",
-    "scene": "Dev, 36, rolls his ankle stepping off a curb. It swells quickly and he can barely put weight on it, though he can wiggle his toes.",
-    "topic": "Ankle injury",
-    "card": "q-ankle-sprain",
-    "source": "NHS · Sprains and strains",
-    "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
-    "steps": [
-      {
-        "ask": "What does being able to wiggle his toes tell you?",
-        "choices": [
-          "He has some movement, but a break is still possible",
-          "It confirms a mild sprain",
-          "It rules out a serious injury if there is swelling"
-        ],
-        "why": "A sprain and a fracture can look similar. Movement alone cannot tell you which it is."
-      },
-      {
-        "ask": "He can’t manage a few steps. What’s a sensible plan?",
-        "choices": [
-          "Keep weight off it and arrange urgent assessment",
-          "Have him keep walking to judge the injury",
-          "Wait for bruising before deciding about care"
-        ],
-        "why": "Difficulty bearing weight is a reason to get checked promptly. Support the ankle while arranging help."
-      },
-      {
-        "ask": "Which new sign warrants emergency care?",
-        "choices": [
-          "His toes turn cold and numb",
-          "A small bruise appears over the sore spot",
-          "His ankle aches less at rest"
-        ],
-        "why": "Cold or numb toes can signal trouble with circulation or nerves. Seek emergency care promptly."
-      }
-    ]
-  },
-  {
-    "id": "choking",
-    "title": "The lunch counter",
-    "scene": "A man in his forties starts coughing loudly over a bite of food. A moment later he grips his throat and tries to cough, but no sound comes out.",
-    "topic": "Severe choking in an adult",
-    "card": "q-choking-aid",
-    "source": "Canadian Red Cross · CPR learner guide, chapter 4",
-    "url": "https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf#page=18",
-    "steps": [
-      {
-        "ask": "Which change tells you he needs choking first aid immediately?",
-        "choices": [
-          "He can no longer cough effectively or speak",
-          "He coughed loudly after swallowing",
-          "He put down his food"
-        ],
-        "why": "Encourage a strong cough while it lasts. Once he cannot move air effectively, start care and have someone call emergency services."
-      },
-      {
-        "ask": "A coworker is calling. He is still awake. Which response fits?",
-        "choices": [
-          "Give alternating sets of back blows and abdominal (or chest) thrusts",
-          "Keep encouraging him to cough on his own",
-          "Spend time identifying the food first"
-        ],
-        "why": "For a conscious choking adult, alternate up to five back blows with up to five abdominal thrusts (or chest thrusts in pregnancy, if you cannot reach around them, or per Canadian Red Cross adult options). Repeat until it clears or he becomes unresponsive. Follow dispatch."
-      },
-      {
-        "ask": "He becomes unresponsive. What changes?",
-        "choices": [
-          "Lower him safely and start CPR with compressions",
-          "Continue the same standing manoeuvres",
-          "Wait for the crew to check his airway"
-        ],
-        "why": "Start CPR, confirm help is coming and send for an AED. Before breaths, remove only an object you can clearly see and reach. Never sweep blindly."
-      }
-    ]
-  },
-  {
-    "id": "court",
-    "title": "At the tennis court",
-    "scene": "Jo, 51, falls onto an outstretched hand during a match. Her wrist looks bent, the skin is intact and she has severe pain.",
-    "topic": "Suspected broken wrist",
-    "card": "fc-fracture",
-    "source": "NHS · Broken arm or wrist",
-    "url": "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
-    "steps": [
-      {
-        "ask": "How urgently should she be seen?",
-        "choices": [
-          "Emergency assessment now",
-          "A routine appointment if it still hurts tomorrow",
-          "Only if she can’t move any fingers"
-        ],
-        "why": "An obvious change in shape after a fall needs emergency assessment. Arrange safe transport or call emergency services."
-      },
-      {
-        "ask": "How can you help while she waits?",
-        "choices": [
-          "Support the arm as you found it",
-          "Test how far the wrist will bend",
-          "Let the hand hang unsupported"
-        ],
-        "why": "Keep the wrist still and supported in a comfortable position. Leave realignment to clinicians."
-      },
-      {
-        "ask": "What change in her hand should you report immediately?",
-        "choices": [
-          "New tingling or numbness",
-          "A small bruise near the wrist",
-          "Less pain when the arm is still"
-        ],
-        "why": "New numbness or tingling can signal pressure on nerves or impaired blood flow. Alert emergency services."
-      }
-    ]
-  },
-  {
-    "id": "arrest",
-    "title": "A collapse in the lobby",
-    "scene": "A visitor in his sixties suddenly falls to the lobby floor. He doesn’t respond to a shout or a tap on the shoulder and takes an occasional ragged gasp.",
-    "topic": "Possible cardiac arrest",
-    "card": "q-cardiac-arrest",
-    "source": "Heart & Stroke Canada · Signs of cardiac arrest",
-    "url": "https://www.heartandstroke.ca/heart-disease/emergency-signs",
-    "steps": [
-      {
-        "ask": "Do those occasional gasps count as normal breathing?",
-        "choices": [
-          "No, suspect cardiac arrest",
-          "Yes, any breath rules out cardiac arrest",
-          "Only the sound of the gasp matters"
-        ],
-        "why": "An unresponsive adult who is only gasping needs emergency help, CPR and an automated external defibrillator (AED)."
-      },
-      {
-        "ask": "Two people come over to help. How do you divide the work?",
-        "choices": [
-          "Send one to call and one for the AED while you start CPR",
-          "Have everyone look for medical identification",
-          "Send both to get the AED before starting care"
-        ],
-        "why": "Point to specific helpers. Start chest compressions immediately and follow dispatcher instructions."
-      },
-      {
-        "ask": "The AED arrives. Nobody here is a medic. What now?",
-        "choices": [
-          "Turn it on and follow its prompts",
-          "Save it for the ambulance team",
-          "Wait for someone who knows his medical history"
-        ],
-        "why": "An AED guides bystanders and checks whether a shock is needed. Keep interruptions to compressions as short as possible."
-      }
-    ]
-  },
-  {
-    "id": "trail",
-    "title": "Back at the trail shelter",
-    "scene": "Luis, 63, arrives soaked after several hours of cold rain. He fumbles with his zipper, seems confused and is barely shivering now.",
-    "topic": "Possible hypothermia",
-    "card": "q-temperature",
-    "source": "American Red Cross · Hypothermia",
-    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/hypothermia",
-    "steps": [
-      {
-        "ask": "Does less shivering mean he’s recovering?",
-        "choices": [
-          "No, he may be getting colder",
-          "Yes, his body has warmed up",
-          "Yes, unless there is frostbite"
-        ],
-        "why": "Shivering can fade as hypothermia worsens. Confusion after cold exposure is an emergency. Call for help now."
-      },
-      {
-        "ask": "You’re inside the shelter and help is coming. How can you limit heat loss?",
-        "choices": [
-          "Gently swap wet layers for dry blankets",
-          "Wait for the wet layers to dry indoors",
-          "Get him moving to warm up before resting"
-        ],
-        "why": "Insulate him from the ground as well. Keep his head covered and his face clear."
-      },
-      {
-        "ask": "He’s getting harder to wake. What matters most while help travels?",
-        "choices": [
-          "Update dispatch and check for normal breathing",
-          "Check whether his hands feel warmer",
-          "Count how often he shivers"
-        ],
-        "why": "Watch his responsiveness and breathing. If unresponsive and not breathing normally, follow dispatcher CPR instructions and use an AED if available."
-      }
-    ]
-  },
-  {
-    "id": "seizure",
-    "title": "Beside the checkout",
-    "scene": "A shopper, 36, falls and starts jerking on the floor beside a metal basket. Her partner says this has never happened before.",
-    "topic": "First seizure",
-    "card": "q-seizure",
-    "source": "CDC · First aid for seizures",
-    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/",
-    "steps": [
-      {
-        "ask": "What should you ask another shopper to do immediately?",
-        "choices": [
-          "Call emergency services for a first seizure",
-          "Find out whether she ate breakfast",
-          "Locate her family doctor’s number"
-        ],
-        "why": "A first known seizure needs emergency help. Start timing it and stay nearby."
-      },
-      {
-        "ask": "What can you do while she is jerking?",
-        "choices": [
-          "Move the basket and cushion her head",
-          "Try to make her answer questions",
-          "Try to stop her arms from moving"
-        ],
-        "why": "Clear nearby hazards and protect her head. Avoid restraining her and keep objects out of her mouth."
-      },
-      {
-        "ask": "The jerking stops. She is drowsy, breathing normally and has no apparent injury. What next?",
-        "choices": [
-          "Gently turn her onto her side and watch her breathing",
-          "Leave her alone to sleep",
-          "Ask her to stand to check her balance"
-        ],
-        "why": "Stay with her until help arrives. Tell the dispatcher if she has trouble breathing or waking, or another seizure begins."
-      }
-    ]
-  },
-  {
-    "id": "market",
-    "title": "Packing up the market",
-    "scene": "Nora, 43, has been lifting crates in the afternoon sun. She feels nauseated and lightheaded, is sweating heavily and answers you clearly.",
-    "topic": "Heat exhaustion",
-    "card": "q-heat-exhaustion",
-    "source": "Health Canada · Staying healthy in the heat",
-    "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/fact-sheet-staying-healthy-heat.html",
-    "steps": [
-      {
-        "ask": "What would you change first?",
-        "choices": [
-          "Stop work and move somewhere cool",
-          "Finish the heavy lifting before resting",
-          "Stay in direct sun and slow the pace"
-        ],
-        "why": "Stop the heat exposure. Stay with her, loosen excess clothing and begin cooling. Seek medical help if symptoms persist or worsen."
-      },
-      {
-        "ask": "She’s fully alert, can swallow and isn’t vomiting. What can you offer while cooling her?",
-        "choices": [
-          "Frequent small sips of cool water",
-          "A large drink she must finish immediately",
-          "Nothing until she stops sweating"
-        ],
-        "why": "Small sips can help replace fluid. Only offer a drink if she can safely swallow."
-      },
-      {
-        "ask": "She suddenly seems confused but is still sweating. What now?",
-        "choices": [
-          "Call emergency services and cool her immediately",
-          "Wait for dry skin before calling",
-          "Give her time alone to sleep"
-        ],
-        "why": "Confusion in the heat can mean heat stroke even with heavy sweating. Keep cooling, stop oral fluids and follow the dispatcher."
-      }
-    ]
-  },
-  {
-    "id": "low-sugar",
-    "title": "Before the afternoon meeting",
-    "scene": "Sam, 42, uses insulin and feels shaky and sweaty after missing lunch. His glucose meter reads 3.2 mmol/L (58 mg/dL), and he is alert and can swallow normally.",
-    "topic": "Low blood sugar",
-    "card": "q-low-glucose",
-    "source": "CDC · Treatment of low blood sugar",
-    "url": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html",
-    "steps": [
-      {
-        "ask": "What does the reading suggest?",
-        "choices": [
-          "Low blood sugar",
-          "High blood sugar",
-          "A normal reading that rules out a problem"
-        ],
-        "why": "This reading is low for someone taking insulin. Treat promptly."
-      },
-      {
-        "ask": "Sam asks you to bring something from his bag. What is the best first choice?",
-        "choices": [
-          "Glucose tablets totalling 15 grams of sugar",
-          "A bottle of plain water",
-          "A packet of unsalted nuts"
-        ],
-        "why": "For this alert adult who can swallow, fast-acting sugar is appropriate. Recheck after 15 minutes and repeat if still low, following his plan."
-      },
-      {
-        "ask": "Instead of improving, Sam gets too confused to swallow safely. What changes?",
-        "choices": [
-          "Call emergency services and give nothing by mouth",
-          "Stick to the same oral treatment plan",
-          "Wait until the next scheduled meal"
-        ],
-        "why": "Food and drinks can enter the airway. Call immediately, monitor breathing and follow dispatch. Use prescribed glucagon if available and you know how."
-      }
-    ]
-  },
-  {
-    "id": "sick-day",
-    "title": "A day off sick",
-    "scene": "After a day of diarrhoea, Omar, 34, feels thirsty and has a dry mouth. He’s alert and can drink, but he’s passing much less urine than usual.",
-    "topic": "Dehydration",
-    "card": "q-dehydration",
-    "source": "NHS · Dehydration",
-    "url": "https://www.nhs.uk/conditions/dehydration/",
-    "steps": [
-      {
-        "ask": "Which observation adds to the concern about fluid loss?",
-        "choices": [
-          "He’s passing less urine",
-          "He feels better after resting",
-          "He’s still able to drink"
-        ],
-        "why": "Reduced urine after fluid loss can mean significant dehydration. Seek urgent medical advice and start replacing fluids if he can swallow."
-      },
-      {
-        "ask": "What could help replace both water and lost salts?",
-        "choices": [
-          "Small sips of an oral rehydration solution",
-          "A caffeinated energy drink",
-          "Plain water alone to replace all the salts"
-        ],
-        "why": "A pharmacy rehydration solution replaces fluid and salts. Prepare it as directed. Small sips can be easier to tolerate."
-      },
-      {
-        "ask": "What change would make this an emergency?",
-        "choices": [
-          "He becomes confused and hard to wake",
-          "He feels hungry again",
-          "He starts passing more urine"
-        ],
-        "why": "A change in alertness can indicate serious illness or shock. Call emergency services and avoid giving drinks if he cannot swallow safely."
-      }
-    ]
-  },
-  {
-    "id": "opioids",
-    "title": "A quiet living room",
-    "scene": "Your adult cousin doesn’t wake when you shout and tap his shoulder, and his breathing is slow and irregular. His roommate suspects an opioid overdose and has a naloxone kit.",
-    "topic": "Possible opioid overdose",
-    "card": "q-opioid-overdose",
-    "source": "Health Canada · Opioid overdose",
-    "url": "https://www.canada.ca/en/health-canada/services/opioids/overdose.html",
-    "steps": [
-      {
-        "ask": "Which observation makes this an immediate emergency?",
-        "choices": [
-          "He won’t wake and isn’t breathing normally",
-          "A naloxone kit is in the room",
-          "Nobody knows exactly what he took"
-        ],
-        "why": "An unresponsive person with abnormal breathing needs help immediately. Call emergency services and begin CPR following dispatch."
-      },
-      {
-        "ask": "One person is calling and another is starting CPR. What can the roommate do?",
-        "choices": [
-          "Give naloxone following the kit instructions",
-          "Identify the exact opioid before using the kit",
-          "Wait for a prescription record"
-        ],
-        "why": "Naloxone can temporarily reverse opioid effects. Give it promptly if available and continue care as directed."
-      },
-      {
-        "ask": "He wakes and says he feels fine. Why stay with him and keep the ambulance coming?",
-        "choices": [
-          "Breathing problems can return as naloxone wears off",
-          "Waking means the danger has passed",
-          "Naloxone confirms the exact substance he took"
-        ],
-        "why": "Naloxone can wear off before the opioid. Monitor breathing and tell the crew when naloxone was given."
-      }
-    ]
-  },
-  {
-    "id": "mixup",
-    "title": "Two similar bottles",
-    "scene": "Val, 59, thinks she took several tablets from the wrong prescription bottle. She feels well, is breathing normally and has both bottles with her.",
-    "topic": "Possible poisoning",
-    "card": "fc-sample",
-    "source": "Poison Control · First aid for poisonings",
-    "url": "https://www.poison.org/first-aid-for-poisonings",
-    "steps": [
-      {
-        "ask": "Who should she contact now?",
-        "choices": [
-          "Her local poison centre",
-          "Her usual clinic at the next appointment",
-          "Nobody unless symptoms start"
-        ],
-        "why": "Some medicines cause delayed harm. Get poison advice promptly even if she feels fine. If a poison service is unavailable, contact local emergency services for guidance."
-      },
-      {
-        "ask": "What information would help the person taking the call?",
-        "choices": [
-          "Drug, strength, amount and time",
-          "Tablet shape, colour and bottle size only",
-          "Prescription date and pharmacy address only"
-        ],
-        "why": "Keep the containers handy. Give her age, symptoms and what you know. Don’t delay calling to get exact quantities or try to make her vomit."
-      },
-      {
-        "ask": "If she collapses while you’re there, what takes priority?",
-        "choices": [
-          "Call emergency services and check breathing",
-          "Finish counting the remaining tablets",
-          "Wait for the poison centre to call back"
-        ],
-        "why": "Collapse needs immediate emergency help. Follow dispatcher instructions and start CPR if she is unresponsive and not breathing normally."
-      }
-    ]
-  },
-  {
-    "id": "faint",
-    "title": "Waiting in a long queue",
-    "scene": "After standing in a warm hall, Eva, 46, feels sick and says her vision is fading. She is still awake and says she might faint.",
-    "topic": "Feeling faint",
-    "card": "q-fainting",
-    "source": "NHS · Fainting",
-    "url": "https://www.nhs.uk/symptoms/fainting/",
-    "steps": [
-      {
-        "ask": "What can you help her do before she falls?",
-        "choices": [
-          "Lie down safely and raise her legs if comfortable",
-          "Walk across the hall for a drink",
-          "Stay standing while you take her history"
-        ],
-        "why": "Help her get low safely. If lying down is impractical, help her sit with her head lowered."
-      },
-      {
-        "ask": "She briefly loses consciousness while lying down. What do you check immediately?",
-        "choices": [
-          "Whether she responds and is breathing normally",
-          "Whether she had breakfast",
-          "Whether the room was unusually warm"
-        ],
-        "why": "Check response and normal breathing. If she remains unresponsive, call for emergency help. Start CPR if breathing is absent or abnormal."
-      },
-      {
-        "ask": "She wakes quickly but now reports chest pain. What do you do?",
-        "choices": [
-          "Call emergency services now",
-          "Arrange a routine appointment only",
-          "Assume the warm room explains everything"
-        ],
-        "why": "Chest pain with a faint needs urgent assessment, even after a quick recovery. Stay with her and report any changes."
-      }
-    ]
-  },
-  {
-    "id": "storm",
-    "title": "After the storm",
-    "scene": "From a safe distance you see a fallen power line across Pat’s car. Pat, 54, waves from inside and there’s no smoke or fire.",
-    "topic": "Downed power line",
-    "card": null,
-    "source": "Hydro One · Public safety",
-    "url": "https://www.hydroone.com/power-outages-and-safety/corporate-health-and-safety/public-safety",
-    "steps": [
-      {
-        "ask": "The wire isn’t sparking. What should you assume?",
-        "choices": [
-          "It may still be live",
-          "The power has cut out",
-          "Only the wire itself could be dangerous"
-        ],
-        "why": "Electricity can travel through the car and nearby ground. Stay well away, warn others back and call emergency services now."
-      },
-      {
-        "ask": "Emergency services are on the line. A friend can phone Pat. What message should they pass on?",
-        "choices": [
-          "Stay inside while help comes",
-          "Get out to check the tyres",
-          "Open the door so someone can take your hand"
-        ],
-        "why": "With no fire or other immediate threat inside, staying in the vehicle avoids contact with the ground. Report the line and location to dispatch."
-      },
-      {
-        "ask": "When can bystanders safely approach?",
-        "choices": [
-          "When the utility or responders confirm it’s safe",
-          "When the neighbourhood lights go out",
-          "Once the wire stops moving"
-        ],
-        "why": "A quiet line can still carry power or become live again. Wait for an official all-clear."
-      }
-    ]
-  },
-  {
-    "id": "concussion",
-    "title": "The last few minutes of the match",
-    "scene": "After a collision during a recreational game, Alex, 24, has a headache and feels foggy. He remembers the hit and says he never blacked out.",
-    "topic": "Possible concussion",
-    "card": "q-concussion",
-    "source": "Public Health Agency of Canada · Concussion symptoms and treatment",
-    "url": "https://www.canada.ca/en/public-health/services/diseases/concussion-sign-symptoms.html",
-    "steps": [
-      {
-        "ask": "Does staying awake rule out a concussion?",
-        "choices": [
-          "No, headache and fogginess after a hit can fit",
-          "Yes, a blackout is required",
-          "Yes, remembering the impact rules it out"
-        ],
-        "why": "A concussion can happen without a blackout. Stop play and arrange a medical assessment."
-      },
-      {
-        "ask": "He feels clearer after a short break. Can he finish the match?",
-        "choices": [
-          "Keep him out and get medical advice",
-          "Let him play if he remembers the score",
-          "Let the remaining time decide"
-        ],
-        "why": "Keep him out of play that day. A healthcare professional should guide a gradual return."
-      },
-      {
-        "ask": "While waiting, his headache gets much worse and he vomits repeatedly. What now?",
-        "choices": [
-          "Call emergency services immediately",
-          "Keep the same routine follow-up plan",
-          "Wait for a blackout before escalating"
-        ],
-        "why": "Worsening headache and repeated vomiting can signal a more serious injury. Stay with him and follow dispatcher instructions."
-      }
-    ]
-  },
-  {
-    "id": "cottage",
-    "title": "Breakfast at the cottage",
-    "scene": "Sam, 38, wakes with a headache and nausea, and his partner feels dizzy too. A carbon monoxide alarm sounds in the hallway of their rented cottage.",
-    "topic": "Carbon monoxide exposure",
-    "card": null,
-    "source": "Health Canada · Preventing carbon monoxide exposure",
-    "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
-    "steps": [
-      {
-        "ask": "The air smells normal. What should everyone do?",
-        "choices": [
-          "Get outside into fresh air immediately",
-          "Stay inside while checking the alarm battery",
-          "Move to another bedroom to see if they improve"
-        ],
-        "why": "Carbon monoxide has no smell. Leave immediately without looking for the source. Tell responders if anyone remains inside."
-      },
-      {
-        "ask": "You’re outside. What should you do next?",
-        "choices": [
-          "Call emergency services and report the alarm and symptoms",
-          "Call the landlord first to arrange an inspection",
-          "Wait to see if the headache clears"
-        ],
-        "why": "Report possible exposure and how many people feel ill. Anyone with symptoms needs prompt medical attention."
-      },
-      {
-        "ask": "The alarm has gone quiet. When is it safe to return?",
-        "choices": [
-          "After emergency personnel say it’s safe",
-          "As soon as everyone feels better",
-          "After a few minutes of silence"
-        ],
-        "why": "A silent alarm or improving symptoms outside cannot confirm that the air indoors is safe."
-      }
-    ]
-  },
-  {
-    "id": "heat",
-    "title": "Packing up the festival",
-    "scene": "After moving equipment in the afternoon heat, a 38-year-old volunteer starts stumbling and cannot tell you where she is. Her skin feels very hot and her shirt is soaked with sweat.",
-    "topic": "Possible heat stroke",
-    "card": "q-heat-stroke",
-    "source": "CDC / NIOSH · Heat-related illnesses",
-    "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
-    "steps": [
-      {
-        "ask": "Which clue makes this a possible heat emergency?",
-        "choices": [
-          "New confusion and stumbling in the heat",
-          "Sweating through a shirt on its own",
-          "Working outside earlier in the day"
-        ],
-        "why": "New confusion during heat exposure can signal heat stroke. People with heat stroke may still sweat heavily."
-      },
-      {
-        "ask": "What should the team do immediately?",
-        "choices": [
-          "Call emergency services and start cooling her",
-          "Find a thermometer before deciding",
-          "Wait in the shade to see if confusion passes"
-        ],
-        "why": "Arrange emergency help and cool rapidly. Move her to a cooler spot, remove extra outer layers, wet her skin with cool water and fan her."
-      },
-      {
-        "ask": "She is still confused. Which job can a second helper take on?",
-        "choices": [
-          "Stay with her and monitor breathing during cooling",
-          "Leave her alone to rest in the shade",
-          "Go looking for a sports drink to give her"
-        ],
-        "why": "Keep cooling, watch her response and breathing, and update dispatch. Avoid giving drinks to someone who is confused."
-      }
-    ]
-  },
-  {
-    "id": "visit",
-    "title": "Checking in on a neighbour",
-    "scene": "Ruth, 72, started treatment for a urinary infection yesterday. Today she’s suddenly confused, breathing very fast and feels clammy.",
-    "topic": "Possible sepsis",
-    "card": "q-sepsis",
-    "source": "World Health Organization · Sepsis",
-    "url": "https://www.who.int/en/news-room/fact-sheets/detail/sepsis",
-    "steps": [
-      {
-        "ask": "Which combination makes this especially urgent?",
-        "choices": [
-          "Infection, confusion and fast breathing",
-          "Her age and the fact she lives alone",
-          "Starting a new prescription yesterday"
-        ],
-        "why": "An infection with rapid deterioration can signal sepsis, a life-threatening response to infection. Other emergencies can look similar."
-      },
-      {
-        "ask": "You can’t find a thermometer. What next?",
-        "choices": [
-          "Call emergency services now",
-          "Wait until you can confirm a fever",
-          "See whether the next medicine dose helps first"
-        ],
-        "why": "A fever reading is unnecessary to recognize danger. Sepsis can also occur with a low temperature."
-      },
-      {
-        "ask": "What would help the dispatcher understand what changed?",
-        "choices": [
-          "She has an infection. The confusion and rapid breathing are new.",
-          "She has a prescription. I can read you the pharmacy label.",
-          "I think she has a fever. I’m still looking for a thermometer."
-        ],
-        "why": "Give the location, describe the change from her usual behaviour and mention the infection. Stay with her and report changes in breathing or alertness."
-      }
-    ]
-  },
-  {
-    "id": "poolside",
-    "title": "At the community pool",
-    "scene": "Two swimmers have safely lifted a 33-year-old man out of the water onto the pool deck. He is unresponsive and not breathing normally, and a bystander is calling emergency services.",
-    "topic": "Drowning",
-    "card": "fc-drowning",
-    "source": "American Heart Association · Resuscitation after drowning",
-    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
-    "steps": [
-      {
-        "ask": "You know CPR with rescue breaths. What should you start now?",
-        "choices": [
-          "CPR with breaths and chest compressions",
-          "A search for the nearest AED before starting CPR",
-          "An examination to work out how long he was underwater"
-        ],
-        "why": "Drowning deprives the body of oxygen. Start CPR immediately and include breaths if trained and able. If you cannot give breaths, start compressions and follow dispatch."
-      },
-      {
-        "ask": "Another swimmer offers to help while CPR is underway. What would be useful?",
-        "choices": [
-          "Bring the nearest automated external defibrillator (AED)",
-          "Move everyone to the first aid room",
-          "Find out how far the man had swum"
-        ],
-        "why": "Have someone bring the AED while CPR continues. Getting the device should not delay starting CPR."
-      },
-      {
-        "ask": "The AED is here. His chest is wet. What should the helper do?",
-        "choices": [
-          "Quickly dry the pad sites and follow the AED prompts",
-          "Wait until all his clothes have dried",
-          "Set the AED aside because he was in water"
-        ],
-        "why": "On the safe deck, dry the bare chest where the pads go so they stick. Follow the prompts and keep pauses in CPR short."
-      }
-    ]
-  },
-  {
-    "id": "laundry",
-    "title": "At the laundromat",
-    "scene": "Rae, 28, gets a splash of liquid laundry detergent in one eye. The eye stings and waters, and there’s a sink next to her.",
-    "topic": "Chemical splash in the eye",
-    "card": null,
-    "source": "Poison Control · First aid for poisonings",
-    "url": "https://www.poison.org/first-aid-for-poisonings",
-    "steps": [
-      {
-        "ask": "What should Rae do first?",
-        "choices": [
-          "Start rinsing with clean running water",
-          "Find the product label before rinsing",
-          "Wait to see if tears wash it out"
-        ],
-        "why": "Start immediately. Use a gentle flow of room-temperature water and encourage blinking. Remove contact lenses if present and easy to remove."
-      },
-      {
-        "ask": "It feels better after a minute. How long should she rinse?",
-        "choices": [
-          "At least 15 to 20 minutes in total",
-          "Stop as soon as the stinging eases",
-          "Only rinse again if the eye looks red"
-        ],
-        "why": "A brief rinse can leave detergent behind. Get advice from a poison centre about the specific product, including whether to rinse longer."
-      },
-      {
-        "ask": "After rinsing she has severe pain and blurred vision. What now?",
-        "choices": [
-          "Seek emergency eye care immediately",
-          "Book a routine eye exam next week",
-          "Wait until tomorrow to check her vision"
-        ],
-        "why": "Severe symptoms after a chemical splash need emergency assessment. Bring the product details if available and have someone else arrange transport."
-      }
-    ]
-  },
-  {
-    "id": "dropped-mug",
-    "title": "Coffee with a neighbour",
-    "scene": "At 10:12 you see Mei, 63, suddenly drop her mug and lose strength in her right arm. Her speech sounds normal and she can still smile evenly.",
-    "topic": "Possible stroke",
-    "card": "q-last-known-well",
-    "source": "Heart & Stroke Canada · Signs of stroke",
-    "url": "https://www.heartandstroke.ca/stroke/signs-of-stroke",
-    "steps": [
-      {
-        "ask": "How many of the face, arm and speech warning signs need to be present to call an ambulance?",
-        "choices": [
-          "One is enough",
-          "At least two",
-          "All three together"
-        ],
-        "why": "Sudden weakness in one arm is enough to suspect a stroke. Call emergency services immediately, even with a normal smile and speech."
-      },
-      {
-        "ask": "While someone calls, what is worth writing down?",
-        "choices": [
-          "10:12, the moment her arm went weak",
-          "The time you finish checking her smile",
-          "The time coffee was served"
-        ],
-        "why": "You witnessed the change. Give that exact onset time to dispatch and the crew. If you had missed the start, report when she was last known to be well."
-      },
-      {
-        "ask": "Mei asks why she needs an ambulance when the nearest clinic is close. What do you tell her?",
-        "choices": [
-          "The crew can arrange urgent transport for stroke care",
-          "A clinic is always the quickest route to stroke treatment",
-          "She only needs an ambulance if speech changes too"
-        ],
-        "why": "Emergency crews can assess her and take her to an appropriate hospital. Keep the ambulance coming and stay with her."
-      }
-    ]
-  },
-  {
-    "id": "rink",
-    "title": "At the skating rink",
-    "scene": "Ben, 30, bumps his mouth on the boards and loses a permanent front tooth. He’s alert, breathing normally and has no other apparent injury.",
-    "topic": "Knocked-out adult tooth",
-    "card": null,
-    "source": "NHS · Knocked-out tooth",
-    "url": "https://www.nhs.uk/conditions/knocked-out-tooth/",
-    "steps": [
-      {
-        "ask": "You find the tooth. Where should you pick it up?",
-        "choices": [
-          "By the visible white chewing end",
-          "By the narrow root",
-          "Anywhere if you use a tissue"
-        ],
-        "why": "Hold the crown. The delicate tissue on the root matters if a dentist can save the tooth."
-      },
-      {
-        "ask": "Ben can’t put it back in place. How can he carry it?",
-        "choices": [
-          "In a small container of milk",
-          "Wrapped in dry tissue",
-          "Inside an empty plastic bag"
-        ],
-        "why": "Keep the permanent tooth moist in milk on the way to urgent dental care. Don’t scrub the root or force the tooth into place. Never put a baby tooth back."
-      },
-      {
-        "ask": "The bleeding has stopped. When should he see a dentist?",
-        "choices": [
-          "Contact an emergency dentist immediately",
-          "Wait until his next regular appointment",
-          "Only if swelling develops"
-        ],
-        "why": "Time matters for saving a permanent tooth, even when the mouth has stopped bleeding."
-      }
-    ]
-  },
-  {
-    "id": "glucose-kit",
-    "title": "A stop on the cycle path",
-    "scene": "Your riding partner Ben, 37, uses insulin and showed you a very low glucose reading just before he stopped responding. He is breathing normally, has no injury and has an emergency glucagon kit in his pack.",
-    "topic": "Severe low blood sugar",
-    "card": "q-low-glucose",
-    "source": "NHS · Low blood sugar",
-    "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
-    "steps": [
-      {
-        "ask": "A cyclist calls emergency services. How do you protect Ben’s airway?",
-        "choices": [
-          "Turn him onto his side and keep checking breathing",
-          "Prop him upright against a tree",
-          "Leave him flat on his back while looking for supplies"
-        ],
-        "why": "An unresponsive person breathing normally without injury can be placed on their side. Give nothing by mouth. If breathing becomes abnormal, alert dispatch and start CPR."
-      },
-      {
-        "ask": "You have been taught to use his prescribed glucagon kit. What is it for?",
-        "choices": [
-          "Raising very low blood sugar when he cannot swallow",
-          "Lowering high blood sugar after a meal",
-          "Measuring how much insulin is still active"
-        ],
-        "why": "Give his glucagon promptly as trained and follow the kit instructions. Keep emergency help coming and monitor breathing."
-      },
-      {
-        "ask": "He starts to wake. When could he safely take something sugary by mouth?",
-        "choices": [
-          "Once fully alert and able to swallow safely",
-          "As soon as he opens his eyes briefly",
-          "At a fixed time after glucagon, regardless of alertness"
-        ],
-        "why": "Wait until he is alert and swallowing safely. Then follow his low-sugar plan and dispatcher advice. Report the reading and when glucagon was given."
-      }
-    ]
-  },
-  {
-    "id": "lift",
-    "title": "Back in the ski lodge",
-    "scene": "After an hour with a torn glove, Alex, 41, notices that two fingertips feel completely numb. The skin looks waxy and feels hard, though Alex is alert and warm inside the lodge.",
-    "topic": "Possible frostbite",
-    "card": "q-temperature",
-    "source": "Health Canada · Extreme cold",
-    "url": "https://www.canada.ca/en/health-canada/services/healthy-living/your-health/environment/extreme-cold.html",
-    "steps": [
-      {
-        "ask": "Does the lack of pain rule out a serious injury?",
-        "choices": [
-          "No, frozen tissue can lose sensation",
-          "Yes, deeper cold injuries always hurt",
-          "Yes, if the rest of the body feels warm"
-        ],
-        "why": "Numb, hard skin after cold exposure suggests possible deep frostbite. Get emergency medical help now."
-      },
-      {
-        "ask": "A friend offers to rub the fingers to warm them. What should Alex do?",
-        "choices": [
-          "Protect the fingers from rubbing and pressure",
-          "Ask for a massage until feeling returns",
-          "Rub the fingertips together to test sensation"
-        ],
-        "why": "Frozen tissue is fragile. Keep Alex sheltered and warm, handle the fingers gently and follow emergency instructions."
-      },
-      {
-        "ask": "What should Alex know about holding numb fingers near a heater?",
-        "choices": [
-          "Numb skin can burn without warning",
-          "It only matters if the fingers already hurt",
-          "A heater is safe if the skin still looks pale"
-        ],
-        "why": "Avoid direct heat. The injured fingers may not sense dangerous temperatures. Get guidance on safe warming while help is arranged."
-      }
-    ]
-  },
-  {
-    "id": "volleyball",
-    "title": "Between sets",
-    "scene": "A 45-year-old volleyball player collapses, won’t respond and makes an occasional snorting gasp. One teammate has emergency services on speaker and another remembers a defibrillator in the lobby.",
-    "topic": "Cardiac arrest and AED access",
-    "card": "q-aed-use",
-    "source": "Canadian Red Cross · CPR learner guide",
-    "url": "https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf",
-    "steps": [
-      {
-        "ask": "Someone suggests he is just catching his breath. What should the team do?",
-        "choices": [
-          "Start CPR now and send a teammate for the defibrillator",
-          "Count how many gasps occur over the next minute",
-          "Check whether he was tired before the game"
-        ],
-        "why": "Occasional gasps in an unresponsive adult can signal cardiac arrest. Begin compressions immediately and follow dispatch."
-      },
-      {
-        "ask": "The automated external defibrillator (AED) asks you to stand clear while it checks the rhythm. Who should let go?",
-        "choices": [
-          "Everyone, including the person doing compressions",
-          "Only the person placing the pads",
-          "Only people touching the player’s chest"
-        ],
-        "why": "Make sure nobody touches him during analysis or a shock. Keep pauses short and follow the device prompts."
-      },
-      {
-        "ask": "The AED says no shock is advised and prompts CPR. He is still unresponsive and only gasping. What now?",
-        "choices": [
-          "Resume CPR immediately with the pads in place",
-          "Remove the pads and put the AED away",
-          "Assume his breathing has returned to normal"
-        ],
-        "why": "Some cardiac arrests do not need a shock. Continue CPR and follow the AED and dispatcher until the crew takes over or signs of life return."
-      }
-    ]
-  },
-  {
-    "id": "camp",
-    "title": "Unpacking after a hike",
-    "scene": "Samira, 37, notices a small tick attached behind her knee after a weekend hike. She feels fine and has clean fine-tipped tweezers handy.",
-    "topic": "Attached tick",
-    "card": null,
-    "source": "Public Health Agency of Canada · How to remove a tick",
-    "url": "https://www.canada.ca/en/public-health/services/diseases/lyme-disease/removing-submitting-ticks-testing.html",
-    "steps": [
-      {
-        "ask": "When should she remove it?",
-        "choices": [
-          "As soon as she notices it",
-          "After identifying the species",
-          "Only if the skin becomes irritated"
-        ],
-        "why": "Prompt removal reduces the chance of infection. A tick can stay attached without causing pain."
-      },
-      {
-        "ask": "How should she use the tweezers?",
-        "choices": [
-          "Grip close to the skin and pull steadily straight out",
-          "Grip the swollen body and twist",
-          "Squeeze the body until the tick releases"
-        ],
-        "why": "Grasp near the head and avoid squeezing the body. Wash the bite area and your hands afterward. Ask a healthcare professional about local risks and whether preventive treatment is appropriate."
-      },
-      {
-        "ask": "A week later she develops a spreading rash and fever. What should she do?",
-        "choices": [
-          "Seek care and report the bite",
-          "Wait for the rash to form a perfect ring",
-          "Ignore it because she removed the tick"
-        ],
-        "why": "Report new illness after a tick bite promptly. A Lyme disease rash can take different shapes and some people never notice one."
-      }
-    ]
-  },
-  {
-    "id": "garden",
-    "title": "A garden party",
-    "scene": "After a bee sting, Rosa, 52, feels faint and her tongue starts swelling. Her partner has just helped her use her prescribed epinephrine injector and you are calling emergency services.",
-    "topic": "Severe allergic reaction",
-    "card": "q-anaphylaxis",
-    "source": "NHS · Anaphylaxis",
-    "url": "https://www.nhs.uk/conditions/anaphylaxis/",
-    "steps": [
-      {
-        "ask": "After giving your location, what should you tell dispatch first?",
-        "choices": [
-          "Suspected anaphylaxis, tongue swelling and when epinephrine was given",
-          "The colour of the insect and where the nest might be",
-          "How often the garden usually attracts bees"
-        ],
-        "why": "Name the suspected severe allergic reaction, describe her symptoms and give the time of the injection. Epinephrine is also called adrenaline."
-      },
-      {
-        "ask": "Rosa feels faint but can breathe comfortably lying down. How should she wait?",
-        "choices": [
-          "Keep her lying down and stay with her",
-          "Have her walk out to meet the crew",
-          "Help her stand to check whether she is still dizzy"
-        ],
-        "why": "Lying down helps when blood pressure falls. Avoid standing or walking, even if she feels better. Send someone else to meet the crew."
-      },
-      {
-        "ask": "Lying flat becomes uncomfortable because breathing is harder. What can you adjust?",
-        "choices": [
-          "Support her shoulders or help her sit up slowly",
-          "Insist that she stay completely flat despite the distress",
-          "Help her stand so she can lean on a fence"
-        ],
-        "why": "Tell dispatch immediately. Support her in a position that eases breathing without standing. Follow emergency instructions about further epinephrine if symptoms persist."
-      }
-    ]
-  },
-  {
-    "id": "parcel",
-    "title": "Opening a parcel",
-    "scene": "A rough cardboard edge leaves a shallow cut across Jules’s forearm. Jules is 26, can move the arm normally and sees a little oozing but no embedded debris.",
-    "topic": "Minor cut",
-    "card": null,
-    "source": "NHS · Cuts and grazes",
-    "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
-    "steps": [
-      {
-        "ask": "After washing your hands, how can you stop the oozing?",
-        "choices": [
-          "Use a clean cloth to apply steady pressure",
-          "Keep wiping away each drop",
-          "Leave the arm hanging down until it stops"
-        ],
-        "why": "Steady pressure helps a clot form. Get help if the bleeding won’t stop or the cut turns out to be deep."
-      },
-      {
-        "ask": "The bleeding stops. What’s next?",
-        "choices": [
-          "Rinse with clean tap water and cover with a clean dressing",
-          "Cover the cut without cleaning it",
-          "Scrub inside the cut until it bleeds again"
-        ],
-        "why": "Rinse away dirt, gently dry the area and protect the cut. Change the dressing when it gets wet or dirty. Check whether tetanus protection is up to date."
-      },
-      {
-        "ask": "Which change tomorrow should prompt medical advice?",
-        "choices": [
-          "Increasing pain, warmth and pus",
-          "The edges are closing and less tender",
-          "A small dry scab with no spreading redness"
-        ],
-        "why": "Worsening pain, swelling, spreading redness or drainage can indicate infection. Seek medical advice promptly if these appear."
-      }
-    ]
-  },
-  {
-    "id": "recovery",
-    "title": "At the pottery studio",
-    "scene": "Jules, 32, has epilepsy and has a two-minute seizure during class. The jerking has stopped, they are breathing normally on their side and they look confused as they wake.",
-    "topic": "Recovery after a seizure",
-    "card": "q-seizure",
-    "source": "CDC · First aid for seizures",
-    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/",
-    "steps": [
-      {
-        "ask": "Several classmates crowd around asking questions. How can you help Jules?",
-        "choices": [
-          "Give them space, speak calmly and stay nearby",
-          "Ask everyone to question them to test their memory",
-          "Leave them alone until they remember what happened"
-        ],
-        "why": "Confusion can follow a seizure. Explain what happened in a calm voice, protect privacy and watch breathing and alertness."
-      },
-      {
-        "ask": "A classmate offers water. Jules is still very sleepy. When should they drink?",
-        "choices": [
-          "When fully alert and able to swallow safely",
-          "Once the jerking has stopped, even if still very sleepy",
-          "Exactly two minutes after the seizure ends"
-        ],
-        "why": "Wait until they are fully awake before offering food or drink. If they have trouble waking or breathing, call emergency services."
-      },
-      {
-        "ask": "A second seizure starts before Jules has fully recovered. What changes?",
-        "choices": [
-          "Call emergency services now and time the new seizure",
-          "Wait for the second seizure to reach five minutes",
-          "Treat this as routine because they have epilepsy"
-        ],
-        "why": "Another seizure soon after the first is a reason to call immediately. Clear hazards, protect the head and report the timing of both seizures."
-      }
-    ]
-  },
-  {
-    "id": "ladder",
-    "title": "In the garage",
-    "scene": "Martin, 58, has fallen from a ladder and is lying still with belly pain. There’s little visible blood, but he’s pale, clammy and becoming confused as his breathing speeds up.",
-    "topic": "Possible circulatory shock",
-    "card": "fc-comp-shock",
-    "source": "American Red Cross · Shock",
-    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
-    "steps": [
-      {
-        "ask": "Which danger could explain these changes despite little visible blood?",
-        "choices": [
-          "Internal bleeding with poor circulation",
-          "Ordinary surprise because there is no large cut",
-          "A minor bruise because he can still speak"
-        ],
-        "why": "Shock means organs may be getting too little oxygen-rich blood. Bleeding can be hidden after a fall. Call emergency services immediately."
-      },
-      {
-        "ask": "The area is safe, he’s awake and help is coming. How can you help?",
-        "choices": [
-          "Keep him still, warm and monitored",
-          "Help him walk to check his balance",
-          "Sit him up for a drink"
-        ],
-        "why": "A fall may also injure the spine. Avoid unnecessary movement, keep him warm and give nothing by mouth. Follow the dispatcher if his airway or breathing changes."
-      },
-      {
-        "ask": "What should you tell the dispatcher as he becomes harder to wake?",
-        "choices": [
-          "He’s less responsive now and breathing fast after the fall",
-          "There’s no large cut so the injury seems minor",
-          "He was awake earlier so nothing has changed"
-        ],
-        "why": "Report deterioration immediately. If he becomes unresponsive and isn’t breathing normally, follow dispatcher CPR instructions and use an AED if available."
-      }
-    ]
-  }
-];
 const DAY_MS=86400000, DAY_START=Date.UTC(2026,11,5);
 const dayISO=t=>new Date(t).toISOString().slice(0,10);
 const globalDay=()=>dayISO(Date.now());
 const dayNum=d=>1+(Date.parse(d)-DAY_START)/DAY_MS;
 const dayValid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&dayISO(Date.parse(d))===d&&dayNum(d)>=1;
 const dayLabel=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const dayURL=d=>'https://nightfalllabs.github.io/mta-lifeline/#daily='+d;
 function dayShuffle(list,key){
  const a=list.slice(),rng=mulberry32(strSeed('LifeLine-day-1/'+key));
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
 }
-function dayCase(d){
- const n=dayNum(d)-1,size=DAILY_BANK.length,cycle=Math.floor(n/size),i=n%size;
- // Shuffle within blocks on later passes to keep the same case well apart across a reset.
- const start=Math.floor(i/6)*6;
- return cycle?dayShuffle(DAILY_BANK.slice(start,start+6),cycle+'/'+start)[i-start]:DAILY_BANK[i];
-}
+// Preserve retired quiz records when importing and exporting older profiles.
 function cleanChallenge(raw){
  const out={};
  if(!raw||typeof raw!=='object')return out;
@@ -13274,123 +11693,8 @@ function cleanChallenge(raw){
  }
  return out;
 }
-function dayStats(){
- const dates=Object.keys(META.challenge||{}).filter(d=>d<=globalDay()&&META.challenge[d].done&&!META.challenge[d].practice).sort();
- let best=0,streak=0,prev=-10;
- for(const d of dates){const n=dayNum(d);streak=n===prev+1?streak+1:1;prev=n;best=Math.max(best,streak)}
- if(prev<dayNum(globalDay())-1)streak=0;
- return {played:dates.length,streak,best};
-}
-let dailySession=null,dayReady=false,lastDayKey='';
-const dayBits=r=>r.picks.map(v=>v===0?'1':'0').join('');
-const dayScore=bits=>[...bits].filter(x=>x==='1').length;
-function dayGrid(bits){
- return '<span class="day-grid" role="img" aria-label="'+[...bits.padEnd(3,'-')].map(b=>b==='1'?'correct':b==='0'?'review':'unanswered').join(', ')+'">'+[...bits.padEnd(3,'-')].map((b,i)=>'<b class="dg'+b+'">'+(b==='1'?'✓':b==='0'?'×':i+1)+'</b>').join('')+'</span>';
-}
-function dayWeek(d){
- let html='';
- for(let i=6;i>=0;i--){
-  const key=dayISO(Date.now()-i*DAY_MS);
-  if(!dayValid(key))continue;
-  const r=META.challenge?.[key],finished=r?.done&&!r.practice;
-  const label=finished?dayScore(dayBits(r))+'/3':r?.done?'Retry':r?.picks.length?'Resume':i?'Try':'Play';
-  const weekday=new Date(key).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'});
-  html+='<button data-play-date="'+key+'" class="'+(finished?'complete':'')+'" '+(key===d?'aria-current="date"':'')+' aria-label="'+dayLabel(key)+' '+label+'"><b>'+weekday+'</b><small>'+label+'</small></button>';
- }
- return '<h2>This week in LifeLine</h2><div class="day-week">'+html+'</div><p class="day-small">Open a previous day to review it or practise a case you missed.</p>';
-}
-function dayClock(){
- if(!dayReady)return;
- const d=globalDay();
- if(d!==lastDayKey)dayHomeRender();
- const left=Math.ceil((DAY_MS-Date.now()%DAY_MS)/1000);
- const clock=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(n=>String(n).padStart(2,'0')).join(':');
- document.querySelectorAll('[data-day-clock]').forEach(el=>el.textContent=clock);
- const jump=$('dayNew');if(jump&&dailySession)jump.hidden=dailySession.date===d;
-}
-function dayHomeRender(){
- if(!dayReady)return;
- const d=globalDay();
- if(lastDayKey!==d){$('inviteText').hidden=true;$('inviteStatus').textContent=''}
- lastDayKey=d;
- const active=dayValid(d),r=META.challenge?.[d],stats=dayStats();
- $('dayNumber').textContent=active?'Case #'+dayNum(d)+'  ·  '+dayLabel(d):'Starts 5 Dec 2026 UTC';
- $('dayPreview').textContent=active?dayCase(d).scene:'Check the date on your device or explore the practice cases below.';
- $('dayHomeGrid').innerHTML=dayGrid(r?dayBits(r):'');
- const action=r?.done?'See my result':r?.picks.length?'Continue today’s case':'Play today’s case';
- for(const id of ['playDaily']){$(id).textContent=action+' →';$(id).disabled=!active}
- $('dayHomeStats').textContent=stats.played?stats.streak+' day streak  ·  '+stats.played+' played':'Same case worldwide  ·  Resets at 00:00 UTC';
- $('inviteDaily').disabled=$('copyInvite').disabled=!active;
- $('yesterdayDaily').hidden=!active||dayNum(d)<=1;
-}
 function dayHash(value){
  try{history.replaceState(history.state,'',location.pathname+location.search+value)}catch{}
-}
-function dayFocus(id,top=false){
- const el=$(id);if(!el)return;
- if(top){$('scr-daily').scrollTop=0;window.scrollTo(0,0)}
- el.focus({preventScroll:true});
- if(!top)el.scrollIntoView({block:'nearest'});
-}
-function openDaily(d=globalDay(),friend='',replay=false,friendPractice=false){
- if(!dayValid(d)||d>globalDay()){toast('That case is unavailable. Check the date on your device.','warnc');return}
- META.challenge??={};
- const stored=META.challenge[d];
- const record=(!replay&&stored)||{picks:[],feedback:false,done:false,practice:replay||d!==globalDay()};
- dailySession={date:d,friend:/^[01]{3}$/.test(friend)?friend:'',record,replay,friendPractice};
- phase='daily';show('scr-daily');
- dayHash('#daily='+d+(dailySession.friend?'&r='+dailySession.friend+(friendPractice?'&p=1':''):''));
- renderDay();dayFocus('dayHeading',true);
-}
-function readDayLink(){
- if(!dayReady)return;
- const params=new URLSearchParams(location.hash.slice(1));
- if(!params.has('daily'))return;
- if(['game','mci'].includes(phase)){toast('Finish your current scenario before opening a daily challenge.');return}
- const value=params.get('daily')||globalDay();
- if(!dayValid(value)||value>globalDay()){dayHash('');toast('This link has an unavailable date. Check your device clock.','warnc');return}
- openDaily(value,params.get('r')||'',false,params.get('p')==='1');
-}
-function leaveDay(){
- dayHash('');dailySession=null;phase='title';show('scr-title');dayHomeRender();$('overallRefresh').focus({preventScroll:true});
-}
-function saveDay(){
- const s=dailySession;
- if(!s.replay){META.challenge??={};META.challenge[s.date]=s.record;metaSave()}
- dayHomeRender();
-}
-function dayChoose(i,v){
- const r=dailySession?.record;
- if(!r||r.done||r.feedback||r.picks.length!==i||![0,1,2].includes(v))return;
- r.picks.push(v);r.feedback=true;saveDay();renderDay();dayFocus('dayFeedback');
- if($('dailyNext').getBoundingClientRect().bottom>innerHeight)$('dayFeedback').scrollIntoView({block:'center'});
-}
-function dayAdvance(i){
- const r=dailySession?.record;
- if(!r||!r.feedback||i!==r.picks.length-1)return;
- r.feedback=false;r.done=r.picks.length===3;saveDay();renderDay();dayFocus('dayHeading',true);
-}
-function renderDay(){
- const {date:d,friend,record:r,replay}=dailySession,c=dayCase(d),bits=dayBits(r);
- $('dayKicker').textContent=(r.practice?'Practice':'Daily First Aid')+'  ·  #'+dayNum(d)+'  ·  '+dayLabel(d);
- $('dayNotice').textContent=!storageOK?'Saving is unavailable. Keep this page open or export your profile.':replay?'Practice replay. Your original result stays the same.':r.practice?'Earlier case. This round won’t change your streak.':friend&&!r.done?'A friend played this case. Finish to compare your results.':'Your first answers count. Take as much time as you need.';
- $('dayNew').hidden=d===globalDay();
- if(r.done){renderDayResult();dayClock();return}
- const i=r.picks.length-(r.feedback?1:0),q=c.steps[i],pick=r.picks[i];
- const order=dayShuffle([0,1,2],d+'/'+i);
- $('dailyGame').innerHTML='<div class="day-progress">'+dayGrid(bits)+'<span>Decision '+(i+1)+' of 3</span></div>'+
-  '<h1 id="dayHeading" tabindex="-1">'+esc(c.title)+'</h1><p class="day-scene">'+esc(c.scene)+'</p>'+
-  '<fieldset><legend>'+esc(q.ask)+'</legend>'+order.map((v,k)=>{
-    const mark=r.feedback?(v===0?'right':v===pick?'miss':''):'';
-    return '<button data-daily-choice="'+v+'" class="day-answer '+mark+'" '+(r.feedback?'disabled':'')+'><b aria-hidden="true">'+(mark==='right'?'✓':mark==='miss'?'×':'ABC'[k])+'</b><span>'+esc(q.choices[v])+(mark?'<small>'+(v===pick?'Your answer · ':'')+(v===0?'Correct':'Review')+'</small>':'')+'</span></button>';
-  }).join('')+'</fieldset>'+
-  (r.feedback?'<div tabindex="-1" id="dayFeedback" class="day-feedback '+(pick?'review':'')+'"><strong>'+(pick?'Worth remembering':'That’s right')+'</strong><p>'+esc(q.why)+'</p></div><button class="primary day-main" id="dailyNext">'+(i===2?'See my result':'Next decision →')+'</button>':'');
- $('dailyGame').querySelectorAll('[data-daily-choice]').forEach(b=>b.onclick=()=>dayChoose(i,+b.dataset.dailyChoice));
- if($('dailyNext'))$('dailyNext').onclick=()=>dayAdvance(i);
-}
-function dayShareText(){
- const {date:d,record:r}=dailySession;
- return dayURL(d)+'&r='+dayBits(r)+(r.practice?'&p=1':'');
 }
 async function shareDayText(text,native,status,field){
  const say=t=>{if(status)status.textContent=t};
@@ -13402,63 +11706,6 @@ async function shareDayText(text,native,status,field){
  field.hidden=false;field.value=text;field.focus();field.select();
  let ok=false;try{ok=document.execCommand('copy')}catch{}
  say(ok?'Copied. Paste it into your group chat.':'Select and copy the link to share it.');
-}
-function renderDayResult(){
- const {date:d,record:r,friend,replay,friendPractice}=dailySession,c=dayCase(d),bits=dayBits(r),stats=dayStats();
- const row=(label,b)=>'<div class="day-line"><strong>'+label+'</strong>'+dayGrid(b)+'<b>'+dayScore(b)+'/3</b></div>';
- const missed=r.picks.findIndex(x=>x!==0),key=missed<0?2:missed;
- const card=byCard.get(c.card);
- const simId=({stroke:'stroke','dropped-mug':'stroke','heart-attack':'acs',asthma:'asthma',allergy:'anaphylaxis',garden:'anaphylaxis',choking:'choking',seizure:'seizure',recovery:'seizure','low-sugar':'hypoglycemia','glucose-kit':'hypoglycemia',opioids:'opioid',heat:'heatstroke',glass:'art-bleed'})[c.id];
- const related=byCard.get('fc-'+simId)||card;
- $('dailyGame').innerHTML='<section id="dailyResult"><h1 id="dayHeading" tabindex="-1">'+esc(c.topic)+'</h1>'+
- row(r.practice?'Practice':'You',bits)+(friend?row(friendPractice?'Friend (practice)':'Friend',friend):'')+
- '<p class="day-small">✓ Correct &nbsp; × Review'+(friend?' · Shared scores are self-reported.':'')+'</p>'+
- '<div class="day-feedback"><strong>'+(missed<0?'Remember this':'One to review')+'</strong><p>'+esc(c.steps[key].why)+'</p></div>'+
- '<div class="day-actions"><button class="primary" id="dailyShare">Challenge a friend</button><button id="dailyCopy">Copy link</button></div>'+
- '<p id="dayShareStatus" role="status" class="day-small">Friends see your three marks after they play. The link contains no name or answer text.</p>'+
- '<div class="day-follow"><strong>Keep practising</strong><div class="day-more"><button data-grade="1">Treat a patient · Daily calls</button>'+(related?.sim?'<button class="primary" id="daySim">Try the related patient</button>':'')+
- (card?'<button id="dayCard">Study '+esc(card.term)+'</button>':'')+
- '<button id="dailyCardsNext">Three quick cards</button><button id="dayWall">Open the Wall</button></div></div>'+
- '<div class="day-stats"><span><b>'+stats.streak+'</b>Day streak</span><span><b>'+stats.best+'</b>Best streak</span><span><b>'+stats.played+'</b>Days played</span></div>'+
- '<p class="day-small">Finish a daily case to keep your streak, whatever your score. Next case in <span data-day-clock></span> (00:00 UTC).</p>'+dayWeek(d)+
- '<details class="day-review"><summary>Review all three decisions</summary><p>'+esc(c.scene)+'</p>'+c.steps.map((q,i)=>'<h3>'+esc(q.ask)+'</h3><p>Your answer · '+esc(q.choices[r.picks[i]])+'</p>'+(r.picks[i]?'<p><b>Best choice</b> · '+esc(q.choices[0])+'</p>':'')+'<p>'+esc(q.why)+'</p>').join('')+'</details>'+
- '<p class="day-small">Read more · <a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source)+'</a> (online)</p>'+
- '<div class="day-more"><button id="dailyPractice">Replay for practice</button>'+
- (replay?'<button id="dayOriginal">See original result</button>':'')+'</div>'+
- '<label for="dailyText" class="day-small">Your comparison link</label><textarea id="dailyText" rows="2" readonly></textarea></section>';
- $('dailyText').value=dayShareText();
- $('dailyGame').querySelectorAll('[data-play-date]').forEach(b=>b.onclick=()=>openDaily(b.dataset.playDate));
- for(const id of ['dailyShare','dailyCopy'])$(id).onclick=()=>shareDayText(dayShareText(),id==='dailyShare',$('dayShareStatus'),$('dailyText'));
- $('dailyPractice').onclick=()=>openDaily(d,friend,true,friendPractice);
- if($('dayOriginal'))$('dayOriginal').onclick=()=>openDaily(d,friend,false,friendPractice);
- const explore=fn=>{dayHash('');dailySession=null;phase='lobby';renderLobby();show('scr-lobby');fn()};
- $('dailyCardsNext').onclick=()=>explore(fcQuick);
- $('dayWall').onclick=()=>explore(()=>llBay('wall'));
- if($('daySim'))$('daySim').onclick=()=>explore(()=>launchCardSim(related));
- if($('dayCard'))$('dayCard').onclick=()=>explore(()=>{
-  fcOpenCard(card);
- });
-}
-function initDay(){
- dayReady=true;dayHomeRender();dayClock();
- $('dayTheme').onclick=()=>setTheme(META.theme==='dark'?'light':'dark');
- $('playDaily').onclick=()=>openDaily();
- $('dailyHome').onclick=leaveDay;$('dayNew').onclick=()=>openDaily();
- $('yesterdayDaily').onclick=()=>openDaily(dayISO(Date.now()-DAY_MS));
- for(const id of ['inviteDaily','copyInvite'])$(id).onclick=()=>shareDayText(dayURL(globalDay()),id==='inviteDaily',$('inviteStatus'),$('inviteText'));
- window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#daily'))readDayLink();else if(phase==='daily'&&!location.hash.startsWith('#ranked='))leaveDay()});
- window.addEventListener('storage',e=>{
-  if(e.key!=='mta_save')return;
-  try{META.challenge=cleanChallenge(JSON.parse(e.newValue||'{}').challenge)}catch{return}
-  dayHomeRender();
-  if(phase==='daily'&&dailySession&&!dailySession.replay){
-   const r=META.challenge[dailySession.date];
-   if(!r){if(dailySession.record.picks.length)leaveDay();return}
-   if(JSON.stringify(r)!==JSON.stringify(dailySession.record)){dailySession.record=r;renderDay()}
-  }
- });
- document.addEventListener('visibilitychange',dayClock);
- setInterval(dayClock,1000);readDayLink();
 }
 // BEGIN DAILY RULES
 // Shared by the offline simulator and leaderboard. Only short event codes and
@@ -13798,8 +12045,8 @@ function renderRankAAR(p){
 function rankOpen(date,tier){
  const spec=rankedSpec(date,tier);if(!spec||!dayValid(date)||date>globalDay())return;
  const hash='#ranked='+date+'&tier='+tier,old=date!==globalDay();
- dailySession=null;phase='ranked';dayHash(hash);show('scr-ranked');
- $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily calls</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready. To wait for the crew, hold the countdown for 12× speed. Release to slow down.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+'<div class="day-actions"><button id="rankRead">Load global top 10</button></div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Qualifying scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Daily scores expire after about 30 days. Ratings persist. Your practice notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
+ phase='ranked';dayHash(hash);show('scr-ranked');
+ $('rankShell').innerHTML='<div class="day-top"><button id="rankBack">← LifeLine</button><strong>Daily Emergency Scenario</strong></div><section class="day-sheet"><span class="eyebrow">'+dayLabel(date)+' · UTC</span><div class="grades">'+rankNames.slice(1).map((n,i)=>'<button data-grade="'+(i+1)+'" aria-pressed="'+(i+1===tier)+'">'+n+'</button>').join('')+'</div><h1 tabindex="-1" id="rankTitle">'+esc(spec.title)+'</h1><p>'+esc(spec.scene)+'</p><h2>Your handoff checklist</h2><ul>'+spec.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Check that the scene is safe. Use the patient view and your kit. Let each action finish. Once you’ve called for help, choose <b>Hand off now</b> when ready. To wait for the crew, hold the countdown for 12× speed. Release to slow down.</p><div class="day-actions"><button class="primary" id="rankStart">Start '+rankNames[tier]+' call →</button><button id="rankCopy">Copy link</button></div><textarea id="rankText" readonly hidden aria-label="Daily call link"></textarea><p role="status" id="rankMsg"></p><p class="day-small">Fictional training for a simulated responder. Colours are game difficulty. In a real emergency call local emergency services, follow dispatcher instructions and work within your training.</p></section><section class="day-sheet" id="rankBoard"><h2>Global leaderboard · '+rankNames[tier]+'</h2>'+(old?'<p>This board closed at midnight UTC. You can still practise the case.</p><button id="rankToday">Open today’s call</button>':'<p>Finish every step and hand off safely to qualify. Higher accuracy wins. If scores match, the faster simulated time wins. Identical runs share a rank.</p><p class="day-small">Accuracy reflects the game’s treatment and sequence rules. The server checks submitted actions. It cannot verify who played or assess real medical skill.</p>'+'<div class="day-actions"><button id="rankRead">Load global top 10</button></div><p class="day-small">Online only. Posting sends action codes, simulated times and a random browser ID. Your generated name stays the same across days. Qualifying scores are public today. Loading also uses your ID if you’ve posted before. Cloudflare processes your IP to limit requests. Daily scores expire after about 30 days. Ratings persist. Your practice notes stay here.</p><p role="status" id="rankStatus"></p><div id="rankRows"></div>')+'</section>';
  seedDetail(spec);$('rankTitle').focus({preventScroll:true});
  $('rankBack').onclick=()=>{dayHash('');phase='title';show('scr-title')};
  if(old){$('rankStart').textContent='Replay archived call';$('rankStart').onclick=()=>{if(date>=globalDay())return;dayHash('');startRanked(tier,date)}}
@@ -13827,14 +12074,21 @@ function initRank(){
  document.addEventListener('click',e=>{const b=e.target.closest('button[data-grade]');if(b)rankOpen(b.closest('#rankShell')?new URLSearchParams(location.hash.slice(1)).get('ranked'):globalDay(),Number(b.dataset.grade))});
  function route(){
   const q=new URLSearchParams(location.hash.slice(1));
-  if(!q.has('ranked')||['game','mci'].includes(phase))return;
+  if(['game','mci'].includes(phase))return;
+  // Retired quiz links never start a rated attempt or reuse a friend's answers.
+  if(q.has('daily')){
+   dayHash('');phase='title';show('scr-title');
+   toast('The daily quiz has retired. Choose a colour to play today’s DES.');
+   return;
+  }
+  if(!q.has('ranked'))return;
   const d=q.get('ranked')==='today'?globalDay():q.get('ranked'),t=Number(q.get('tier'));
   if(!rankedSpec(d,t)||!dayValid(d)||d>globalDay()){dayHash('');toast('This daily call is unavailable.');return}
   rankOpen(d,t);
  }
  window.addEventListener('hashchange',route);route();
  let today=globalDay();
- setInterval(()=>{const d=globalDay();if(today!==d){today=d;if(phase==='ranked')route()}},1000);
+ setInterval(()=>{const d=globalDay();if(today!==d){today=d;llMarkCalls();if(phase==='ranked')route()}},1000);
 }
 
 

@@ -10,7 +10,7 @@ async function exercise(browser,mobile){
   p.on('pageerror',e=>errors.push(String(e)));
   await p.clock.install({time:new Date('2026-12-09T12:00:00Z')});
   await p.goto(file);
-  await p.waitForSelector('#playDaily',{state:'attached'});
+  await p.waitForSelector('#btnEnter',{state:'attached'});
   await p.clock.pauseAt(new Date('2026-12-09T12:01:00Z'));
   const tick=ms=>p.clock.runFor(ms);
   const time=()=>p.evaluate(()=>S.t);

@@ -18,14 +18,14 @@ console.log(await page.evaluate(()=>{
  let a=[];
  for(const [tier,key] of [[1,'choking'],[1,'anaphylaxis'],[2,'openChest']]){
  const tpl=SCEN[tier].find(t=>t.inj.includes(key));
- const cfg=Object.assign(promoteTemplate(tpl),{moi:tpl.moi,injuries:tpl.inj.slice(),vol:tpl.vol,temp:tpl.temp,daily:{date:key,track:'everyday',label:'Daily'}});
+ const cfg=Object.assign(promoteTemplate(tpl),{moi:tpl.moi,injuries:tpl.inj.slice(),vol:tpl.vol,temp:tpl.temp});
  startGame(tier,cfg);S.paused=false;callEvac();check(S.evac.eta===60,'timer');tick(10);handoff();showAAR();
- check(S.score===30&&META.history.at(-1).out==='gaps'&&META.dailyDone[key+':everyday'].out==='gaps','passive '+key+' '+JSON.stringify(S.review));
- buildSessionRecord(S);check($('srBox').textContent.includes('actions to review')&&buildDailyShareText(S).includes('actions to review'),'export');
+ check(S.score===30&&META.history.at(-1).out==='gaps','passive '+key+' '+JSON.stringify(S.review));
+ buildSessionRecord(S);check($('srBox').textContent.includes('actions to review'),'export');
  a.push([key,S.score,S.review.concerns]);
  }
  begin(15);callEvac();tick(120.2);check(S.over==='handoff'||S.over==='dead','automatic end');
- begin(17);return ['20 passive routes, treated 15/17, three passive daily regressions, timed ending',a];
+ begin(17);return ['20 passive routes, treated 15/17, three passive practice regressions, timed ending',a];
 }));
 await page.evaluate(()=>{$('btnEvac').click();S.paused=false;});
 await page.locator('#btnHandoff').click({timeout:3500});await page.locator('#btnConfirmNo').click({timeout:3500});
