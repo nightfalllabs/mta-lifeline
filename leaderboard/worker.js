@@ -29,7 +29,9 @@ async function apiBoard(db,date,tier,player) {
   if (player) statements.push(db.prepare(`SELECT p.*,
     1 + (SELECT COALESCE(SUM(n),0) FROM score_counts WHERE day=p.day AND tier=p.tier AND score>p.score)
       + (SELECT COUNT(*) FROM runs r WHERE r.day=p.day AND r.tier=p.tier AND r.score=p.score
-         AND (r.accuracy,r.completion,-r.time_ms)>(p.accuracy,p.completion,-p.time_ms)) AS place
+         AND (r.accuracy>p.accuracy
+           OR (r.accuracy=p.accuracy AND r.completion>p.completion)
+           OR (r.accuracy=p.accuracy AND r.completion=p.completion AND r.time_ms<p.time_ms))) AS place
     FROM runs p WHERE p.day=? AND p.tier=? AND p.player=?`).bind(...args,player));
   const batches=await db.batch(statements);
   const total=batches[0].results[0].total, own=batches[2]?.results[0];
@@ -184,9 +186,12 @@ export default {
     // Midnight UTC publishes all four. Later hourly ticks repair missed jobs.
     const day=new Date(_event.scheduledTime??Date.now()).toISOString().slice(0,10);
     await dailyCases(env.DB,day,true);
-    // Keep today and the previous 29 UTC dates. Bound cleanup work per hourly invocation.
+    // Keep today and the previous 29 UTC dates. Bound cleanup work per hourly invocation (<=2500 rows/hr).
     const oldest=new Date(Date.now()-29*86400000).toISOString().slice(0,10);
-    await env.DB.prepare('DELETE FROM runs WHERE rowid IN (SELECT rowid FROM runs WHERE day<? ORDER BY day LIMIT 500)').bind(oldest).run();
+    for(let i=0;i<5;i++){
+      const res=await env.DB.prepare('DELETE FROM runs WHERE rowid IN (SELECT rowid FROM runs WHERE day<? ORDER BY day LIMIT 500)').bind(oldest).run();
+      if((res?.meta?.changes||0)<500) break;
+    }
   }
 };
 // Integer thresholds are generated here so D1 needs no optional SQLite math

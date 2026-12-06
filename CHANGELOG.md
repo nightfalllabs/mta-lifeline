@@ -1,8 +1,18 @@
 # MTA LifeLine changelog
 
-[v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
+[v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
 
 Older entries describe how LifeLine worked at the time. See the [README](README.md) for the current rules.
+
+## v0.9.9
+
+6 December 2026 · [Release and download](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.9)
+
+- The monitor clears old traces when you disconnect a sensor, rewind or start another patient. Temperature readings, colours and warnings now agree.
+- The app skips redraws when panels haven’t changed and stops drawing waveforms while paused or disconnected.
+- Revised the choking, nosebleed, burn and allergic reaction guidance. The wound packing lesson explains where the game gets its three-minute wait. Glucose goals show both mmol/L and mg/dL.
+- Airway tools check your kit before affecting the patient. The fluid limit for hypertonic saline now scales with the patient’s blood volume.
+- The leaderboard can clear up to 2,500 expired scores per hour. The scoring rules, tie breakers, Elo and daily seeds are unchanged.
 
 ## v0.9.8
 

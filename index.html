@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.8 · Daily First Aid</title>
+<title>MTA: LifeLine v0.9.9 · Daily First Aid</title>
 <meta property="og:title" content="LifeLine · Daily First Aid">
 <meta property="og:description" content="Play the same first aid case as your friends. Make three decisions and compare your results. A new case opens at midnight UTC.">
 <meta property="og:type" content="website">
@@ -1323,11 +1323,15 @@ details.lib-roots[open] summary{margin-bottom:12px;}
  #bay-cards .wall-hero-row .eyebrow{display:none}
  #fcQueueSeg{flex-wrap:wrap}
 }
-</style>
-<style>.rank-feature{border-top-color:var(--line);margin:8px auto 15px}
+.rank-feature{border-top-color:var(--line);margin:8px auto 15px}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
-.grades button[data-grade]{border-left:7px solid var(--stripe);padding:12px 5px}
-[data-grade="1"]{--stripe:#3ba276}[data-grade="2"]{--stripe:#d7a324}[data-grade="3"]{--stripe:#da5755}[data-grade="4"]{--stripe:#11151d}
+.grades button[data-grade]{background:var(--fill);color:white;border:2px solid var(--edge,var(--fill));padding:12px 5px;font-weight:800;min-height:54px}
+.grades button[data-grade="1"]{--fill:#117447}
+.grades button[data-grade="2"]{--fill:#ffcb39;color:#191704}
+.grades button[data-grade="3"]{--fill:#be3039}
+.grades button[data-grade="4"]{--fill:#06080b;--edge:#939eae}
+.grades button[data-grade]:hover{filter:brightness(1.09)}
+.grades button[data-grade]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .grades [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 #rankShell h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.12;margin:18px 0 8px}
 #rankShell h2,#rankAAR h2{font-size:1.24rem;margin:12px 0 6px}
@@ -1337,21 +1341,12 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #rankShell textarea{width:100%}
 .rank-row{padding:11px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-variant-numeric:tabular-nums}
 .rank-row span{width:100%;font-size:.9rem}
+#overallRows .rank-row small{display:inline-block;margin-right:14px}
 #rankAAR{margin:12px auto}
 #rankAAR .met{color:var(--tg-ink)}
 #critlist[data-progress]{max-height:180px;overscroll-behavior:contain}
 #critlist[data-progress] .unmet{color:var(--dim)}
 @media(max-width:510px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><style>
-.grades button[data-grade]{background:var(--fill);color:white;border:2px solid var(--edge,var(--fill));font-weight:800;min-height:54px}
-.grades button[data-grade="1"]{--fill:#117447}
-.grades button[data-grade="2"]{--fill:#ffcb39;color:#191704}
-.grades button[data-grade="3"]{--fill:#be3039}
-.grades button[data-grade="4"]{--fill:#06080b;--edge:#939eae}
-.grades button[data-grade]:hover{filter:brightness(1.09)}
-.grades button[data-grade]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#overallRows .rank-row small{display:inline-block;margin-right:14px}
-</style><style>
 .ll-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
 .ll-line svg{flex:none}
 .ll-line>div{flex:1;min-width:120px;overflow-wrap:anywhere}
@@ -1361,7 +1356,6 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #llStatus,#llResult{overflow-wrap:anywhere}
 #llStart{border:2px solid #9172de}
 #llResult{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
-</style><style>
 #seedArchive{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 #seedArchive summary{cursor:pointer;font-weight:bold;padding:9px 0}
 #seedArchive input{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:10px;max-width:100%;min-width:0;color-scheme:normal}
@@ -1379,7 +1373,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.8</span>
+      <span class="ver-pill mono">v0.9.9</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1462,7 +1456,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.8 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.9 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1780,7 +1774,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.8 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.9 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -2520,7 +2514,7 @@ const INJ={
  faceTrauma:{id:'faceTrauma',site:'head',name:'Facial trauma — blood in the airway',look:'The middle of the face is caved in and full of blood. They are choking on it and trying to sit forward.',vessel:'cap',rate:0.4,airwayBlood:true,
    fix:'Suction. Then NPA — unless the skull base looks broken.'},
  tbiHead:{id:'tbiHead',site:'head',name:'Closed head injury — rising intracranial pressure',look:'A deep dent in the skull above the ear. They were speaking to you when you arrived and are making less sense every time you ask.',vessel:null,tbi:true,
-   fix:'You cannot drain this in the field. Cerebral perfusion = MAP \u2212 ICP, so keep the pressure UP, keep them oxygenated, ventilate, give hypertonic saline \u2014 and fly. Permissive hypotension is the WRONG call here.'},
+   fix:'Arrange urgent transport. Prevent low oxygen and low blood pressure. Support breathing if needed. In this simulation, advanced crews reserve hypertonic saline for signs of herniation. Real crews follow local protocols.'},
  burnTrunk:{id:'burnTrunk',site:'chestL',name:'Major burns ~40% TBSA, smoke inhalation',look:'The skin across the chest and one arm is charred black and leathery in the middle, wet and blistered at the edges. They cannot feel you touching the worst of it.',vessel:null,burnTBSA:40,inhalation:true,
    fix:'Burns flip the fluid rule — they need volume, not permissive hypotension. Current TCCC uses the USAISR RULE OF TEN, not Parkland: %TBSA x 10 = mL/hr to start (adult 40-80 kg), and only once burns exceed 20% TBSA. Stop the burning, cover for warmth, protect the airway before the soot swells it shut.'},
  hemoChest:{id:'hemoChest',site:'chestR',name:'Penetrating chest — massive hemothorax',look:'A hole in the chest with surprisingly little blood outside it. They are working harder to breathe every minute and their lips are going grey.',vessel:'art',rate:5.5,chest:true,hemothorax:true,internal:true,
@@ -2553,17 +2547,17 @@ const INJ={
  dislocShoulder:{id:'dislocShoulder',site:'armL',name:'Anterior shoulder dislocation',look:'The shoulder has lost its round shape \u2014 there is a hollow under the point of it, and they are holding the arm away from their body, refusing to move it.',vessel:null,fract:true,
    fix:'Immobilize in the position of comfort, analgesia. Reduction is in-hospital unless trained and protocol allows.'},
  burnExtremity:{id:'burnExtremity',site:'armR',name:'Partial-thickness burn, ~15% TBSA',look:'The forearm is red, wet and blistering, and it is agony to them \u2014 they flinch before you make contact.',vessel:null,burnTBSA:15,
-   fix:'Stop exposure and cool the affected area with clean cool water for at least 10 minutes. Remove jewellery and loose clothing, never stuck material. Cover loosely after cooling, prevent chilling and seek urgent medical help for extensive or serious burns.'},
+   fix:'Stop exposure and cool the affected area with clean cool running water for 10 to 20 minutes (ideally 20 minutes when tolerated). Remove jewellery and loose clothing, never stuck material. Cover loosely after cooling, prevent chilling and seek urgent medical help for extensive or serious burns.'},
  odResp:{id:'odResp',site:'head',name:'Opioid toxidrome — respiratory depression, pinpoint pupils',look:'Barely breathing \u2014 slow, shallow gasps with long gaps. Blue at the lips, and the pupils are tiny pinpricks.',vessel:null,
    fix:'Support breathing FIRST (rescue breaths / BVM), then naloxone. It wears off before the opioid does \u2014 re-dose and keep ventilating.'},
  anaphylaxis:{id:'anaphylaxis',site:'head',name:'Anaphylaxis — laryngeal edema, bronchospasm, distributive shock',look:'The face and lips are swelling as you watch. Blotchy red weals over the chest, a high whistle on every breath in, and they are clawing at their collar.',vessel:null,
-   fix:'Intramuscular epinephrine (auto-injector, mid-outer thigh) is the ONLY first-line drug. Lie them flat. No response in 5 min \u2192 second dose.'},
+   fix:'Give epinephrine immediately using the auto-injector on the outer mid-thigh. Call emergency services. Keep them lying down, or sitting supported if breathing is difficult. Do not let them stand or walk. If symptoms have not improved after 5 minutes, give a second dose if available.'},
  heatStroke:{id:'heatStroke',site:'chestL',name:'Suspected exertional heat stroke — heat exposure with altered mental state',look:'Very hot to the touch, with sweat soaking their clothing. They are confused, staggering, and looking straight through you.',vessel:null,
    fix:'Call 9-1-1 and start rapid cooling while help is arranged. Altered mental state after heat exposure is an emergency even if sweating. Follow EMS directions; do not delay cooling to obtain a temperature.'},
  drowning:{id:'drowning',site:'head',name:'Drowning — asphyxial (hypoxic) arrest, water aspiration',look:'Soaked through and blue around the mouth. Not breathing. Foam at the lips.',vessel:null,
    fix:'After safe rescue, call 9-1-1. If not breathing normally, provide CPR with breaths and use an AED as soon as available. Ventilation is important; return of circulation is not guaranteed.'},
  choking:{id:'choking',site:'head',name:'Foreign-body airway obstruction — complete, silent',look:'Both hands at the throat. No sound at all \u2014 no cough, no wheeze, nothing. The face is going purple.',vessel:null,
-   fix:'Conscious: 5 back blows, then 5 abdominal thrusts, repeat. If they go unconscious: lower them, start CPR, and look in the mouth between cycles \u2014 compressions expel it.'},
+   fix:'If an adult cannot speak or cough effectively, call emergency services. Alternate up to 5 back blows with up to 5 abdominal thrusts. Use chest thrusts in late pregnancy or if you cannot reach around them. Stop if the blockage clears. If they become unresponsive, lower them safely and start CPR. Before breaths, remove only a visible object. Never sweep blindly.'},
  inhalation:{id:'inhalation',site:'head',name:'Smoke inhalation — airway swelling, minimal cutaneous burn',look:'Barely a mark on the skin. But there is soot around the mouth, the voice is croaking, and each breath is noisier than the one before.',vessel:null,burnTBSA:5,inhalation:true,
    fix:'High-flow oxygen. The danger is the airway swelling shut — secure it before it does. Suspect CO and cyanide.'},
  // ---- v0.7.2: expanded trauma roster ----
@@ -3895,7 +3889,7 @@ const DIAG=[
    if(ch){
      const side=ch.site==='chestL'?'left':'right', opp=ch.site==='chestL'?'right':'left';
      if(ch.hemothorax) logEv('dx','Breath sounds absent and dull to percussion on the '+side+' \u2014 fluid/blood filling the pleural space, not air.','warn');
-     else if(S.tensionP>0.15) logEv('dx','Breath sounds ABSENT on the '+side+'. Trachea shifting '+opp+'. Tension physiology building.','warn');
+     else if(S.tensionP>0.15) logEv('dx','Breath sounds ABSENT on the '+side+' \u2014 tension physiology building (tracheal deviation is a late inspection/palpation sign; do not wait for it).','warn');
      else if(ch.closedChest) logEv('dx','Diminished breath sounds on the '+side+' with an intact chest wall \u2014 watch closely for tension.','warn');
      else logEv('dx','Diminished breath sounds on the '+side+' \u2014 penetrating chest wound physiology.','warn');
    } else if(lung){
@@ -3904,7 +3898,8 @@ const DIAG=[
    } else logEv('dx','Breath sounds clear and equal bilaterally.');
  }},
  {id:'thermo',nm:'Thermometer',hands:1,secs:4,run(){ S.lastTemp=S.temp; S.lastTempT=S.t;
-   logEv('dx','Core temp: '+S.temp.toFixed(1)+' °C'+(S.temp<35?' — hypothermic. Clotting is failing.':''), S.temp<35?'warn':''); }},
+   const tNote=S.temp>=40?' — severe hyperthermia (heat-stroke range). Cool immediately!':S.temp>=38.5?' — elevated core temperature.':S.temp<35?' — hypothermic. Cold can impair clotting.':'';
+   logEv('dx','Core temp: '+S.temp.toFixed(1)+' °C'+tNote, tempAlarm(S.temp)==='crit'?'bad':tempAlarm(S.temp)); }},
  {id:'glu',nm:'Glucometer',hands:1,secs:5,run(){
    S.lastGluT=S.t;
    if(S.bgl!=null){ S.lastGlu=Math.round(S.bgl);
@@ -4027,8 +4022,8 @@ const BAG=[
      if(j.ctl.packed&&!j.ctl.dressed){
        const got=Math.round(j._pressAccum);
        logEv('phys', got<180
-         ? 'Packed gauze, pressure off after '+got+' s. Doctrine is three full minutes — let go early and the clot never forms. It will rebleed.'
-         : 'Packed and held the full three minutes. That clot will hold.', got<180?'warn':'good'); }
+         ? 'Packed gauze, pressure off after '+got+' s. This simulation requires three uninterrupted minutes. Watch for bleeding.'
+         : 'Packed and held the full three minutes. Recheck for bleeding.', got<180?'warn':'good'); }
      return; }
    if(handsFree()<1){ toast('No free hand to hold pressure.','warnc'); return; }
    occupyHands(1,pressureHand(j)); j.ctl.pressure=true; j._pressT=S.t;
@@ -4064,7 +4059,7 @@ const BAG=[
   act(){ const j=S.injuries.find(x=>x.ctl.tq&&x.ctl.tqTight<0.5); if(!j)return;
    j.ctl.tqTight=1; j.ctl.tqT=0; j.ctl.tqLife=rnd(100,170);
    logEv('tx','Windlass re-cranked. Dry again.','good'); }},
- {id:'hemo',tab:'M',nm:'Hemostatic packing',ds:'Pack the tract tight, then hold HARD pressure for a full 3 MINUTES before you dress it. Less than that and the clot has not formed.',hands:2,secs:10,item:'hemo',
+ {id:'hemo',tab:'M',nm:'Hemostatic packing',ds:'In this simulation, pack the wound and hold firm pressure for 3 minutes before dressing it. Real products have their own instructions. Recheck for bleeding.',hands:2,secs:10,item:'hemo',
   act(){
    const j=targetInjury(x=>x.vessel&&x.exposed&&!x.ctl.packed&&!x.ctl.tq,'No exposed bleeding wound selected.');
    if(!j) return;
@@ -4088,8 +4083,8 @@ const BAG=[
    if(j.ctl.pressure){ j.ctl.pressure=false; releaseHands(pressureHand(j)); }
    if(j.vessel==='art'&&!j.ctl.packed) logEv('tx','Dressing on — but a bandage alone won\u2019t hold an artery. It needs packing underneath. It will seep.','warn');
    else if(!held&&j.ctl.packed){
-     logEv('tx','Dressing on — but you held pressure for only '+Math.round(heldFor)+' s. Hemostatic gauze needs a full three minutes of hard pressure before the clot will stay. This is going to seep under the bandage.','warn');
-     seqError('packShortHold','Packing dressed after '+Math.round(heldFor)+' s of pressure — doctrine is at least 3 minutes, uninterrupted.');
+     logEv('tx','Dressing on — but you held pressure for only '+Math.round(heldFor)+' s. The game requires three full minutes. Check for continued bleeding.','warn');
+     seqError('packShortHold','Packing dressed after '+Math.round(heldFor)+' s of pressure — this case requires 3 minutes, uninterrupted.');
      j._fragile=true; }
    else logEv('tx','Pressure dressing secured. Your hand is free.','good'); }},
  {id:'binder',pro:true,tab:'M',nm:'Pelvic binder',ds:'Closes the pelvic ring. The only way to slow blood you can\u2019t see.',hands:2,secs:9,item:'binder',
@@ -4102,23 +4097,25 @@ const BAG=[
   act(){ if(S.airwayBloodLvl<0.1&&!(S.vomitT>0)){ logEv('dx','Airway is clear on suction.'); return; }
    S.airwayBloodLvl=0; S.vomitT=0; S.suctionedT=S.t; logEv('tx','Airway suctioned clear.','good'); }},
  {id:'npa',pro:true,tab:'A',nm:'NPA — nasal airway',ds:'Tolerated by patients with a gag. NOT with basilar skull fracture signs.',hands:1,secs:3,item:'npa',
-  act(){ if(S.skullFx){ useItem('npa'); seqError('npaSkull','NPA placed with basilar skull fracture signs (raccoon eyes / fluid from the ear). That tube can pass where no tube should go.');
+  act(){ if(!needItem('npa'))return;
+   if(S.skullFx){ useItem('npa'); seqError('npaSkull','NPA placed with basilar skull fracture signs (raccoon eyes / fluid from the ear). That tube can pass where no tube should go.');
      logEv('phys','Resistance, then a sickening give. Wrong call — the skull base is broken.','bad'); return; }
-   if(!needItem('npa'))return; useItem('npa'); S.adjunct='npa';
+   useItem('npa'); S.adjunct='npa';
    logEv('tx','NPA seated. Airway supported.','good'); }},
  {id:'opa',pro:true,tab:'A',nm:'OPA — oral airway',ds:'ONLY for the unresponsive. A gag reflex will reject it violently.',hands:1,secs:3,item:'opa',
-  act(){ if(S.gag || S.avpu!=='U' || S.seizure>0){ useItem('opa'); S.vomitT=12; sfx.vomit();
+  act(){ if(!needItem('opa'))return;
+   if(S.gag || S.avpu!=='U' || S.seizure>0){ useItem('opa'); S.vomitT=12; sfx.vomit();
      seqError('opaGag','OPA in a patient with an intact gag reflex — they vomited and the airway is worse.');
      logEv('phys','They gag, retch — vomit floods the airway. Suction, now.','bad'); return; }
-   if(!needItem('opa'))return; useItem('opa'); S.adjunct='opa';
+   useItem('opa'); S.adjunct='opa';
    logEv('tx','OPA in — no gag. Airway supported.','good'); }},
  {id:'recovery',tab:'A',nm:'Recovery position',ds:'Gravity keeps the airway open. Mind the spine if mechanism is bad.',hands:2,secs:4,
   act(){ if(S.arrest||S.apnea||S.RR<8||S.respDep>0.5||S.fbao>0.85||S.seizure>0){toast('Recovery position requires normal breathing and no active convulsion. Open the airway and provide resuscitation as needed.','warnc');return;} S.recovery=true; S.supine=false;
    if(S.spineRisk) logEv('tx','Rolled to recovery position — accepted spine risk against a closing airway. Defensible.','warn');
    else logEv('tx','Recovery position — the tongue can\u2019t fall back now.','good'); }},
- {id:'thrusts',tab:'A',nm:'Back blows & abdominal thrusts',ds:'For a choking, conscious patient: 5 sharp back blows between the shoulder blades, then 5 abdominal thrusts. Repeat until it clears.',hands:2,secs:5,
+ {id:'thrusts',tab:'A',nm:'Back blows & abdominal thrusts',ds:'For severe choking in a responsive adult or child who cannot cough effectively. Call for help. Alternate up to 5 back blows and up to 5 abdominal thrusts. Stop if relieved or unresponsive.',hands:2,secs:5,
   act(){ if(!(S.fbao>0)){ logEv('dx','Nothing obstructing the airway — thrusts would only injure them. This is not a choking patient.','warn'); seqError('thrustsNoInd','Abdominal thrusts on a patient who is not choking.'); return; }
-   if(S.avpu==='U'){ logEv('phys','They\u2019re unconscious — thrusts need a standing patient. On the floor, chest compressions are what expels it now: start CPR and look in the mouth between cycles.','warn'); return; }
+   if(S.avpu==='U'){ logEv('phys','They\u2019re unconscious — thrusts are for a responsive person. Start CPR. Compressions may dislodge the object. Before breaths, remove only an object you can see. Never sweep blindly.','warn'); return; }
    if(S.fbao<=0.85){logEv('dx','The cough is effective. Encourage coughing, stay with them and watch closely; do not give thrusts while they can cough effectively.','good');return;}
    S.fbaoThrusts=(S.fbaoThrusts||0)+1;
    // each cycle has a rising chance to expel; a partial obstruction clears faster than a complete one
@@ -4216,8 +4213,8 @@ const BAG=[
    if(!(S.blownPupil || S.posturing || S.icp>=22)){
      seqError('htsNoHerniation','Hypertonic saline is for HERNIATION — a blown or asymmetric pupil, or posturing. TCCC states explicitly that it must not be given prophylactically, and that it is not a resuscitation fluid.');
      logEv('phys','No blown pupil, no posturing. You have given an osmotic load to a brain that was not herniating, and spent a dose you may need later.','warn');
-     S.TBV=Math.min(5200,S.TBV+120); return; }
-   S.icp=Math.max(8, S.icp-10); S.htsT=240; S.TBV=Math.min(5200,S.TBV+120);
+     S.TBV=Math.min(S.TBVnorm*1.06,S.TBV+120); return; }
+   S.icp=Math.max(8, S.icp-10); S.htsT=240; S.TBV=Math.min(S.TBVnorm*1.06,S.TBV+120);
    logEv('tx','Hypertonic saline in — the swelling eases and the brain gets its perfusion back. Temporary; fly them.','good'); }},
  {id:'txa',pro:true,tab:'C',nm:'TXA — tranexamic acid',ds:'2 g IV/IO slow push within 3 h of injury (never >3 h). Stabilizes clots.',hands:1,secs:6,item:'txa',
   act(){ if(!S.ivLine&&!S.ioLine){ toast('TXA needs a line.','warnc'); return; }
@@ -4271,12 +4268,12 @@ const BAG=[
    if(S.bgl!=null){ S._glucoseFed=true; S.bgl=Math.min(140, S.bgl+18);
      logEv('tx','Oral glucose swallowed by an alert patient who can swallow safely. The sugar starts to climb (slowly; oral takes minutes).','good'); }
    else logEv('dx','Glucose given. The trauma does not care.','warn'); }},
- {id:'dextrose',pro:true,tab:'MED',nm:'IV dextrose (D50)',ds:'The fix for a hypoglycemic who cannot take anything orally. Needs a line. Works regardless of consciousness.',hands:1,secs:4,item:'dextrose',
+ {id:'dextrose',pro:true,tab:'MED',nm:'IV dextrose (D10 / D50)',ds:'For hypoglycemia when swallowing is unsafe. Requires IV access. Concentration depends on local protocol.',hands:1,secs:4,item:'dextrose',
   act(){ if(!needItem('dextrose'))return;
    if(!S.ivLine&&!S.ioLine){ toast('No access — dextrose needs a line.','warnc'); return; }
    useItem('dextrose'); if(!S.dextroseGiven) S.checkedBeforeDextrose=S.lastGlu!=null; S.dextroseGiven++;
    if(S.bgl!=null){ S.bgl=Math.min(150, S.bgl+55);
-     logEv('tx','D50 in — the sugar comes up fast, and the mental status climbs back with it. In hypoglycemia this is the whole game.','good'); }
+     logEv('tx','IV dextrose in — the sugar comes up fast, and the mental status climbs back with it. In hypoglycemia this is the whole game.','good'); }
    else logEv('dx','Dextrose was not indicated by these findings. IV glucose has risks and requires a clinical protocol.','warn'); }},
  {id:'midazolam',pro:true,tab:'MED',nm:'Midazolam (benzo)',ds:'Terminates a seizure. IM or intranasal — no line needed, which is the point. Will not fix a hypoglycemic seizure.',hands:1,secs:4,item:'midazolam',
   act(){ if(!needItem('midazolam'))return; useItem('midazolam'); S.benzoDoses++; S.benzoT=120;
@@ -4367,7 +4364,7 @@ function handoffCriteria(){
     {k:'Allergic swelling reduced',ok:S.ana<0.2,only:!!S.hadAna},
     {k:'Breathing and oxygen level recovering',ok:!S.apnea&&S.RR>=6&&S.spo2>=90,only:!!(S.od||S.drown)},
     {k:'Within the simulated cooling range',ok:S.temp<39&&S.temp>=37,only:!!S.hyper},
-    {k:'Medical — blood glucose ≥ 3.9 mmol/L',ok:sugarOK, only:S.bgl!=null},
+    {k:'Medical — blood glucose ≥ 3.9 mmol/L (70 mg/dL)',ok:sugarOK, only:S.bgl!=null},
     {k:'Medical — seizure terminated',ok:szOK, only:!!S.hadSeizure},
     {k:'Assessment — head-to-toe survey complete',
      ok:SURVEY_REGIONS.every(r=>S.surveyed&&S.surveyed[r])},
@@ -4591,7 +4588,7 @@ const CODEX=[
   {
     "id": "bleed",
     "t": "Bleeding and burns",
-    "b": "<p>Apply firm direct pressure to external bleeding. For life-threatening limb bleeding, use a suitable tourniquet according to training and its instructions; never place it over a joint. Do not loosen it. Wound packing requires suitable anatomy and training; do not pack body cavities. The hemostatic-gauze model requires three minutes of pressure, while actual product directions govern practice.</p><p>Cool a burn with clean cool water for at least ten minutes. Remove loose items; leave stuck material. Cover after cooling and avoid chilling the whole person. Serious or extensive burns need urgent medical care.</p><p><a href=\"https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/comprehensive_guide_fa_cpr_en.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Canadian Red Cross — Comprehensive Guide for First Aid & CPR (2025)</a></p>"
+    "b": "<p>Apply firm direct pressure to external bleeding. For life-threatening limb bleeding, use a suitable tourniquet according to training and its instructions; never place it over a joint. Do not loosen it. Wound packing requires suitable anatomy and training; do not pack body cavities. The hemostatic-gauze model requires three minutes of pressure, while actual product directions govern practice.</p><p>Cool a burn with clean cool running water for 10 to 20 minutes (ideally 20 minutes when tolerated). Remove loose items; leave stuck material. Cover after cooling and avoid chilling the whole person. Serious or extensive burns need urgent medical care.</p><p><a href=\"https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/comprehensive_guide_fa_cpr_en.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Canadian Red Cross — Comprehensive Guide for First Aid & CPR (2025)</a></p>"
   },
   {
     "id": "airway",
@@ -4783,7 +4780,6 @@ function skinPalette(){
                             return { hi:'#e7d7c8', mid:'#d2bea9', lo:'#b39d87', lip:'#bd8c86', stroke:'#57493e' }; // early vasoconstriction
   return                           { hi:'#e8c9ae', mid:'#d3ab8b', lo:'#b58969', lip:'#c27b76', stroke:'#563f31' }; // healthy perfusion
 }
-function skinColor(){ return skinPalette().mid; }
 
 // Exact anatomical coordinates for all 35 injury archetypes in INJ.
 // Anterior view: Patient Right = X < 110, Patient Left = X > 110.
@@ -5477,10 +5473,14 @@ function vitAlarm(kind,p){
                    if(v<sbp0*0.68||v>sbp0*1.7) return 'crit'; if(v<sbp0*0.82||v>sbp0*1.5) return 'warn'; return ''; }
     case 'rr':   if(!(p.leads||p.pox)) return ''; { const v=p.RR;
                    if(v>rr0*2.1||v<rr0*0.45) return 'crit'; if(v>rr0*1.6||v<rr0*0.7) return 'warn'; return ''; }
-    case 'temp': if(p.lastTemp===null) return ''; { const v=p.lastTemp; if(v<34||v>39.5) return 'crit'; if(v<35||v>38.5) return 'warn'; return ''; }
+    case 'temp': return tempAlarm(p.lastTemp);
     case 'avpu': return p.arrest?'crit':p.avpu==='U'?'crit':p.avpu==='A'?'':'warn';
   }
   return '';
+}
+function tempAlarm(v){
+  if(v==null) return '';
+  return v<34||v>=40?'crit':v<35||v>=38.5?'warn':'';
 }
 function renderVitals(){
   /* ================================================================
@@ -5516,7 +5516,19 @@ function renderVitals(){
   }
   const age=t0=>Math.round(p.t-t0);
   // ---- monitor screen: exists only when a device that draws one is attached ----
-  const cv=$('monitorCv'); if(cv) cv.style.display=(p.leads||p.pox)?'block':'none';
+  const cv=$('monitorCv');
+  if(cv){
+    // Rewinding also replaces the patient. Discard traces from the old timeline.
+    const changed=cv._patient!==p;
+    if(changed || (cv._leads && !p.leads) || (cv._pox && !p.pox)){
+      if(changed || !p.leads) cv._ecg?.fill(null);
+      if(changed || !p.pox) cv._plt?.fill(null);
+      if(changed) cv._buf=-1;
+      cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+    }
+    cv._patient=p; cv._leads=p.leads; cv._pox=p.pox;
+    cv.style.display=(p.leads||p.pox)?'block':'none';
+  }
   const mh=$('monHead'); if(mh) mh.textContent=(p.leads||p.pox||p.cuff)?'Monitor':'Patient';
 
   // ---- FREE: what arm's length genuinely gives you ----
@@ -5531,7 +5543,7 @@ function renderVitals(){
     if(p.lastAvpu!==null){ const a=age(p.lastAvpuT), st=a>60;
       tile('avpu','RESPONSE', p.lastAvpu==='A'?'Alert':p.lastAvpu==='V'?'Voice':p.lastAvpu==='P'?'Pain only':'Unresponsive','',
         false, st?'stale \u2014 recheck':(a+'s ago'), p.lastAvpu==='A'?'#67e08a':p.lastAvpu==='U'?'#ff5d5d':'#ffc24d', true, st); }
-    if(p.skinFelt){ const skinQ = p.temp<35.6?'cool, pale':p.hyper&&p.temp>39.5?'very hot':p.diaphoretic?'cool, clammy':'warm, normal';
+    if(p.skinFelt){ const skinQ = p.temp<35.6?'cool, pale':p.hyper&&p.temp>39.5?(p.diaphoretic?'very hot, sweat-soaked':'very hot, dry'):p.diaphoretic?'cool, clammy':'warm, normal';
       tile('skin','SKIN', skinQ,'', false, 'to the touch', '#e8e2d0', true); }
   } else {
     // ---- CONTINUOUS: attached devices stream. Unattached devices do not exist here. ----
@@ -5553,7 +5565,8 @@ function renderVitals(){
       tile('avpu','AVPU', p.lastAvpu,'', false, st?'stale \u2014 recheck':('graded '+a+'s ago'),
         p.lastAvpu==='A'?'#67e08a':p.lastAvpu==='U'?'#ff5d5d':'#ffc24d', false, st); }
     if(p.lastTemp!==null){ const a=age(p.lastTempT), st=a>120;
-      tile('temp','TEMP', p.lastTemp.toFixed(1),'\u00b0', false, st?'stale \u2014 recheck':(a+'s ago'), '#e8e2d0', false, st); }
+      const tCol=({crit:'#ff5d5d',warn:'#ffc24d'})[tempAlarm(p.lastTemp)]||'#e8e2d0';
+      tile('temp','TEMP', p.lastTemp.toFixed(1),'\u00b0', false, st?'stale \u2014 recheck':(a+'s ago'), tCol, false, st); }
     if(p.lastGlu!=null && p.lastGluT>=0){ const a=age(p.lastGluT), st=a>180;
       tile('glu','GLU', (p.lastGlu/18).toFixed(1),'', false, st?'stale \u2014 recheck':(a+'s ago · mmol/L ('+p.lastGlu+' mg/dL)'),
         p.lastGlu<70?'#ffc24d':'#e8e2d0', false, st); }
@@ -5562,8 +5575,9 @@ function renderVitals(){
     if(p.leads && p.arrest) tile('rhythm','RHYTHM', (p.rhythm||'arrest').toUpperCase(),'', false, 'NO PULSE \u2014 CPR', '#ff5d5d', true);
     else if(p.leads && p.rhythm!=='sinus') tile('rhythm','RHYTHM', p.rhythm.toUpperCase(),'', false, 'non-sinus', '#ff5d5d', true);
   }
-  vb.innerHTML = T.length? '<div class="vgrid">'+T.join('')+'</div>'
+  const html = T.length? '<div class="vgrid">'+T.join('')+'</div>'
     : '<div class="vempty">Nothing measured yet \u2014 your eyes are on the patient. Assess to build the picture.</div>';
+  if(vb._html!==html){ vb._html=html; vb.innerHTML=html; }
 }
 function diagnosticInKit(d){return !!(S&&d&&(!d.env||S.env[d.env])&&!(S.bystanderView&&['cuff','pox','leads'].includes(d.id)));}
 function runDiagnostic(d){if(!S||phase!=='game'||S.over||S.paused)return;if(!diagnosticInKit(d)){toast('That assessment tool is not in this scenario kit.','warnc');return;}sfx.ui();if(d.secs>0)startChannel(d.nm,d.secs,d.hands,()=>{d.run();if(!['light','askBy','search'].includes(d.id))noteCheck(d.id);renderAll();});else{d.run();if(!['light','askBy','search'].includes(d.id))noteCheck(d.id);renderAll();}}
@@ -5656,17 +5670,24 @@ function renderBag(force){
 }
 function renderHands(){ renderHandsV08(); }
 function renderCrit(){
-  const cl=$('critlist'); if(!S.ranked){cl.innerHTML='';delete cl.dataset.progress}
-  if(S.ranked){const key=S.ranked.id+'/'+S.ranked.trace.length;if(cl.dataset.progress!==key){cl.dataset.progress=key;const y=cl.scrollTop;cl.innerHTML=rankGoals(rankedResult(S).goals);cl.scrollTop=y}}else if(S.hideMarch){
-    cl.innerHTML='<div class="march-hidden">Criteria hidden. Judge readiness yourself — is the bleeding controlled, the airway protected, the chest decompressed, perfusion adequate, heat loss managed? Request help early. Continue observing and responding while help travels.</div>';
-  } else if(S.marchPrompt){
-    // show the MARCH steps as a checklist to work, but withhold the live verdict — the player reads the patient, not the list
-    let h='<div class="march-prompt-h">Work each step. The monitor and the patient tell you whether it is met — not this list.</div>';
-    handoffCriteria().forEach(c=>{ h+='<div class="march-prompt">○ '+c.k.replace(/ controlled$| patent$| managed$/,'?')+'</div>'; });
-    cl.innerHTML=h;
+  const cl=$('critlist');
+  if(S.ranked){
+    delete cl._html;
+    const key=S.ranked.id+'/'+S.ranked.trace.length;
+    if(cl.dataset.progress!==key){cl.dataset.progress=key;const y=cl.scrollTop;cl.innerHTML=rankGoals(rankedResult(S).goals);cl.scrollTop=y;}
   } else {
-    handoffCriteria().forEach(c=>{ const d=document.createElement('div');
-      d.className=c.ok?'met':'unmet'; d.textContent=(c.ok?'✓ ':'✗ ')+c.k; cl.appendChild(d); });
+    delete cl.dataset.progress;
+    let html;
+    if(S.hideMarch){
+      html='<div class="march-hidden">Criteria hidden. Judge readiness yourself — is the bleeding controlled, the airway protected, the chest decompressed, perfusion adequate, heat loss managed? Request help early. Continue observing and responding while help travels.</div>';
+    } else if(S.marchPrompt){
+      // show the MARCH steps as a checklist to work, but withhold the live verdict — the player reads the patient, not the list
+      html='<div class="march-prompt-h">Work each step. The monitor and the patient tell you whether it is met — not this list.</div>'+
+        handoffCriteria().map(c=>'<div class="march-prompt">○ '+esc(c.k.replace(/ controlled$| patent$| managed$/,'?'))+'</div>').join('');
+    } else {
+      html=handoffCriteria().map(c=>'<div class="'+(c.ok?'met':'unmet')+'">'+(c.ok?'✓ ':'✗ ')+esc(c.k)+'</div>').join('');
+    }
+    if(cl._html!==html){ cl._html=html; cl.innerHTML=html; }
   }
   $('btnHandoff').hidden=!S.evac || !!S.over;
   renderArrival();
@@ -5688,15 +5709,17 @@ function renderStatus(){
   // acuity banner + shock index (HR/SBP > 0.9 = occult shock — a proactive-care cue)
   const ac=patientAcuity();
   const si=(p.leads&&p.lastBP&&p.lastBP.s>0&&!p.arrest)? (p.HR/p.lastBP.s) : null;
-  $('acuity').innerHTML='<div class="acu'+(ac.crit?' crit':'')+'" style="--ac:'+ac.col+';">'+
+  const acuEl=$('acuity'), acuHtml='<div class="acu'+(ac.crit?' crit':'')+'" style="--ac:'+ac.col+';">'+
     '<span class="acu-dot"></span><span>'+ac.label+'</span>'+
     (si!=null?'<span class="acu-si'+(si>=0.9?' hi':'')+'">SI '+si.toFixed(2)+'</span>':'')+'</div>';
+  if(acuEl._html!==acuHtml){ acuEl._html=acuHtml; acuEl.innerHTML=acuHtml; }
   const cs=$('centerstage'); if(cs) cs.classList.toggle('crit',ac.crit);
   // v0.5.0: pediatric badge + blind chip, shown above the status line
   let badge='';
   if(p.peds) badge+='<span class="pedbadge"><span class="pb-ic">⚕</span>PEDIATRIC · '+p.ageBand+' · ~'+p.age+(p.age===1?'yr':'yr')+' · ~'+p.weight+'kg</span>';
   if(p.blind) badge+='<span class="blindchip">BLIND — MECHANISM UNKNOWN</span>';
-  if(p.over==='dead'){ $('statusline').innerHTML=badge+'<span style="color:var(--bad)">PATIENT EXPIRED</span>'; return; }
+  const stEl=$('statusline');
+  if(p.over==='dead'){ const deadHtml=badge+'<span style="color:var(--bad)">PATIENT EXPIRED</span>'; if(stEl._html!==deadHtml){ stEl._html=deadHtml; stEl.innerHTML=deadHtml; } return; }
   s.push(p.avpu==='A'?'conscious':p.avpu==='U'?'unresponsive':'obtunded');
   if(p.spo2<78&&p.pox) s.push('<span style="color:var(--spo2)">cyanotic</span>');
   else if(p.TBV < p.TBVnorm*0.74) s.push('pale');
@@ -5710,12 +5733,14 @@ function renderStatus(){
   if(p.RR>(p.rr0||14)*1.5) s.push('breathing fast'); if(p.RR>0&&p.RR<(p.peds?Math.max(8,p.rr0*0.5):8)) s.push('<span style="color:var(--bad)">barely breathing</span>');
   if(p.patency<0.6&&!p.arrest&&!(p.fbao>0.85)) s.push('<span style="color:var(--warn)">gurgling airway</span>');
   if(p.arrest) s.push('<span style="color:var(--bad)">NO PULSE</span>');
-  $('statusline').innerHTML=badge+'The patient is '+s.join(', ')+'.';
+  const stHtml=badge+'The patient is '+s.join(', ')+'.';
+  if(stEl._html!==stHtml){ stEl._html=stHtml; stEl.innerHTML=stHtml; }
   let env=[];
   if(p.env.dark) env.push(p.flashlight?'☀ flashlight held (1 hand)':'DARKNESS — actions slow without a light');
   if(p.env.noise) env.push('LOUD — auscultation is useless');
   if(p.scarce) env.push('supplies depleted before you arrived');
-  $('envline').innerHTML=env.join('<br>');
+  const envEl=$('envline'), envHtml=env.join('<br>');
+  if(envEl._html!==envHtml){ envEl._html=envHtml; envEl.innerHTML=envHtml; }
   if(S.t-S.lastSpeech>6) $('speech').classList.remove('on');
 }
 /* monitor waveforms */
@@ -5797,34 +5822,6 @@ function renderAll(){
    AFTER-ACTION REPORT
    ============================================================ */
 function countArrests(){ return S.events.filter(e=>e.msg&&e.msg.indexOf('CARDIAC ARREST')===0).length; }
-function drawAARGraph(){
-  const c=$('aarGraph'); if(!c)return; const g=c.getContext('2d'),W=c.width,H=c.height;
-  g.fillStyle='#0a1018'; g.fillRect(0,0,W,H);
-  const h=S.hist; if(h.length<2){ g.fillStyle='#3a4a64'; g.font='12px monospace';
-    g.fillText('Scenario too short to graph.',20,30); return; }
-  const T=Math.max(h[h.length-1].t,1), L=34, B=16;
-  const X=t=>L+(W-L-12)*t/T, Y=(v,lo,hi)=>H-B-(H-B-12)*clamp((v-lo)/(hi-lo),0,1);
-  // grid
-  g.strokeStyle='#1b2434'; g.lineWidth=1; g.font='9px monospace'; g.fillStyle='#3f4f68'; g.textAlign='center';
-  const step= T>360?120: T>150?60:30;
-  for(let t=0;t<=T;t+=step){ const x=X(t);
-    g.beginPath(); g.moveTo(x,8); g.lineTo(x,H-B); g.stroke(); g.fillText(fmtT(t),x,H-4); }
-  // intervention / error markers
-  S.events.forEach(e=>{
-    if(e.type!=='tx'&&e.type!=='seq')return; const x=X(e.t);
-    g.strokeStyle= e.type==='seq'?'rgba(255,93,93,0.55)':'rgba(122,138,160,0.4)';
-    g.setLineDash([3,3]); g.beginPath(); g.moveTo(x,8); g.lineTo(x,H-B); g.stroke(); g.setLineDash([]);
-    g.fillStyle= e.type==='seq'?'#ff5d5d':'#9ab0c8';
-    g.beginPath(); g.moveTo(x,10); g.lineTo(x+4,16); g.lineTo(x,22); g.lineTo(x-4,16); g.closePath(); g.fill();
-  });
-  // vitals series
-  const SERIES=[['HR',0,185,'#67e08a'],['SBP',0,145,'#ff8d5a'],['SPO2',40,100,'#5fd2e8'],['TEMP',31,37.5,'#e8e2d0']];
-  SERIES.forEach(([k,lo,hi,col])=>{
-    g.strokeStyle=col; g.lineWidth=1.6; g.beginPath();
-    h.forEach((s,i)=>{ const x=X(s.t),y=Y(s[k],lo,hi); i?g.lineTo(x,y):g.moveTo(x,y); });
-    g.stroke();
-  });
-}
 function buildVerdict(){
   const p=S, parts=[];
   if(p.over==='dead'){
@@ -6030,7 +6027,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.8 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.9 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -6113,7 +6110,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.8 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.9 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -6223,7 +6220,7 @@ const CAMPAIGN=[
   ]},
  {n:2,title:'Pack It, Hold It, Dress It',org:'Stop the Bleed (American College of Surgeons COT)',
   W:1.0,fb:'guide',cls:'g',tierEq:1,kit:'Stop-the-Bleed kit',
-  brief:'<p>Deep wounds bleed from the bottom. Stop the Bleed teaches the escalation: pressure → <b>pack the cavity</b> with (hemostatic) gauze, then <b>hold pressure on the packing</b> — real curricula say about three minutes; here the engine compresses time, but skipping the hold leaves a fragile clot that rebleeds. Finish with a <b>pressure dressing</b> over the packing: that converts your hand into a bandage, and a medic with free hands is a medic who can reassess.</p>',
+  brief:'<p>In this lesson you have a deep thigh wound and hemostatic gauze. Pack the wound, hold firm pressure and secure a pressure dressing. The game uses a three-minute timer. You can fast-forward while holding pressure.</p><p>For real life-threatening bleeding, call emergency services and apply firm direct pressure. Use a tourniquet for uncontrolled limb bleeding if available. If trained to pack a suitable wound, follow the gauze instructions and keep pressure on it.</p>',
   cfg:{moi:'Industrial laceration — deep thigh wound',injuries:['venThigh'],vol:4600,temp:36.4,gag:false,skullFx:false,diaphoretic:false,spineRisk:false,
    bag:{shears:1,hemo:2,dressing:2,blanket:1}},
   goals:[
@@ -6420,7 +6417,7 @@ const CAMPAIGN=[
   goals:[
    {txt:'Checked blood sugar before dextrose',ok:s=>s.checkedBeforeDextrose},
    {txt:'Used the airway-appropriate route (IV dextrose, not oral, in an altered patient)',ok:s=>s.dextroseGiven>0 && !s.seqErrors.some(e=>e.code==='poGlucoseAMS')},
-   {txt:'Corrected the hypoglycemia (glucose back above 70)',ok:s=>s.bgl!=null && s.bgl>=70},
+   {txt:'Corrected the hypoglycemia (≥ 3.9 mmol/L / 70 mg/dL)',ok:s=>s.bgl!=null && s.bgl>=70},
    {txt:'Mental status recovered \u2014 alert or responding to voice at handoff',ok:s=>!s.arrest && (s.avpu==='A'||s.avpu==='V')},
   ]},
  {n:20,title:'Seizure \u2014 Protect, Time, and Find the Cause',org:'Red Cross \u00b7 AHA \u00b7 NAEMT \u00b7 status epilepticus guidance',
@@ -6471,47 +6468,6 @@ const ARC_TRAUMA='THE TRAUMA LADDER', ARC_MED='EVERYDAY MEDICAL EMERGENCIES';
 const ARC_NOTE={[ARC_TRAUMA]:'escalating tiers \u2014 Green to Black',[ARC_MED]:'a second arc; tiers restart, difficulty does not climb'};
 function arcOf(L){ return L.n<=13? ARC_TRAUMA : ARC_MED; }
 function renderCampaign(){ return renderOpenRoutes(); }
-function _legacyRenderCampaign(){
-  // v0.7 migration: the ladder grew (17 \u2192 18). A save whose pointer sat on an
-  // already-passed lesson would lock everything after it \u2014 advance past passes.
-  let next=META.campaign.next||1;
-  while(next<=CAMPAIGN.length && META.campaign.done['l'+next]) next++;
-  next=Math.min(next, CAMPAIGN.length);
-  if(next!==META.campaign.next){ META.campaign.next=next; try{ metaSave(); }catch(e){} }
-  const cn=$('campNext');
-  if(Object.keys(META.campaign.done).length>=CAMPAIGN.length){
-    cn.innerHTML='<div class="nextlesson" style="border-color:#d9b53a;"><span class="ln" style="color:#ffe2ae;">CAMPAIGN COMPLETE</span>'+
-      '<h3>All '+CAMPAIGN.length+' lessons passed.</h3><p>Every tier is open. Keep your mastery profile from rusting in free-play check-rides \u2014 Black Tag is waiting.</p></div>';
-    cn.onclick=null;cn.removeAttribute('role');cn.removeAttribute('tabindex');cn.onkeydown=null;
-  } else {
-    const L=CAMPAIGN[Math.min(next,CAMPAIGN.length)-1];
-    cn.innerHTML='<div class="nextlesson"><span class="ln">NEXT \u00b7 LESSON '+L.n+' OF '+CAMPAIGN.length+'</span>'+
-      '<h3>'+L.title+'</h3><p>'+L.org+'</p></div>';
-    cn.onclick=()=>{ sfx.ui(); openBrief(L); }; cn.setAttribute('role','button');cn.tabIndex=0;cn.setAttribute('aria-label','Begin lesson '+L.n+': '+L.title);cn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cn.click();}};
-  }
-  const lg=$('lessonGrid'); lg.innerHTML='';
-  // v0.7.2 \u2014 the ladder is TWO arcs, not one monotonic climb. Lessons 1-13 escalate
-  // Green\u2192Black; 14+ drop back to everyday medical emergencies at their own tiers.
-  // Unlabelled, a learner reads \u201c18 of 20\u201d as \u201calmost the hardest\u201d when it is a bystander choke.
-  let lastArc=null;
-  CAMPAIGN.forEach(L=>{
-    const arc=arcOf(L);
-    if(arc!==lastArc){ lastArc=arc;
-      const hd=document.createElement('div');
-      hd.className='arcHead';
-      hd.innerHTML='<span>'+arc+'</span><i>'+ARC_NOTE[arc]+'</i>';
-      lg.appendChild(hd);
-    }
-    const done=!!META.campaign.done['l'+L.n], cur=L.n===next&&!done, locked=L.n>next;
-    const d=document.createElement('div');
-    d.className='lchip'+(done?' done':cur?' cur':locked?' locked':'');
-    d.innerHTML='<span class="ll-lesson-number">'+String(L.n).padStart(2,'0')+'</span><span class="ll-lesson-copy"><strong>'+esc(L.title)+'</strong><small>'+esc((TIERS[(L.tierEq||1)-1]||{}).name||'')+'</small></span><span class="ll-lesson-state">'+(done?'Passed':cur?'Up next':locked?'Locked':'Open')+'</span>';
-    d.setAttribute('role','button'); d.tabIndex=locked?-1:0; d.setAttribute('aria-disabled',String(locked));
-    d.addEventListener('keydown',e=>{if(!locked&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click();}});
-    if(!locked) d.onclick=()=>{ sfx.ui(); openBrief(L); };
-    lg.appendChild(d);
-  });
-}
 function openBrief(L){
   briefLesson=L;
   $('briefTitle').textContent='LESSON '+L.n+' \u2014 '+L.title.toUpperCase();
@@ -7164,7 +7120,7 @@ function frame(now){
       else if(S.channel){ const cb=$('channelbox'); cb.classList.add('on');
         cb.querySelector('.bar i').style.width=(100*S.channel.t/S.channel.total)+'%'; }
     }
-    drawMonitor();
+    if(!S.paused && (S.leads || S.pox)) drawMonitor();
   }
   requestAnimationFrame(frame);
 }
@@ -7420,7 +7376,7 @@ function doorwayRead(p){
 }
 function assessLines(p){
   const L=[];
-  const rr = p.resp==='apneic'?'absent':p.resp==='fast'?'> 30/min, labored':p.resp==='slow'?'~10/min, shallow':'12–20/min, even';
+  const rr = p.resp==='apneic'?'absent':p.resp==='fast'?'> 30/min, labored':p.resp==='slow'?'< 10/min, shallow':'12–20/min, even';
   L.push(['Respirations', rr]);
   L.push(['Mental status', p.dead?'no response':p.resp==='apneic'?'unresponsive':(p.follows?'follows commands':'will not follow commands')]);
   if(p.resp!=='apneic'){
@@ -7887,7 +7843,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.8 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.9 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -8007,7 +7963,7 @@ function buildDailyShareText(p){
   const dots=(p.review?.rows||crit).map(c=>c.ok?'\uD83D\uDFE2':'\uD83D\uDD34').join('');
   const grade=['','Green','Yellow','Red','Black'][p.tier]||'';
   const out = p.over==='dead'?'Lost':p.over==='quit'?'Ended':(reviewHeading(p)+' · '+p.score+'/100 practice');
-  return 'MTA LifeLine v0.9.8 \u00b7 '+d.date+'\n'+
+  return 'MTA LifeLine v0.9.9 \u00b7 '+d.date+'\n'+
     d.label+' ('+grade+') \u00b7 '+out+' \u00b7 '+fmtT(p.t)+'\n'+
     dots+' ('+p.seqErrors.length+' sequence errors)';
 }
@@ -8458,8 +8414,8 @@ const FIELD_CARDS=[
    scene:'Shrapnel strikes right in the crease of the groin; bright blood wells fiercely, and there is zero room above the wound to wrap a limb tourniquet.',
    v:{loc:'Alert → pale, fading', air:'Rapid · RR 26', circ:'Heavy inguinal arterial flow · weak radial', clue:'Too high on the hip/shoulder crease for a standard CAT tourniquet'},
    what:'Junctional zones (groin, armpit, base of neck) sit where major limb trunks exit the torso. Because there is no bone shaft proximal to wrap around, a standard limb tourniquet slips right off.',
-   first:'Pack hemostatic gauze tightly right down onto the bleeding source at the bottom of the cavity and hold uninterrupted, body-weight direct pressure for a FULL 3 MINUTES before wrapping a pressure dressing (or seat a dedicated junctional tourniquet if equipped).',
-   trap:'Stuffing gauze loosely on top without packing deep to the bleeding vessel—or letting go before 3 minutes—lets blood pool underneath while the top looks dry.',
+   first:'In this scenario, pack the wound with hemostatic gauze, hold firm pressure for 3 minutes and secure a pressure dressing. Recheck for bleeding. In practice, follow your training and the product instructions.',
+   trap:'Bleeding can continue under the dressing. Keep checking whether pressure is working.',
    terms:[['Inguinal / Axillary','Groin crease / armpit'],['Hemostatic gauze','Kaolin/chitosan gauze that accelerates clotting'],['Tamponade','Direct mechanical pressure sealing a vessel']],
    sim:{lesson:6}},
 
@@ -8839,9 +8795,9 @@ const STUDY_CARDS = [
     prompt:'What would help you see whether pressure is working?',
     meaning:'A nosebleed starts when a blood vessel inside the nose breaks. Many start in the soft front part of the nose.',
     assess:'Ask how long it has been bleeding and whether there was a head injury. Frequent peeks interrupt pressure. Leaning forward lets blood drain out instead of down the throat.',
-    action:'Have them sit leaning forward and pinch the soft part of the nose continuously for 15 minutes by the clock. Seek urgent care for heavy bleeding, weakness, or bleeding that continues after a second 15-minute hold.',
+    action:'Sit leaning forward. Pinch the soft part of the nose for 15 minutes without letting go to check. If it still bleeds, keep pressure on and seek medical care. Get emergency help immediately for heavy bleeding, trouble breathing or faintness.',
     takeaway:'Lean forward and time uninterrupted pressure on the soft part of the nose.',
-    source:'MyHealth Alberta', url:'https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?hwid=te8195'
+    source:'American Heart Association and American Red Cross', url:'https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines'
   },
   {
     id:'opioid-overdose', category:'condition',
@@ -9107,14 +9063,14 @@ const STUDY_CARDS = [
     source:'Canadian Red Cross', url:'https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf'
   },
   {
-    id:'choking-aid', category:'skill', term:'Helping a choking adult', aliases:'choking airway obstruction back blows chest thrusts unable to speak cough food',
+    id:'choking-aid', category:'skill', term:'Helping a choking adult', aliases:'choking airway obstruction back blows abdominal thrusts chest thrusts unable to speak cough food',
     scene:'At dinner, a friend coughs hard after a bite of food. Then the cough goes silent. She is awake but cannot speak or draw a breath.',
     prompt:'Which change tells you to start choking first aid?',
     meaning:'A strong cough can move an object out of the airway. Losing the ability to cough effectively, speak or breathe signals a severe blockage.',
     assess:'Encourage a strong cough while it lasts and stay close. In this scene the cough has stopped and she can no longer move air.',
-    action:'Have someone call 911 immediately. If alone, shout for help, start care at once and call as soon as you can. Lean her forward and give up to five firm back blows between the shoulder blades, then up to five chest thrusts. Alternate until the object comes out or she becomes unresponsive. If she becomes unresponsive, lower her safely, start CPR and get an AED.',
+    action:'Have someone call 911 immediately. If alone, shout for help, start care at once and call as soon as you can. Lean her forward and alternate up to five firm back blows between the shoulder blades with up to five abdominal thrusts (use chest thrusts in pregnancy, if you cannot reach around her, or per Canadian Red Cross adult options). Continue until the object comes out or she becomes unresponsive. If she becomes unresponsive, lower her safely, start CPR and get an AED.',
     takeaway:'A strong cough and a silent, ineffective cough call for different responses.',
-    source:'Canadian Red Cross', url:'https://www.redcross.ca/blog/2021/9/what-to-do-if-an-adult-is-choking'
+    source:'Canadian Red Cross (2025)', url:'https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/cpr_learner_guide_en.pdf#page=18'
   },
   {
     id:'recovery-position', category:'skill', term:'Recovery position', aliases:'side lying unresponsive unconscious breathing normally airway recovery position',
@@ -9152,7 +9108,7 @@ const STUDY_CARDS = [
     prompt:'What should you use first to cool the injured skin?',
     meaning:'Cooling a fresh heat burn with clean, cool water helps limit further injury and ease pain.',
     assess:'Check how much skin is involved and where. Deep or extensive burns, smoke inhalation or breathing trouble need emergency help.',
-    action:'Cool this small burn under clean, cool water for at least 10 minutes. Keep ice and creams off it. Leave stuck clothing in place and loosely cover the cooled area with a clean, non-stick dressing.',
+    action:'Cool this small burn under clean, cool running water for 10 to 20 minutes (ideally 20 minutes when tolerated). Keep ice and creams off it. Leave stuck clothing in place and loosely cover the cooled area with a clean, non-stick dressing.',
     takeaway:'For a small scald, start cooling the skin with water as soon as you can.',
     source:'Canadian Red Cross', url:'https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/first-aid-safety/facts-over-myths'
   },
@@ -10906,7 +10862,7 @@ const MED_LIBRARY=[
   {id:'lib-airway-anat', term:'Airway (Upper vs. Lower)', pron:'AIR-way', etym:'Anatomical conducting passage from nose/mouth to alveoli', lvl:'beg', cat:'airway',
    def:'The continuous anatomical pathway carrying air from the nose and mouth (upper airway: pharynx and larynx/vocal cords) down the windpipe and bronchial tree (lower airway: trachea, bronchi, bronchioles) to the lung air sacs.',
    mech:'Upper-airway blocks (relaxed tongue in unconsciousness, food choking, anaphylactic throat swelling, airway burns) stop ALL airflow and produce snoring or high-pitched inspiratory stridor. Lower-airway narrowing (asthma) produces expiratory wheezing.',
-   ref:'Conscious choking (2025 guidelines): Adult/child >1 yr = 5 back blows + 5 abdominal thrusts · Infant <1 yr = 5 back blows + 5 chest thrusts',
+   ref:'Conscious choking (2025 guidelines): Adult/child age 1 or older = 5 back blows + 5 abdominal thrusts (chest thrusts in pregnancy, if unable to encircle, or per Red Cross adult options) · Infant <1 yr = 5 back blows + 5 chest thrusts',
    pearl:'If an unresponsive person is breathing normally with no spinal trauma, rolling them into the recovery position uses gravity to keep the tongue forward and drain fluids away from the airway.',
    see:['lib-stridor','lib-wheezing','lib-aspiration','lib-laryngeal-edema'],
    src:'Heart & Stroke Canada (2025); Canadian Red Cross (2025)', sim:{lesson:3}},
@@ -11250,7 +11206,7 @@ const MED_LIBRARY=[
 
   {id:'lib-tamponade', term:'Tamponade (Wound & Pericardial)', pron:'tam-puh-NAYD', etym:'French: tampon (plug or stopper)', lvl:'int', cat:'trauma',
    def:'Compression or plugging of an anatomic structure or vessel—used in two vital contexts: (1) Wound tamponade, where direct packing pressure or an impaled object plugs a bleeding vessel; (2) Pericardial (cardiac) tamponade, where blood trapped inside the stiff heart sac compresses the heart.',
-   mech:'In hemostatic wound packing, continuous body-weight pressure for 3 minutes mechanically tamponades the bleeding vessel at the cavity base so clotting factors can seal it. In cardiac tamponade, as little as 100–200 mL of acute blood inside the inelastic pericardium prevents ventricular filling.',
+   mech:'In hemostatic wound packing, firm sustained pressure helps control bleeding and supports clot formation. The game uses a three-minute hold. In cardiac tamponade, as little as 100–200 mL of acute blood inside the inelastic pericardium prevents ventricular filling.',
    ref:'Hemostatic packing: pack directly onto vessel + hold ≥3 full minutes uninterrupted · Cardiac tamponade → surgical drainage',
    pearl:'Always pack wound gauze all the way down to the bottom of the bleed—stuffing gauze loosely on top fails to tamponade the torn vessel underneath.',
    see:['lib-hemorrhage','lib-becks-triad','lib-obstructive-shock','lib-wound-types'],
@@ -12246,11 +12202,11 @@ const DAILY_BANK=[
       {
         "ask": "A coworker is calling. He is still awake. Which response fits?",
         "choices": [
-          "Give back blows and chest thrusts in alternating sets",
+          "Give alternating sets of back blows and abdominal (or chest) thrusts",
           "Keep encouraging him to cough on his own",
           "Spend time identifying the food first"
         ],
-        "why": "One adult approach is up to five back blows, then up to five chest thrusts. Repeat until it clears or he becomes unresponsive. Follow dispatch."
+        "why": "For a conscious choking adult, alternate up to five back blows with up to five abdominal thrusts (or chest thrusts in pregnancy, if you cannot reach around them, or per Canadian Red Cross adult options). Repeat until it clears or he becomes unresponsive. Follow dispatch."
       },
       {
         "ask": "He becomes unresponsive. What changes?",
@@ -13328,7 +13284,6 @@ function dayStats(){
 let dailySession=null,dayReady=false,lastDayKey='';
 const dayBits=r=>r.picks.map(v=>v===0?'1':'0').join('');
 const dayScore=bits=>[...bits].filter(x=>x==='1').length;
-const daySquares=bits=>[...bits].map(b=>b==='1'?'🟩':'🟨').join('');
 function dayGrid(bits){
  return '<span class="day-grid" role="img" aria-label="'+[...bits.padEnd(3,'-')].map(b=>b==='1'?'correct':b==='0'?'review':'unanswered').join(', ')+'">'+[...bits.padEnd(3,'-')].map((b,i)=>'<b class="dg'+b+'">'+(b==='1'?'✓':b==='0'?'×':i+1)+'</b>').join('')+'</span>';
 }

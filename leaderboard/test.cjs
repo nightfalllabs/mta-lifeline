@@ -97,6 +97,9 @@ async function main(){
   legacy(4,80,80,79,1000);
   legacy(5,80,79,100,500);
   assert.deepEqual((await req(list)).rows.map(r=>r.rank),[1,1,3,4,5]);
+  for(const [i,rank] of [1,1,3,4,5].entries()){
+    assert.equal((await req('read',board(i+1))).mine.rank,rank);
+  }
   for(let i=6;i<=20;i++)legacy(i,90,80,80,i*50);
   const own=await req('read',board(5));assert.equal(own.total,20);assert.equal(own.rows.length,10);assert.equal(own.mine.rank,20);
   legacy(1,10,20,30,4000,2);
@@ -111,10 +114,17 @@ async function main(){
   sql.close();connect();
   assert.deepEqual(await req('read',board(5)),own);
   assert(!sql.prepare('SELECT player FROM runs').all().some(r=>r.player===player(1)));
-  sql.prepare('INSERT INTO runs VALUES(?,?,?,?,?,?,?)').run('2026-11-05',1,'expired',10,10,10,1000);
+  // Thirty UTC dates include Nov 6. Sweep at most five batches per invocation,
+  // preserve that boundary, and keep score bins consistent during the backlog.
+  sql.exec(`WITH RECURSIVE ids(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM ids WHERE i<2501)
+    INSERT INTO runs SELECT '2026-11-05',1,'expired'||i,10,10,10,1000 FROM ids;
+    INSERT INTO runs VALUES('2026-11-06',1,'keep',10,10,10,1000)`);
   await service.scheduled({},env);
-  assert.equal(sql.prepare("SELECT COUNT(*) n FROM score_counts WHERE day<'2026-12-05'").get().n,0);
-  assert.equal(sql.prepare('SELECT COUNT(*) n FROM runs').get().n,21);
+  assert.equal(sql.prepare("SELECT n FROM score_counts WHERE day='2026-11-05'").get().n,1);
+  await service.scheduled({},env);
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM score_counts WHERE day<'2026-11-06'").get().n,0);
+  assert.equal(sql.prepare("SELECT n FROM score_counts WHERE day='2026-11-06'").get().n,1);
+  assert.equal(sql.prepare('SELECT COUNT(*) n FROM runs').get().n,22);
   console.log('PASS SQL persistence, isolation, ties, exact personal ranks, idempotency, expiry, input limits, CORS and rate controls.');
   service=await worker(read('rules.js'));
   const trace=[[0,'call'],[0,'begin'],[4000,'open1'],[4000,'press'],[4000,'begin'],[10000,'dress'],[10000,'begin'],[14000,'response'],[14000,'safe']];
