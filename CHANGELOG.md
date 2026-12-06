@@ -1,8 +1,16 @@
 # MTA LifeLine changelog
 
-[v0.9.11](#v0911) · [v0.9.10](#v0910) · [v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
+[v0.9.12](#v0912) · [v0.9.11](#v0911) · [v0.9.10](#v0910) · [v0.9.9](#v099) · [v0.9.8](#v098) · [v0.9.7](#v097) · [v0.9.6](#v096) · [v0.9.5](#v095) · [v0.9.4](#v094) · [v0.9.3](#v093) · [v0.9.2](#v092) · [v0.9.1](#v091) · [v0.9](#v09)
 
 Older entries describe how LifeLine worked at the time. See the [README](README.md) for the current rules.
+
+## v0.9.12
+
+6 December 2026 · [Release and download](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.12)
+
+- Fixed a Red chest injury case that could stay in cardiac arrest for hours. A cold patient who reaches the simulation’s low-perfusion limit in arrest now gets an **Arrest unresolved** debrief. The exercise ends with the outcome unknown. This game limit cannot tell you when to stop real resuscitation.
+- The debrief counts actual transitions into arrest, including patients who start in arrest. Previously it searched the event log for one particular phrase and missed several causes.
+- Long debrief graphs spread out the time labels. Ending a case manually no longer tells you the patient was still workable.
 
 ## v0.9.11
 

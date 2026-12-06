@@ -2,7 +2,7 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play LifeLine](https://nightfalllabs.github.io/mta-lifeline/)** · [Download v0.9.11](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.11/mta-lifeline-v0.9.11.html) · [Changelog](CHANGELOG.md)
+**[Play LifeLine](https://nightfalllabs.github.io/mta-lifeline/)** · [Download v0.9.12](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.12/mta-lifeline-v0.9.12.html) · [Changelog](CHANGELOG.md)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 

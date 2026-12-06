@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.11 · Daily Emergency Scenario</title>
+<title>MTA: LifeLine v0.9.12 · Daily Emergency Scenario</title>
 <meta property="og:title" content="LifeLine · Daily Emergency Scenario">
 <meta property="og:description" content="Four patients. One attempt per colour. Treat the same cases as your friends and compare scores at handoff.">
 <meta property="og:type" content="website">
@@ -1394,7 +1394,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.11</span>
+      <span class="ver-pill mono">v0.9.12</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1479,7 +1479,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.11 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.12 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1782,7 +1782,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.11 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.12 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -3244,7 +3244,7 @@ function newScenario(tier, training, cfg, assessment){
     // tools attached
     cuff:false, pox:false, leads:false, lastBP:null, lastBPt:-999, lastTemp:null, lastTempT:-999, lastGlu:null,
     // book-keeping
-    injuries, extLoss:0, brain:120, cprQ:0, epiGiven:0, roscT:0,
+    injuries, extLoss:0, brain:120, arrests:0, cprQ:0, epiGiven:0, roscT:0,
     deadReason:null, over:null, evac:null, // evac:{eta}
     hands:[null,null], channel:null, ivLine:false, ioLine:false, infusion:null,
     salineGiven:0, bloodGiven:0, plasmaGiven:0, fluidWhileBleeding:0,
@@ -3267,7 +3267,7 @@ function newScenario(tier, training, cfg, assessment){
   pt.bag= cfg&&cfg.bag? Object.assign({},cfg.bag) : base;
   if(cfg&&cfg.lesson) pt.T={feedback:cfg.lesson.fb, chip:'LESSON '+cfg.lesson.n, cls:cfg.lesson.cls,
     cert:cfg.lesson.kit||'Lesson kit', name:cfg.lesson.title};
-  if(cfg&&cfg.startArrest){ pt.arrest=true; pt.rhythm=cfg.rhythm||'vf'; pt.HR=0; pt.SBP=0; pt.avpu='U'; }
+  if(cfg&&cfg.startArrest){ enterArrest(pt,cfg.rhythm||'vf'); pt.HR=0; pt.SBP=0; pt.avpu='U'; }
   if(cfg&&cfg.preSeal){ const cj=pt.injuries.find(x=>x.chest); if(cj){ cj.exposed=true; cj.found=true; cj.ctl.sealed='vented'; cj.ctl.sealOK=true; cj._ventFail=true; pt.tensionP=0.28; } }
   const drill=injuries.find(j=>j.recognitionOnly);
   if(drill){
@@ -3377,7 +3377,13 @@ function beginCompressions(withBreaths){
  S.recovery=false;S.supine=true;occupyHands(2,'CPR');S.cprQ=1;S.cprWithBreaths=withBreaths;S.cprCycleT=0;
  logEv('tx','On the chest. '+(S.peds?'Child: compress one-third of chest depth (about 5 cm), at 100–120/min.':'Adult: compress 5–6 cm at 100–120/min, with full recoil.')+(withBreaths?' CPR 30:2: 30 compressions, open the airway, 2 breaths with visible chest rise.':' Compressions only; include breaths if trained and able, particularly for respiratory causes.'),'good');
 }
+function enterArrest(p,rhythm){
+  if(!p.arrest)p.arrests++;
+  p.arrest=true; p.everArrest=true; p.rhythm=rhythm; p.avpu='U';
+}
+const coldArrestNote='The simulation reached its limit with cardiac arrest still ongoing and the patient cold. Further resuscitation and rewarming are outside this exercise. The outcome is unknown. This is not a rule for stopping CPR.';
 function engineTick(dt){
+  if(S.over)return;
   const p=S;
   p.t+=dt;
   // A two-hand, lone-rescuer 30:2 cycle. Timing is a teaching abstraction.
@@ -3668,7 +3674,7 @@ function engineTick(dt){
       p.seizure=1; p.hadSeizure=true; p.seizureFromHypo=true;
       logEv('phys','The starving brain tips into a seizure — this one will not break on a benzo alone. It needs sugar.','bad'); }
     if(p.bgl<25 && !p.arrest){ p.neuroglycT+=dt;
-      if(p.neuroglycT>120){ p.arrest=true; p.rhythm='pea';
+      if(p.neuroglycT>120){ enterArrest(p,'pea');
         logEv('phys','The brain has run without sugar too long and stops driving the body — PEA arrest. Dextrose is the only thing that reverses this cause.','bad');
         if(phase==='game'){ sfx.flat(); sfx.alarm(); } } }
     else p.neuroglycT=Math.max(0,p.neuroglycT-dt);
@@ -3726,7 +3732,7 @@ function engineTick(dt){
     if(p.SBP<35) p.sbpLowT=(p.sbpLowT||0)+dt; else p.sbpLowT=0;
     if(p.spo2<45) p.spo2LowT=(p.spo2LowT||0)+dt; else p.spo2LowT=0;
     if((p.sbpLowT||0)>6 || (p.spo2LowT||0)>10){
-      p.arrest=true; p.rhythm = (p.spo2LowT>10)?'asystole': (rankRandom(p)<0.2?'vf':'pea');
+      enterArrest(p,p.spo2LowT>10?'asystole':(rankRandom(p)<0.2?'vf':'pea'));
       if(p.spo2LowT>10) p.hypoxArrest=true; // asphyxial arrest \u2014 the reversible cause is oxygen
       logEv('phys','CARDIAC ARREST — '+p.rhythm.toUpperCase()+'. Start compressions.','bad');
       if(phase==='game'){ sfx.flat(); sfx.alarm(); }
@@ -3734,14 +3740,14 @@ function engineTick(dt){
     // profound acidosis can stop the heart directly (PEA) — a rising hazard, even with pressure propped up
     if(p.acidosis>0.8 && !p.arrest){ p.acidosisArrestRisk+=dt;
       if(p.acidosisArrestRisk>10 && rankRandom(p)<(p.acidosis-0.8)*0.06*dt){
-        p.arrest=true; p.rhythm='pea';
+        enterArrest(p,'pea');
         logEv('phys','Profound acidosis has stopped the heart — PEA arrest. The chemistry has to be corrected, not just the rhythm.','bad');
         if(phase==='game'){ sfx.flat(); sfx.alarm(); }
       }
     } else if(p.acidosis<=0.8) p.acidosisArrestRisk=0;
     // obstructive shock: a near-complete tension pneumothorax kinks venous return → PEA arrest
     if(p.tensionP>0.9) p.tensionHiT=(p.tensionHiT||0)+dt; else p.tensionHiT=0;
-    if((p.tensionHiT||0)>10 && !p.arrest){ p.arrest=true; p.rhythm='pea';
+    if((p.tensionHiT||0)>10 && !p.arrest){ enterArrest(p,'pea');
       logEv('phys','Obstructive arrest — the tension pneumothorax has collapsed venous return. PEA. Needle decompress NOW.','bad');
       if(phase==='game'){ sfx.flat(); sfx.alarm(); } }
   } else {
@@ -3769,10 +3775,21 @@ function engineTick(dt){
         logEv('phys','ROSC — a pulse has returned. Reassess breathing immediately; continue choking care if still unresponsive with an obstruction.','good'); sfx.win();
       }
     }
-    if(p.brain<=0&&p.temp>=35) die('Simulation ended after prolonged low perfusion. This model cannot determine real-world viability or when to stop resuscitation.');
+
   }
   /* ---- death floors ---- */
-  if(p.TBV < p.TBVnorm*0.30) die('Exsanguination. Total blood volume fell below survivable limits.');
+  if(p.TBV < p.TBVnorm*0.30) return die('Exsanguination. Total blood volume fell below survivable limits.');
+  // The existing low-perfusion budget bounds the exercise. A cold arrest
+  // needs a distinct outcome because this model cannot resolve prolonged rewarming.
+  if(p.arrest && p.brain<=0){
+    if(p.temp>=35)return die('Simulation ended after prolonged low perfusion. This model cannot determine real-world viability or when to stop resuscitation.');
+    p.over='unresolved';
+    logEv('end',coldArrestNote,'warn');
+    if(p.lesson)p.lessonResult={passed:false,goals:lessonEvidence(p)};
+    finishRun(p.lesson?'fail':'unresolved');
+    showAAR();
+    return;
+  }
   if(p.temp<=32&&!p._coldWarning){p._coldWarning=true;logEv('phys','Severe hypothermia: gentle handling, insulation and urgent EMS. Low temperature alone does not establish death.','warn');}
   /* ---- history sample (1/s) + snapshots ---- */
   if(Math.floor(p.t)!==Math.floor(p.t-dt)){
@@ -5918,7 +5935,7 @@ function renderAll(){
 /* ============================================================
    AFTER-ACTION REPORT
    ============================================================ */
-function countArrests(){ return S.events.filter(e=>e.msg&&e.msg.indexOf('CARDIAC ARREST')===0).length; }
+function countArrests(){ return S.arrests; }
 function buildVerdict(){
   const p=S, parts=[];
   if(p.over==='dead'){
@@ -5937,8 +5954,10 @@ function buildVerdict(){
     if(p.acidosis>0.55) parts.push('Severe acidosis had weakened the heart muscle — by the end, drugs had little left to act on.');
     if(p.respDep>0.5) parts.push('Opioid respiratory depression was suppressing their breathing at the time of arrest.');
     if(p.fbao>0.5) parts.push('The airway was still <b>mechanically obstructed</b> at the moment of death \u2014 no adjunct threads a foreign body. Conscious: back blows and abdominal thrusts, cycled without stopping. Unconscious: chest compressions become the expulsive force, mouth checked between cycles.');
+  } else if(p.over==='unresolved'){
+    parts.push('<b>Arrest unresolved.</b> Review the observations and actions below.');
   } else if(p.over==='quit'){
-    parts.push('<b>Scenario abandoned.</b> The patient was still workable. The AAR below shows where things stood.');
+    parts.push('<b>Scenario abandoned.</b> '+(p.arrest?'Cardiac arrest was ongoing when you ended the run.':'The patient’s final outcome is unknown.'));
   } else {
     const hm=p.handoff||{met:handoffCriteria().filter(c=>c.ok).length,total:handoffCriteria().length};
     parts.push('<b>Handoff at '+fmtT(p.t)+'</b> · '+hm.met+' of '+hm.total+' simulation checklist items met. The checklist describes this case. Your practice score is shown above.');
@@ -6002,6 +6021,8 @@ function showAAR(){
   $('aarScore').style.color='var(--ink)';
   if(p.over==='dead'){ $('aarTitle').textContent='AFTER-ACTION REPORT — PATIENT EXPIRED';
     $('aarTitle').style.color='var(--bad)'; $('aarScore').textContent='—'; }
+  else if(p.over==='unresolved'){ $('aarTitle').textContent='AFTER-ACTION REPORT — ARREST UNRESOLVED';
+    $('aarTitle').style.color='var(--warn)'; $('aarScore').textContent='—'; }
   else if(p.over==='quit'){ $('aarTitle').textContent='AFTER-ACTION REPORT — ABANDONED';
     $('aarTitle').style.color='var(--warn)'; $('aarScore').textContent='—'; }
   else { $('aarTitle').textContent=reviewHeading(p).toUpperCase();
@@ -6010,7 +6031,7 @@ function showAAR(){
   const rev=p.review||responseReview(p);
   renderRankAAR(p);const practice=$('aarPractice');
   const called=p.calledAt!=null;
-  const status=p.over==='dead'?'The simulation ended in death.':p.over==='quit'?'You ended this run.':rev.concerns.length?rev.concerns.join(' '):'No major warning was flagged by the model at transfer. Further assessment is still needed.';
+  const status=p.over==='unresolved'?coldArrestNote:p.over==='dead'?'The simulation ended in death.':p.over==='quit'?'You ended this run.':rev.concerns.length?rev.concerns.join(' '):'No major warning was flagged by the model at transfer. Further assessment is still needed.';
   practice.innerHTML='<b>Getting help</b> · '+(called?'You requested help at '+fmtT(p.calledAt)+'.':'No request was recorded.')+
     '<br><b>Patient</b> · '+status+
     (p.lesson?'<br><b>Practice score</b> · Percentage of guided goals met. See each goal below.':
@@ -6108,6 +6129,7 @@ function buildSessionRecord(p){
   const opts=[]; if(p.peds) opts.push('Pediatric ('+p.ageBand+', ~'+p.age+' yr, ~'+p.weight+' kg)');
   if(p.blind) opts.push('Blind / undifferentiated'); if(p.hideMarch) opts.push('No-scaffold (criteria hidden)'); if(p.marchPrompt) opts.push('MARCH steps shown, status withheld'); if(p.hardcore) opts.push('Assessment (monitor only · 2× stakes)');
   const outcome = p.over==='dead'? 'PATIENT DIED'
+    : p.over==='unresolved'? 'ARREST UNRESOLVED'
     : p.over==='quit'? 'ABANDONED'
     : reviewHeading(p);
   const thc = (p.hadExtHem&&p.tHemControl!=null)? fmtT(Math.round(p.tHemControl)) : '—';
@@ -6116,7 +6138,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.11 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.12 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -6125,6 +6147,8 @@ function buildSessionRecord(p){
   if(opts.length) L.push('Options        : '+opts.join(' · '));
   L.push('Outcome        : '+outcome+(p.score!=null&&p.over!=='dead'&&p.over!=='quit'? ('  (score '+p.score+'/100)') : ''));
   L.push('Time on patient: '+fmtT(p.t));
+  L.push('Arrests        : '+p.arrests);
+  if(p.over==='unresolved') L.push(coldArrestNote);
   L.push('Bleed control  : '+thc+(thc!=='—'? '  (time to hemorrhage control)':''));
   L.push('Simulation checklist met: '+crit);
   if(p.review){
@@ -6199,7 +6223,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.11 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.12 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -6653,7 +6677,7 @@ function openStats(){
     const dt=new Date(x.ts);
     const when=(dt.getMonth()+1)+'/'+dt.getDate()+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
     const outCls= (x.out==='stable'||x.out==='pass')?'good':((x.out==='death'||x.dead)?'bad':'warn');
-    const outTxt={save:'LEGACY HANDOFF',stable:'GOALS MET',gaps:'REVIEW',pass:'PASSED',fail:'FAILED',death:'EXPIRED',quit:'ABANDONED'}[x.out]||x.out;
+    const outTxt={save:'LEGACY HANDOFF',stable:'GOALS MET',gaps:'REVIEW',pass:'PASSED',fail:'FAILED',death:'EXPIRED',unresolved:'ARREST UNRESOLVED',quit:'ABANDONED'}[x.out]||x.out;
     const mode = x.mode==='mci'?'MCI Triage'
       : x.m&&x.m[0]==='D'?'Daily \u00b7 '+['','GRN','YLW','RED','BLK'][+x.m.slice(1)]
       : x.mode==='lesson'?'Route '+x.m.slice(1)
@@ -6734,7 +6758,7 @@ function cleanDaily(raw){
     const day=new Date(m[1]+'T00:00:00Z');
     if(!Number.isFinite(+day)||day.toISOString().slice(0,10)!==m[1]) continue;
     if(!m[2]&&(v===1||v===true)){result[key]=1;continue}
-    if(!v||!Number.isFinite(v.sc)||!Number.isFinite(v.t)||!['save','stable','gaps','pass','fail','death','quit'].includes(v.out))continue;
+    if(!v||!Number.isFinite(v.sc)||!Number.isFinite(v.t)||!['save','stable','gaps','pass','fail','death','unresolved','quit'].includes(v.out))continue;
     result[key]={sc:clamp(Math.round(v.sc),0,100),t:Math.max(0,Math.round(v.t)),out:v.out};
   }
   return result;
@@ -6764,7 +6788,7 @@ function validateProfile(d){
   if(Array.isArray(d.history)) for(const x of d.history.slice(-400)){
     if(!x||!isFinite(x.ts)) continue;
     hist.push({ts:+x.ts,seed:seedLookup(x.seed)?.seed, m:String(x.m||'T1').slice(0,4), moi:String(x.moi||'\u2014').replace(/[<>]/g,'').slice(0,90),
-      out:['stable','gaps','save','pass','fail','death','quit'].includes(x.out)?x.out:'quit',
+      out:['stable','gaps','save','pass','fail','death','unresolved','quit'].includes(x.out)?x.out:'quit',
       sc:clamp(Math.round(+x.sc||0),0,100), t:Math.max(0,Math.round(+x.t||0)),
       rated:!!x.rated, mode:['lesson','assess','drill','mci'].includes(x.mode)?x.mode:undefined,
       thc:(typeof x.thc==='number'&&isFinite(x.thc))?Math.max(0,Math.round(x.thc)):null,
@@ -7204,7 +7228,7 @@ function frame(now){
         for(let k=0;k<mult;k++){ if(S.over||S.paused||!S.ffHold) break; engineTick(dt); }
         if(S.events.slice(evN).some(e=>e.cls==='bad'||e.cls==='warn')){ S.ffHold=false; }
       } else { engineTick(dt); }
-      channelTick(dt); hintTick(dt);}
+      if(!S.over){channelTick(dt); hintTick(dt);}}
       _rT-=dt; if(_rT<=0){ _rT=0.3; renderAll(); }
       else if(S.channel){ const cb=$('channelbox'); cb.classList.add('on');
         cb.querySelector('.bar i').style.width=(100*S.channel.t/S.channel.total)+'%'; }
@@ -7931,7 +7955,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.11 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.12 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -8163,10 +8187,17 @@ function drawAARGraphV08(hoverX){
   g.strokeStyle='rgba(120,145,178,0.14)'; g.lineWidth=1;
   for(let i=0;i<=4;i++){ const gy=TOP+(H-B-TOP)*i/4; g.beginPath(); g.moveTo(L,gy); g.lineTo(W-R,gy); g.stroke(); }
   g.font='10px monospace'; g.fillStyle='#788da8'; g.textAlign='center';
-  const step=T>360?120:T>150?60:30;
-  for(let t=0;t<=T;t+=step){ const x=X(t);
+  // Keep ordinary drill intervals, but space long runs to fit this canvas.
+  const labelWidth=g.measureText(fmtT(T)).width, gap=labelWidth+22;
+  const minStep=Math.max(T>360?120:T>150?60:30,T*gap/Math.max(1,W-L-R));
+  let step=[30,60,120,300,600,900,1800,3600].find(s=>s>=minStep)||3600;
+  while(step<minStep) step*=2;
+  const endX=Math.min(X(T),W-4-labelWidth/2);
+  for(let t=0;t<T;t+=step){ const x=X(t);
+    if(t && endX-x<gap) break;
     g.beginPath(); g.moveTo(x,TOP); g.lineTo(x,H-B); g.stroke();
     g.fillText(fmtT(t),x,H-6); }
+  g.fillText(fmtT(T),endX,H-6);
   // Intervention & error pins
   const pins=[];
   S.events.forEach(e=>{
