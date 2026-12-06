@@ -2,7 +2,7 @@
 
 ![LifeLine](docs/images/lifeline-header.png)
 
-**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) · [v0.9.6](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.6)
+**[Play today's Green call](https://nightfalllabs.github.io/mta-lifeline/#ranked=today&tier=1)** · [One-minute case](https://nightfalllabs.github.io/mta-lifeline/#daily) · [Open LifeLine](https://nightfalllabs.github.io/mta-lifeline/) · [Download the offline app](https://github.com/nightfalllabs/mta-lifeline/releases/download/v0.9.6/mta-lifeline-v0.9.6.html) · [v0.9.6](https://github.com/nightfalllabs/mta-lifeline/releases/tag/v0.9.6) · [Changelog](CHANGELOG.md)
 
 MTA: LifeLine (MTALL) is a tool I designed to elevate the baseline medical understanding in the public. Something that anyone can open rather than spending that time on tiktok. MTALL is a training tool that can be used by beginners just starting first aid to licensed medical professionals.
 
@@ -14,13 +14,13 @@ Pick Green, Yellow, Red or Black. You get the same patient as everyone else play
 
 You get one shot per colour. Reading the brief is free. Confirming Start uses that attempt, even if you quit or reload. Today's calls need a connection and qualifying results post automatically. Each colour is worth up to 100 points. Combined simulation time breaks ties.
 
-The calls change at midnight UTC. You can replay previous days as often as you like under **Daily injury log**. [How daily seeds work](RELEASE-v0.9.4.md)
+The calls change at midnight UTC. You can replay previous days as often as you like under **Daily injury log**. [How daily seeds work](CHANGELOG.md#v094)
 
 ## LifeLine Rating
 
 You can now be hardstuck Silver in first aid. Your daily score resets at midnight UTC and your LifeLine Rating carries over.
 
-Everyone starts at 1,000 LLR. Open **Rating & titles** on the front page to see where you stand, equip a title or share your rating. [One-shot rules](RELEASE-v0.9.5.md)
+Everyone starts at 1,000 LLR. Open **Rating & titles** on the front page to see where you stand, equip a title or share your rating. [One-shot rules](CHANGELOG.md#v095)
 
 ![LifeLine rating badges from Iron Deficiency through LifeLine Elite](docs/images/lifeline-ranks.png)
 
