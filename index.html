@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>MTA: LifeLine v0.9.10 · Daily Emergency Scenario</title>
+<title>MTA: LifeLine v0.9.11 · Daily Emergency Scenario</title>
 <meta property="og:title" content="LifeLine · Daily Emergency Scenario">
 <meta property="og:description" content="Four patients. One attempt per colour. Treat the same cases as your friends and compare scores at handoff.">
 <meta property="og:type" content="website">
@@ -460,6 +460,48 @@ details.adv .feedback-box{margin:8px 20px 18px;padding:12px 16px;border:1.5px da
 .clin-cap-warn{color:var(--warn);font-weight:800;}
 .clin-cap-uncheck{color:var(--info);font-weight:750;}
 .clin-cap-sep{opacity:.45;margin:0 3px;}
+/* Keep the map and findings together. The numbered pins never intercept a kit drop. */
+#patientView{position:absolute;inset:82px 0 0;display:flex;align-items:stretch}
+#patientMap{position:relative;flex:1;min-width:0;container-type:size}
+#patientMap #bodywrap{top:calc(50% - 19px)}
+#patientMap #bodywrap svg{height:min(468px,calc(100cqh - 58px),195cqw)}
+#patientMap .anat-lr{top:5%;opacity:1}
+#injuryFindings{align-self:center;width:clamp(156px,36%,280px);max-height:calc(100% - 28px);overflow:auto;
+  margin:0 14px 16px 0;padding:3px;scrollbar-width:thin;overscroll-behavior:contain}
+#injuryFindings[hidden]{display:none}
+#injuryFindings h3{font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 9px}
+.finding{border:1px solid var(--line);border-left:4px solid var(--pin);border-radius:14px;background:var(--panel);
+  margin:0 0 10px;box-shadow:var(--shadow-sm);overflow-wrap:anywhere;line-height:1.4}
+.finding summary{cursor:pointer;list-style:none;padding:12px;color:var(--ink);font-size:.9rem}
+.finding summary::-webkit-details-marker{display:none}
+.finding summary:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:10px}
+.finding .site{display:flex;align-items:center;gap:8px;font-weight:800}
+.finding .site::after{content:'+';margin-left:auto;color:var(--dim);font-size:1rem}
+.finding[open] .site::after{content:'−'}
+.finding .pin{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:var(--pin);color:#10161e;font-weight:900}
+.finding .signal{display:block;margin-top:8px;font-weight:750}
+.finding .pattern,.finding .care,.finding .observed{display:block;font-size:.8rem;margin-top:4px;color:var(--txt)}
+.finding .care{border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
+.finding .detail{margin:0 12px 12px;font-size:.82rem;color:var(--txt)}
+.finding .detail p{margin:6px 0}
+@container (max-width:280px){
+  #patientMap .ll-body-caption{font-size:0;bottom:6px}
+  #patientMap .ll-body-caption b{display:block;font-size:.67rem}
+  #patientMap #bodywrap{top:48%}
+}
+@media(min-width:841px) and (max-width:1190px){
+  #injuryFindings{margin-right:4px;max-height:calc(100% - 10px);margin-bottom:0}
+  .finding summary{padding:8px;font-size:.82rem}
+  .finding .site{gap:5px}
+  .finding .pattern,.finding .care{font-size:.76rem}
+}
+@media(max-width:840px){
+  #patientView{position:relative;inset:auto;margin-top:124px;display:block}
+  #patientMap{height:380px}
+  #injuryFindings{width:auto;max-height:none;margin:0 12px 10px;overflow:visible}
+  #patientMap .ll-body-caption{bottom:4px}
+  #centerstage #channelbox{bottom:auto;top:300px}
+}
 .region{cursor:pointer;fill:var(--spo2);fill-opacity:0;transition:fill-opacity .14s ease;}
 .region:hover,.region:focus-visible{fill-opacity:.18;stroke:var(--spo2);stroke-width:.95;outline:none;}
 .region.drop-hot{fill-opacity:.32!important;stroke:var(--ty);stroke-width:1.4;}
@@ -1277,7 +1319,50 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 #rankShell textarea{width:100%}
 .rank-row{padding:11px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-variant-numeric:tabular-nums}
 .rank-row span{width:100%;font-size:.9rem}
-#overallRows .rank-row small{display:inline-block;margin-right:14px}
+/* The same board follows the player between the front page and the Wall. */
+#desBoard{container:des / inline-size;margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-variant-numeric:tabular-nums}
+#desBoard .world-head,#desBoard .world-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#desBoard h3{margin:0;font-size:1.24rem;letter-spacing:-.03em}
+#desBoard .world-head small,#desBoard .world-caption{color:var(--dim);font-size:.82rem;line-height:1.5}
+#desBoard .world-head button,#desBoard .world-pages button{min-height:38px;padding:6px 12px;font-size:.85rem}
+#overallStatus:empty{display:none}
+#overallGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin:16px 0;align-items:start}
+#overallGrid[hidden]{display:none}
+#scorePlot{min-width:0;background:var(--bg2);border-radius:18px;padding:16px;color:var(--ink)}
+.world-metrics{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.world-metrics strong{font-size:1.6rem;letter-spacing:-.04em}
+.world-metrics small{font-size:.85rem;color:var(--dim)}
+.world-graph{height:130px;position:relative;margin:14px 14px 28px;touch-action:pan-y;cursor:crosshair;outline-offset:6px}
+.world-graph svg{width:100%;height:100%;display:block;overflow:visible}
+.world-graph .tick{position:absolute;top:100%;transform:translateX(-50%);font-weight:650;font-size:.73rem;color:var(--dim);padding-top:6px;white-space:nowrap}
+.world-pin{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--panel);border-radius:100px;font-size:.8rem;font-weight:850;padding:5px 10px;line-height:1.15}
+.world-pin.mine{background:#78e5ae;color:#092d20}
+.world-graph .pin-line{position:absolute;top:28px;bottom:0;width:2px;background:var(--ink);transform:translateX(-50%);pointer-events:none}
+.world-graph .pin-line.mine{background:var(--tg)}
+.world-graph .pin-line:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:inherit}
+#overallRows{max-height:253px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#overallRows details{border-bottom:1px solid var(--line);padding:0 8px}
+#overallRows summary{display:flex;align-items:center;gap:10px;min-height:49px;cursor:pointer;list-style:none;padding:6px 0}
+#overallRows summary::-webkit-details-marker{display:none}
+#overallRows summary:after{content:'';width:6px;height:6px;flex:none;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0 0}
+#overallRows details[open] summary:after{transform:rotate(225deg);margin-top:3px}
+#overallRows .mine{background:var(--tg-soft);color:var(--tg-ink);border-radius:10px}
+#overallRows .place{font-weight:800;min-width:2.1em;color:var(--dim);font-size:.86rem}
+#overallRows .who{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.89rem;font-weight:700}
+#overallRows .mine .place{color:inherit}
+#overallRows .breakdown{display:grid;gap:9px;padding:5px 4px 14px;font-size:.82rem}
+#overallRows .breakdown span{display:grid;grid-template-columns:4.2em 1fr 2.4em;align-items:center;gap:8px}
+#overallRows .breakdown b{text-align:right}
+#overallRows .breakdown i{height:9px;border-radius:9px;overflow:hidden;background:var(--bg2);outline:1px solid var(--line)}
+#overallRows .breakdown i:before{content:'';display:block;height:100%;width:var(--points);border-radius:inherit;background:var(--grade)}
+#overallRows .breakdown span:last-child{display:block;color:var(--dim);margin-top:4px}
+.world-pages{margin-top:10px}
+#desBoard>.ll-line{border-top:1px solid var(--line);padding-top:12px}
+@container des (max-width:610px){
+ #overallGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #scorePlot{padding:12px}
+ #overallRows{max-height:205px}
+}
 #rankAAR{margin:12px auto}
 #rankAAR .met{color:var(--tg-ink)}
 #critlist[data-progress]{max-height:180px;overscroll-behavior:contain}
@@ -1309,7 +1394,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <div class="screen on" id="scr-title">
   <header class="mm-topbar">
     <div class="mm-top-controls">
-      <span class="ver-pill mono">v0.9.10</span>
+      <span class="ver-pill mono">v0.9.11</span>
       <button type="button" class="sound-toggle" aria-pressed="true"><span class="snd-ic" aria-hidden="true">&#128266;</span><span>Sound</span></button>
       <div class="rp-modetoggle" role="group" aria-label="Color theme">
         <button type="button" class="theme-opt" data-theme="light">Day</button>
@@ -1334,12 +1419,22 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <h1>LifeLine</h1>
 
     </div>
-    <section class="day-feature rank-feature"><span class="eyebrow">Global leaderboard · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. You get one rated attempt per colour. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section><section class="day-feature" aria-labelledby="overallTitle"><div class="day-meta"><span class="eyebrow">Worldwide · Resets at midnight UTC</span><button id="overallRefresh">Refresh</button></div><h2 id="overallTitle">Daily leaderboard</h2><p>Each colour gives you one shot at 100 points. All four count towards 400. Faster combined simulation time breaks a tie.</p><div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">My Elo</button></div>
+    <section class="day-feature rank-feature"><span class="eyebrow">One shot per colour · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div><section id="desBoard" aria-labelledby="overallTitle"><div class="world-head"><div><h3 id="overallTitle">Global leaderboard</h3><small id="overallCount"></small></div><button id="overallRefresh">Refresh</button></div>
+<p id="overallStatus" class="day-small" role="status"></p>
+<div id="overallGrid" hidden>
+ <section id="scorePlot" aria-label="Worldwide score distribution"></section>
+ <section aria-label="Daily standings">
+  <div id="overallRows"></div>
+  <div class="world-pages"><button hidden id="overallPrev">Previous</button><small id="overallPage"></small><button hidden id="overallNext">Next</button><button hidden id="overallMine">Find me</button></div>
+ </section>
+</div>
+<p class="day-small">Each colour is worth 100 points. Faster combined simulation time breaks ties. Explore the chart to see player counts or select a name for their breakdown.</p>
+<div class="ll-line"><div id="llSummary"></div><button id="llProfileOpen" aria-expanded="false" aria-controls="llPanel">My Elo</button></div>
 <section id="llPanel" hidden><h2>LifeLine Elo</h2><p>You start at 0 Elo. Your rating changes with the difficulty of each call and how accurately you complete it. A perfect first Green call earns 8 points. Your rating can fall as low as 0.</p><p>Your daily score resets at midnight UTC. Elo carries over. Time only breaks ties on the daily board.</p>
 <div class="day-actions"><button id="llConnect">Load my rating</button><button id="llStandings">Worldwide ratings</button></div>
 <p class="day-small">Loading your rating uses your browser ID. Clearing browser storage can lose access. The ID stays out of shared links and exported saves.</p>
 <p id="llStatus" role="status"></p><div id="llPending"></div><div id="llMine"></div><div id="llList"></div>
-</section><div id="overallRows" aria-live="polite"></div><div class="day-actions"><button hidden id="overallPrev">Previous</button><button hidden id="overallNext">Next</button></div>
+</section>
 <details id="seedArchive"><summary>Daily injury log · Replay a seed</summary>
 <p>Each colour gets one patient at midnight UTC. Pick a date or paste a seed to reopen that exact call. Older calls are practice only.</p>
 <label for="seedDate">Call date (UTC)</label> <input id="seedDate" type="date" min="2026-12-05">
@@ -1347,7 +1442,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 <label for="seedInput">Injury seed</label>
 <div class="seed-line"><input id="seedInput" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Paste a seed"><button id="seedReplay">Open call</button></div>
 <p class="day-small">Older calls work offline. Compare it with the saved worldwide record when connected.</p>
-<button id="seedVerify">Check global log</button><p id="seedStatus" role="status"></p></details></section>
+<button id="seedVerify">Check global log</button><p id="seedStatus" role="status"></p></details></section></section>
     <div class="shortcuts" aria-label="Short practice sessions">
       <button id="oneTerm"><small>30 seconds</small><strong>Learn a term</strong><span>One plain-language definition</span></button>
       <button id="quickHome"><small>2 minutes</small><strong>Three quick cards</strong><span>Three scenarios · Four choices each</span></button>
@@ -1384,7 +1479,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         <span class="mm-logo" aria-hidden="true" style="width:36px;height:36px;border-radius:11px;">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>
         </span>
-        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.10 · Open Wall</small></span>
+        <span class="mm-brand-txt"><strong style="font-size:1.08rem;">LifeLine</strong><small>v0.9.11 · Open Wall</small></span>
       </div>
 
       <nav class="gym-nav" aria-label="Main navigation">
@@ -1424,7 +1519,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
         </div>
       </div>
 
-      <section class="day-feature rank-feature"><span class="eyebrow">Global leaderboard · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. You get one rated attempt per colour. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section>
+      <section class="day-feature rank-feature"><span class="eyebrow">One shot per colour · Resets at midnight UTC</span><h2>Daily Emergency Scenario (DES)</h2><p>Everyone gets the same four patients. Open your kit, treat the patient and hand over to the crew. Start with Green if you’re new.</p><div class="grades"><button data-grade="1">Green →</button><button data-grade="2">Yellow →</button><button data-grade="3">Red →</button><button data-grade="4">Black →</button></div></section>
       <div>
         <div class="first-response" role="group" aria-label="Guided bystander cases">
           <strong>Practise a first response</strong>
@@ -1687,7 +1782,7 @@ details.lib-roots[open] summary{margin-bottom:12px;}
 
     <footer class="gym-footer">
       <span id="saveNote"></span>
-      <span>MTA LifeLine v0.9.10 · Offline single-file edition</span>
+      <span>MTA LifeLine v0.9.11 · Offline single-file edition</span>
     </footer>
   </main>
 </div>
@@ -1729,10 +1824,14 @@ details.lib-roots[open] summary{margin-bottom:12px;}
       <div id="envline"></div>
       <div id="handsbox"></div>
       <div id="speech"></div>
+      <div id="patientView"><div id="patientMap">
       <span class="anat-lr left" aria-hidden="true">Pt. R</span>
       <span class="anat-lr right" aria-hidden="true">Pt. L</span>
       <div id="bodywrap"></div>
       <div class="ll-body-caption">ANTERIOR ANATOMICAL VIEW &#183; Click any body region to examine, or drag kit onto site</div>
+      </div><section id="injuryFindings" aria-label="Patient findings" hidden>
+        <h3>Patient findings</h3><div id="findingCards" aria-live="polite" aria-atomic="false"></div>
+      </section></div>
       <div id="channelbox">
         <div class="lbl"></div>
         <div class="bar"><i></i></div>
@@ -4884,11 +4983,21 @@ function buildBody(){
   svg += `</g>
       <!-- Stump caps, external wounds, sensors & clinical interventions -->
       <g id="marks" pointer-events="none"></g>
+      <g id="injuryMarkers" pointer-events="none" aria-hidden="true"></g>
       <text id="breathmark" x="110" y="102" text-anchor="middle" font-size="6.2" font-weight="700" letter-spacing="0.06em" fill="#5fd2e8" opacity="0"></text>
     </g>
   </svg>`;
 
   $('bodywrap').innerHTML = svg;
+  $('injuryMarkers').onclick=e=>{
+    const badge=e.target.closest('[data-finding]');
+    if(!badge)return;
+    const card=$('findingCards').children[Number(badge.dataset.finding)];
+    if(!card)return;
+    card.open=true;
+    card.querySelector('summary').focus({preventScroll:true});
+    card.scrollIntoView({block:'nearest'});
+  };
 
   // Wire clean hover anatomy status tag
   Object.keys(CLIN_ZONE_PATHS).forEach(k=>{
@@ -4909,7 +5018,7 @@ function _updateBodyCaption(){
   if(_clinHoverSite && CLIN_REGIONS[_clinHoverSite]){
     const nm = CLIN_REGIONS[_clinHoverSite].label.toUpperCase();
     const checked = regionSurveyed(_clinHoverSite);
-    const unexp = S.injuries && S.injuries.some(j => j.site===_clinHoverSite && j.found && !j.exposed && !j.internal);
+    const unexp = S.injuries.some(j => j.site===_clinHoverSite && j.found && findingCovered(j));
     const status = !checked
       ? '<span class="clin-cap-uncheck">Unexamined \u2014 click to inspect &amp; palpate</span>'
       : unexp
@@ -5001,7 +5110,7 @@ function _renderWoundAndControls(j, p){
   const rate = bleedRateOf(j);
 
   // 1. Unexposed external wound: covered by clothing — show clinical garment stain + EXPOSE callout
-  if(!j.exposed && !j.internal){
+  if(findingCovered(j)){
     inside += `<ellipse cx="${cx}" cy="${cy}" rx="${Math.min(11, 5+rate*0.6)}" ry="${Math.min(13, 6+rate*0.7)}" fill="#7c161d" opacity="0.45"/>`;
     over += `<g transform="translate(${cx},${cy})">
       <circle r="6.8" fill="rgba(22,28,36,0.86)" stroke="#e5a93c" stroke-width="1.1" stroke-dasharray="2.2 1.6"/>
@@ -5141,6 +5250,91 @@ function _renderWoundAndControls(j, p){
   return { inside, over };
 }
 
+// A surveyed deformity or medical sign is already observable. Clothing can
+// still conceal the pattern of an external wound until the player exposes it.
+function findingCovered(j){
+  return !j.exposed&&!j.internal&&!!(j.vessel||j.burnTBSA);
+}
+function findingInfo(j){
+  const c=j.ctl, covered=findingCovered(j);
+  const region=SITE_NM(j.site);
+  if(covered)return {site:region,signal:'Covered',detail:'Examine this region and expose it to see the finding.',colour:'#ffcb61'};
+  const site=RANK_LIMBS[j.id]||region;
+  const care=[];
+  if(c.pressure)care.push('Direct pressure held');
+  if(c.packed)care.push('Packed');
+  if(c.dressed)care.push('Dressing applied');
+  if(c.tq)care.push(c.tqTight>.5?'Tourniquet applied':'Tourniquet loose');
+  if(c.jtq)care.push('Junctional tourniquet applied');
+  if(c.splint)care.push('Splint applied');
+  if(c.binder)care.push('Binder applied');
+  if(c.sealed)care.push(c.sealOK?'Chest seal applied':'Chest seal leaking');
+  const external=!j.internal&&j.vessel;
+  const arterial=external&&j.vessel==='art',venous=external&&j.vessel==='ven';
+  const pattern=arterial?'Arterial pattern':venous?'Venous pattern':'';
+  let signal='Initial finding', colour='#75c9ef';
+  if(external){
+    const stopped=bleedRateOf(j)===0;
+    signal=stopped?'Bleeding stopped':c.tq?'Bleeding resumed':j._fragile?'Bleeding through dressing':
+      c.dressed||c.packed||c.pressure||c.jtq||c.sealed?'Bleeding reduced':arterial?'Pulsing bleeding':venous?'Steady bleeding':'Visible bleeding';
+    colour=stopped?'#66d7a1':arterial?'#ff767c':'#ffab65';
+  }
+  return {site,signal,colour,pattern,care:care.join(' · '),detail:j.look||'Finding recorded on examination.',arterial,venous};
+}
+function renderInjuryFindings(){
+  const panel=$('injuryFindings'),cards=$('findingCards'),markers=$('injuryMarkers');
+  if(!markers)return;
+  if(cards._patient!==S){
+    cards._patient=S;cards._seen=[];cards.replaceChildren();panel.scrollTop=0;
+    markers._pins=null;
+  }
+  // Number in discovery order. Hidden injuries must not leave gaps or move existing labels.
+  for(const j of S.injuries)if(j.found&&!cards._seen.includes(j))cards._seen.push(j);
+  panel.hidden=!cards._seen.length;
+  const occupied={left:[],right:[]},labels={},pins=[];
+  cards._seen.forEach((j,i)=>{
+    const n=i+1,f=findingInfo(j),c=_injCoord(j),side=c.x<110?'left':'right';
+    const title=f.site.charAt(0).toUpperCase()+f.site.slice(1);
+    const x=side==='left'?16:204;
+    let y=c.y;
+    while(occupied[side].some(v=>Math.abs(y-v)<32))y+=32;
+    occupied[side].push(y);
+    const line=`M${c.x},${c.y} L${x},${y}`;
+    pins.push(`<g data-site="${esc(j.site)}" fill="none" stroke-linecap="round">
+      <path d="${line}" stroke="#111822" stroke-width="3.8"/><path d="${line}" stroke="${f.colour}" stroke-width="1.8"/>
+      <circle cx="${c.x}" cy="${c.y}" r="12" fill="${f.colour}" fill-opacity=".17" stroke="#111822" stroke-width="4"/>
+      <circle cx="${c.x}" cy="${c.y}" r="12" stroke="${f.colour}" stroke-width="2"/>
+      <g data-finding="${i}" pointer-events="all" style="cursor:pointer">
+      <circle cx="${x}" cy="${y}" r="14" fill="${f.colour}" stroke="#111822" stroke-width="2"/>
+      <text x="${x}" y="${y+5.5}" text-anchor="middle" fill="#10161e" font-size="16" font-weight="900">${n}</text></g></g>`);
+    const wave=f.pattern?`<svg width="36" height="15" viewBox="0 0 36 15" aria-hidden="true" style="vertical-align:middle;margin-right:5px"><path d="${f.arterial?'M1 12H7L10 2L14 12H21L24 2L28 12H35':'M1 8H35'}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>`:'';
+    const html=`<span class="site"><span class="pin">${n}</span>${esc(title)}</span>
+      <span class="signal">${esc(f.signal)}</span>
+      ${f.pattern?`<span class="pattern">${wave}${f.care?'Initial · ':''}${f.pattern}</span>`:''}
+      ${f.signal==='Initial finding'?`<span class="observed">${esc(f.detail)}</span>`:''}
+      ${f.care?`<span class="care">${esc(f.care)}</span>`:''}`;
+    const detail=f.signal==='Initial finding'?'This describes the initial examination. Reassess for changes.':
+      (f.signal==='Covered'?'':'On examination · ')+f.detail;
+    const note=f.pattern?'<p>This pattern is a simulation clue. In real life, either type can be severe. Judge the amount of bleeding and whether it is controlled.</p>':'';
+    let card=cards.children[i];
+    if(!card){
+      card=document.createElement('details');card.className='finding';card.dataset.site=j.site;
+      card.innerHTML='<summary></summary><div class="detail"></div>';cards.appendChild(card);
+    }
+    const key=html+detail+note;
+    if(card._key!==key){
+      card._key=key;card.style.setProperty('--pin',f.colour);
+      card.firstChild.innerHTML=html;card.lastChild.innerHTML='<p>'+esc(detail)+'</p>'+note;
+    }
+    (labels[j.site]??=[]).push([n,title,f.signal,f.pattern,f.care].filter(Boolean).join(', '));
+  });
+  const svg=pins.join('');
+  if(markers._pins!==svg){markers.innerHTML=svg;markers._pins=svg}
+  for(const k of Object.keys(CLIN_ZONE_PATHS)){
+    const el=$('rg-'+k),label='Examine '+SITE_NM(k)+(labels[k]?' · '+labels[k].join('. '):'');
+    if(el&&el.getAttribute('aria-label')!==label)el.setAttribute('aria-label',label);
+  }
+}
 function updateBody(){
   if(!S) return;
   const pal = skinPalette();
@@ -5302,6 +5496,7 @@ function updateBody(){
   if(inG) inG.innerHTML = inside;
   const mkG = document.getElementById('marks');
   if(mkG) mkG.innerHTML = over;
+  renderInjuryFindings();
 
   // Blood pool on floor/mat
   const pool = document.getElementById('bloodpool');
@@ -5335,7 +5530,7 @@ function regionClicked(k){
   if(!regionSurveyed(k)){
     startChannel('Checking '+SITE_NM(k), 4, 1, ()=>{
       const n=surveyRegion(k,'palpate');
-      if(!n) logEv('dx','You check the '+SITE_NM(k)+' \u2014 nothing found there.','');
+      if(!n && !S.injuries.some(j=>j.site===k&&j.found)) logEv('dx','You check the '+SITE_NM(k)+' \u2014 nothing found there.','');
       const pj=S.injuries.find(x=>x.site===k && x.found && x.internal && x.control==='binder');
       if(pj) logEv('dx','The pelvic ring shifts under gentle pressure \u2014 unstable. Shocky with no external source means the blood is in there.','warn');
       renderAll();
@@ -5355,7 +5550,7 @@ function regionClicked(k){
       sfx.find(); renderAll();
     });
   }
-  if(!acted) logEv('dx','The '+SITE_NM(k)+' is checked and exposed \u2014 treat what you found.','');
+  if(!acted) logEv('dx','The '+SITE_NM(k)+' has been checked. See Patient findings for the examination.','');
 }
 // clinical alarm bands (Philips/GE monitor convention) — only fire when the sensor is actually attached
 function vitAlarm(kind,p){
@@ -5513,7 +5708,10 @@ function addDrag(el,it){
  el.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;if(!S||S.over||S.paused)return;
   const touch=e.pointerType==='touch',sx=e.clientX,sy=e.clientY;let ghost=null,moved=false,hot=null;
   if(!touch)e.preventDefault();
-  const regionAt=(x,y)=>{const a=document.elementFromPoint(x,y);return a?.classList?.contains('region')?a:null;};
+  const regionAt=(x,y)=>{
+    const a=document.elementFromPoint(x,y),site=a?.closest('#injuryMarkers [data-site],#injuryFindings [data-site]')?.dataset.site;
+    return site?$('rg-'+site):a?.classList?.contains('region')?a:null;
+  };
   const cleanup=()=>{document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);document.removeEventListener('pointercancel',onCancel);if(ghost)ghost.remove();el.classList.remove('dragging');if(hot)hot.classList.remove('drop-hot');};
   const onMove=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>7){moved=true;if(!touch){el.classList.add('dragging');ghost=document.createElement('div');ghost.className='dragghost';ghost.textContent=it.nm;document.body.appendChild(ghost);}}if(moved&&!touch){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const rg=regionAt(ev.clientX,ev.clientY);if(hot&&hot!==rg)hot.classList.remove('drop-hot');if(rg)rg.classList.add('drop-hot');hot=rg;}};
   const onUp=ev=>{cleanup();if(!moved){applyBagItem(it,null);return;}if(touch)return;const rg=regionAt(ev.clientX,ev.clientY);if(rg)applyBagItem(it,rg.id.replace('rg-',''));else toast('No body region selected. Nothing applied.','warnc');};
@@ -5918,7 +6116,7 @@ function buildSessionRecord(p){
   const errs = p.seqErrors.length? p.seqErrors.map(e=>'    - '+e.msg.split('—')[0].split('.')[0].trim()).join('\n') : '    (none)';
   const L=[];
   L.push('MTA: LifeLine — Session Record');
-  L.push('Build v0.9.10 (Open Wall edition) · training simulation, not a clinical record');
+  L.push('Build v0.9.11 (Open Wall edition) · training simulation, not a clinical record');
   L.push('────────────────────────────────────');
   L.push('Date/time      : '+stamp);
   L.push('Operator/cohort: '+(META.opId||'(not set)'));
@@ -5958,7 +6156,7 @@ function buildSessionRecord(p){
    LOBBY, SCREENS & GAME FLOW
    ============================================================ */
 const SCREENS=['scr-ranked','scr-title','scr-lobby','scr-game','scr-aar','scr-stats','scr-mci'];
-function show(id){ if(id==='scr-title'){if(overallReady)overallHome()} SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
+function show(id){ if(overallReady&&(id==='scr-title'||id==='scr-lobby'))overallHome(id); SCREENS.forEach(s=>$(s).classList.toggle('on',s===id)); window.scrollTo(0,0); const el=$(id); if(el) el.scrollTop=0; }
 function renderLobby(){
   renderRank(); renderWallTiers(); renderOpenRoutes(); renderFieldCards();
   if(typeof activeBay!=='undefined'&&activeBay==='library') renderLibrary();
@@ -6001,7 +6199,7 @@ function flashMOI(text){
   flashMOI._t=setTimeout(()=>{ el.classList.remove('show'); }, 4200);
 }
 function startGame(tier, cfg, opts){
-  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.10 (advanced weight-based drug dosing is not modelled).','warnc');return;}
+  if((cfg?.peds||(!cfg&&$('optPeds')?.checked))&&tier>1){toast('Pediatric practice is limited to Green-tier first aid in v0.9.11 (advanced weight-based drug dosing is not modelled).','warnc');return;}
   aInit();
   renderDiag._sig=null; renderBag._sig=null;   // force a fresh kit render for the new scenario
   // free-play / check-ride: read the scenario-option toggles into the run options
@@ -7733,7 +7931,7 @@ function mciEnd(){
   if(META.history.length>400) META.history.splice(0,META.history.length-400);
   metaSave();
   const mciRec=[
-    'MTA: LifeLine v0.9.10 — MCI Triage Session Record',
+    'MTA: LifeLine v0.9.11 — MCI Triage Session Record',
     'Operator/cohort: '+(META.opId||'(not set)'),
     'Scene: '+M.scene.name+' ('+M.D.name+') · '+r.n+' casualties',
     'Score: '+r.score+'/100 · '+mciStandingOf(r),
@@ -11988,10 +12186,17 @@ function rankEffect(before,timed){
   if(j.exposed&&!a.open)open|=1<<i;
   if(j.vessel==='ven'&&a.pressure!==b.pressure&&!b.dressed&&!b.tq)rankEvent((b.pressure?'press':'release')+i);
   if(b.dressed&&!a.dressed){
-   if(j.vessel!=='ven')rankEvent('unsafe');else effect='dress'+i;
+   if(j.vessel!=='ven'){
+    S.ranked.siteMismatch='The dressing on the '+(RANK_LIMBS[j.id]||SITE_NM(j.site))+' did not match this daily checklist.';
+    rankEvent('unsafe');
+   }else effect='dress'+i;
   }
   if(b.tq&&!a.tq){
-   if(j.vessel!=='art')rankEvent('unsafe');else effect='tq'+i;
+   if(j.vessel!=='art'){
+    S.ranked.siteMismatch='The tourniquet on the '+(RANK_LIMBS[j.id]||SITE_NM(j.site))+' did not match this daily checklist.'+
+      (j.vessel==='ven'?' This case scores direct pressure and a pressure dressing there. In real life, either type of bleeding can be life-threatening. The vessel label alone does not determine whether a tourniquet is needed.':'');
+    rankEvent('unsafe');
+   }else effect='tq'+i;
   }
   if(b.splint&&!a.splint)effect='splint'+i;
  });
@@ -12017,6 +12222,7 @@ function rankedResult(p){
  const r=p?.ranked;
  if(!r)return null;
  const result=verifyRanked(r.date,r.tier,r.trace);
+ if(r.siteMismatch&&!result.eligible)result.reason='This run did not qualify. '+r.siteMismatch;
  if(r.invalid){result.eligible=false;result.reason='A modified, rewound or overlong attempt is practice only.';}
  return {...result,date:r.date,tier:r.tier,seed:r.seed,id:r.id,title:r.title,trace:r.trace.map(row=>row.slice())};
 }
@@ -12093,34 +12299,121 @@ function initRank(){
 
 
 let overallReady=false,overallSeq=0,overallPage=0,overallDay='',overallOnline=location.protocol==='https:';
-function overallHome(){
+function overallHome(screen){
+ const panel=document.querySelector('#'+screen+' .rank-feature');
+ if(!panel)return;
+ panel.append($('desBoard'));
  llMarkCalls();
  overallDay=globalDay();
  if(overallOnline)loadOverall(0);
- else $('overallRows').textContent='Select Refresh to load today’s scores online.';
+ else $('overallStatus').textContent='Select Refresh to load today’s worldwide scores online.';
 }
 function initOverall(){
  overallReady=true;
  $('overallRefresh').onclick=()=>loadOverall(0);
  $('overallPrev').onclick=()=>loadOverall(Math.max(0,overallPage-1));
  $('overallNext').onclick=()=>loadOverall(overallPage+1);
- if(phase==='title')overallHome();
- setInterval(()=>{if(phase==='title'&&overallDay!==globalDay())overallHome()},1000);
+ if(phase==='title')overallHome('scr-title');
+ setInterval(()=>{
+  if(overallDay!==globalDay()&&$('desBoard').closest('.screen.on'))overallHome($('desBoard').closest('.screen').id);
+ },1000);
+}
+function scoreDistribution(d){
+ const box=$('scorePlot'),mine=d.mine,counts=d.histogram;
+ if(!Array.isArray(counts)||counts.length!==401||counts.some(n=>!Number.isSafeInteger(n)||n<0)||counts.reduce((a,b)=>a+b,0)!==d.total){
+  box.textContent='The score distribution is unavailable. You can still browse the standings.';
+  return;
+ }
+ // Group all players by nearest ten. The pin uses the exact score, including 0 and 400.
+ const bins=Array(41).fill(0);
+ counts.forEach((n,i)=>bins[Math.round(i/10)]+=n);
+ const peak=Math.max(...bins,1),best=counts.findLastIndex(n=>n>0);
+ const anchor=mine?mine.score:best,selected=Math.round(anchor/10);
+ const place=mine?'#'+mine.rank.toLocaleString()+' worldwide':'High score';
+ const top=mine&&d.total>=10?' · Top '+Math.ceil(100*mine.rank/d.total)+'%':'';
+ const bars=bins.map((n,i)=>{
+  if(!n)return '';
+  const h=6+78*n/peak,col=i===selected&&mine?'var(--tg)':'var(--info)';
+  return '<rect x="'+(i*10-3.7)+'" y="'+(130-h)+'" width="7.4" height="'+h+'" rx="3.7" fill="'+col+'"/>';
+ }).join('');
+ box.innerHTML='<div class="world-metrics"><strong>'+anchor+' <small>/ 400</small></strong><b>'+place+'</b></div>'+
+  '<div class="world-caption">'+(mine?'Your combined score'+top:'Finish a qualifying call to see your position.')+'</div>'+
+  '<div class="world-graph" role="slider" tabindex="0" aria-label="Explore worldwide scores" aria-valuemin="0" aria-valuemax="400">'+
+  '<svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48H400 M0 89H400" stroke="var(--line)" stroke-dasharray="3 5"/><path d="M0 130H400" stroke="var(--dim)"/><path d="M0 127H400" stroke="var(--line)" stroke-width="4" stroke-dasharray="1 9"/>'+bars+'</svg>'+
+  [0,100,200,300,400].map(n=>'<span class="tick" style="left:'+n/4+'%">'+n+'</span>').join('')+
+  '<span class="pin-line"></span><span class="world-pin"></span></div><div class="world-caption"></div>';
+ const graph=box.querySelector('.world-graph'),line=graph.querySelector('.pin-line'),pin=graph.querySelector('.world-pin');
+ let index=selected;
+ function showBin(i,home=false){
+  index=Math.max(0,Math.min(40,i));
+  const n=bins[index],lo=Math.max(0,index*10-5),hi=Math.min(400,index*10+4);
+  const score=home?anchor:index*10,pct=score/4+'%',personal=home&&!!mine;
+  const label=(home?(mine?'You':'Best')+' · '+anchor:lo+'–'+hi);
+  const hint=n.toLocaleString()+' player'+(n===1?'':'s')+' in the '+lo+'–'+hi+' point range';
+  graph.setAttribute('aria-valuenow',score);graph.setAttribute('aria-valuetext',label+'. '+hint);
+  graph.nextElementSibling.textContent=hint;
+  line.style.left=pct;pin.style.left='clamp(30px,'+pct+',calc(100% - 30px))';
+  pin.textContent=label;pin.classList.toggle('mine',personal);line.classList.toggle('mine',personal);
+ }
+ const reset=()=>showBin(selected,true);
+ const inspect=e=>{const r=graph.getBoundingClientRect();showBin(Math.round(40*(e.clientX-r.left)/r.width))};
+ graph.onpointermove=inspect;graph.onpointerdown=inspect;
+ graph.onpointerleave=e=>{if(e.pointerType!=='touch')reset()};graph.onpointercancel=reset;
+ graph.onclick=e=>{if(e.pointerType==='touch')graph.focus({preventScroll:true})};
+ graph.onblur=reset;
+ graph.onkeydown=e=>{
+  const keys={ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1,Home:0,End:40};
+  if(e.key==='Escape')reset();
+  else if(Object.hasOwn(keys,e.key))showBin(keys[e.key]);
+  else return;
+  e.preventDefault();
+ };
+ reset();
+}
+function overallStandings(d){
+ const box=$('overallRows'),mine=d.mine;
+ box.innerHTML=d.rows.map(r=>{
+  const own=mine&&mine.page===d.page&&r.name===mine.name&&r.rank===mine.rank;
+  return '<details'+(own?' class="mine"':'')+(d.total===1?' open':'')+'><summary><span class="place">#'+esc(r.rank)+'</span><span class="who">'+esc(r.name)+(own?' · You':'')+'</span><b>'+esc(r.score)+'</b></summary><div class="breakdown">'+
+    r.grades.map((v,i)=>'<span>'+rankNames[i+1]+' <i aria-hidden="true" style="--grade:'+['#43b780','#ffcb39','#ed5962','#929aaf'][i]+';--points:'+clamp(Number(v)||0,0,100)+'%"></i><b>'+esc(v??'—')+'</b></span>').join('')+
+    '<span>'+(r.timeMs/1000).toFixed(2)+' s simulated'+(Number.isFinite(r.rating)?' · '+r.rating+' Elo':'')+'</span></div></details>';
+ }).join('');
+ box.scrollTop=0;
+ const find=$('overallMine');
+ find.hidden=!mine||d.total===1;
+ find.onclick=async()=>{
+  if(overallPage!==mine.page)await loadOverall(mine.page);
+  const row=box.querySelector('.mine');
+  if(row){row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'nearest'})}
+ };
+ $('overallPrev').hidden=!d.page;
+ $('overallNext').hidden=(d.page+1)*10>=d.total;
+ $('overallPage').textContent=d.total>10?(d.page*10+1)+'–'+(d.page*10+d.rows.length)+' of '+d.total.toLocaleString():'';
 }
 async function loadOverall(page){
  overallOnline=true;
- const seq=++overallSeq,box=$('overallRows'),prev=$('overallPrev'),next=$('overallNext');
- prev.hidden=next.hidden=true;box.textContent='Loading scores…';
+ const seq=++overallSeq,grid=$('overallGrid'),status=$('overallStatus'),player=rankPlayer(false);
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+ status.textContent='Loading scores…';
+ if(overallDay!==grid.dataset.date){grid.hidden=true;$('overallCount').textContent=''}
  try{
-  const res=await fetch(rankAPI+'/v1/overall?page='+page,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctl.signal});
+  const options={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctl.signal};
+  if(player)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player,page})});
+  const res=await fetch(rankAPI+'/v1/overall'+(player?'':'?page='+page),options);
   if(!res.ok)throw Error();
   const d=await res.json();if(seq!==overallSeq)return;
+  if(d.date!==globalDay())throw Error();
   if(!d.rows.length&&page)return loadOverall(0);
-  overallPage=page;prev.hidden=!page;next.hidden=(page+1)*10>=d.total;
-  box.innerHTML='<p class="day-small">'+esc(dayLabel(d.date))+' · '+esc(d.total)+' player'+(d.total===1?'':'s')+'</p>'+(d.rows.length?d.rows.map(r=>'<div class="rank-row"><b>#'+esc(r.rank)+' · '+esc(r.name)+'</b><b>'+esc(r.score)+' / 400</b>'+llPublic(r)+'<span>'+r.grades.map((v,i)=>'<small>'+rankNames[i+1]+' '+esc(v??'—')+'</small>').join('')+'<small>'+(r.timeMs/1000).toFixed(2)+' s</small></span></div>').join(''):'<p>No scores posted yet today. Finish a call above and post your run to get on the board.</p>');
- }catch{if(seq===overallSeq)box.textContent='Scores unavailable. You can still play. Select Refresh to retry.'}
- finally{clearTimeout(timer)}
+  overallPage=page;grid.dataset.date=d.date;
+  $('overallCount').textContent=dayLabel(d.date)+' · '+d.total.toLocaleString()+' ranked player'+(d.total===1?'':'s');
+  grid.hidden=!d.rows.length;
+  if(d.rows.length){scoreDistribution(d);overallStandings(d);status.textContent=''}
+  else status.textContent='No qualifying scores yet. Finish a call above to put a score on the board.';
+ }catch{
+  if(seq!==overallSeq)return;
+  grid.hidden=true;$('overallCount').textContent='';
+  status.textContent='Scores unavailable. Select Refresh to retry.';
+ }finally{clearTimeout(timer)}
 }
 const llSign=n=>n>0?'+'+n:String(n);
 let llMe=null,llDay='',llBusy=false;
@@ -12214,6 +12507,7 @@ async function llSend(body,p){
   llQueue.delete(k);llWrite(k,null);
   if(p)p.ranked.receipt=d;
   $('llStatus').textContent='Rated result recorded.';
+  if(overallReady&&overallOnline&&$('desBoard').closest('.screen.on'))loadOverall(0);
  }catch(e){if(p)p.ranked.sendError=e.message;$('llStatus').textContent=e.message}
  if(p&&S===p&&$('llResult'))llResult(p);
  llRetries($('llPending'));

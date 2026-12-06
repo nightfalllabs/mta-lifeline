@@ -67,6 +67,73 @@ function completeRun() {
   return rankedResult(S).eligible;
 }
 
+// Exercise the actual combined board at both entry points. All scores are fixtures.
+async function distribution(browser){
+  const p=await open(browser,320,'UTC');
+  const requests=[],player='ab'.repeat(16);
+  const rows=Array.from({length:12},(_,i)=>({
+    rank:i+1,name:'Player '+i,score:400-10*i,timeMs:120000,rating:20,grades:[100,100,100,100-10*Math.min(i,10)]
+  }));
+  rows.at(-1).score=0;
+  let mode='normal';
+  await p.route('**/v1/overall*',route=>{
+    const req=route.request(),url=new URL(req.url());
+    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type'};
+    if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+    const data=req.method()==='POST'?req.postDataJSON():Object.fromEntries(url.searchParams);
+    requests.push({url:url.href,data});
+    if(mode==='fail')return route.fulfill({status:503,headers,json:{}});
+    const page=Number(data.page),histogram=Array(401).fill(0);
+    const all=mode==='empty'?[]:mode==='single'?rows.slice(0,1):rows;
+    all.forEach(r=>histogram[r.score]++);
+    const mine=data.player&&all.length?{...all.at(-1),page:Math.floor((all.length-1)/10)}:null;
+    const json={date,page,total:all.length,rows:all.slice(page*10,page*10+10),mine,histogram};
+    return route.fulfill({headers,json});
+  });
+  const wait=selector=>p.locator(selector).first().waitFor();
+  assert.equal(requests.length,0);
+  await p.click('#overallRefresh');
+  await wait('#scorePlot .world-pin');
+  assert.deepEqual(requests[0].data,{page:'0'});
+  assert.equal(await p.evaluate(()=>localStorage.getItem('ll.board.id')),null);
+  assert.equal(await p.innerText('.world-pin'),'Best · 400');
+  assert.equal(await p.locator('#scorePlot svg rect').count(),12,'Chart includes every page');
+  await p.evaluate(id=>localStorage.setItem('ll.board.id',id),player);
+  await p.click('#overallRefresh');
+  await wait('.world-pin.mine');
+  assert.equal(await p.innerText('.world-pin'),'You · 0');
+  assert.match(await p.innerText('#scorePlot'),/#12 worldwide/);
+  assert.deepEqual(requests.at(-1).data,{player,page:0});
+  assert(!requests.at(-1).url.includes(player));
+  await p.focus('.world-graph');
+  await p.keyboard.press('End');
+  assert.equal(await p.getAttribute('.world-graph','aria-valuenow'),'400');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.getAttribute('.world-graph','aria-valuenow'),'0');
+  await p.click('#overallMine');
+  await wait('#overallRows details.mine[open]');
+  assert.match(await p.innerText('#overallRows'),/120.00 s simulated/);
+  await p.click('#overallPrev');
+  await wait('#overallNext');
+  await p.click('#overallNext');
+  await wait('#overallPrev');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  mode='single';
+  await p.setViewportSize({width:1280,height:900});
+  await p.click('#btnEnter');
+  await wait('#bay-wall #overallRows details.mine[open]');
+  assert.equal(await p.innerText('.world-pin'),'You · 400');
+  assert.equal(await p.locator('#scorePlot svg rect').count(),1);
+  assert.equal(await p.locator('#desBoard').count(),1);
+  mode='empty';await p.click('#overallRefresh');
+  await p.getByText(/No qualifying scores yet/).waitFor();
+  assert(await p.isHidden('#overallGrid'));
+  mode='fail';await p.click('#overallRefresh');
+  await p.getByText(/Scores unavailable/).waitFor();
+  assert(await p.isHidden('#overallGrid'));
+  await p.close();
+}
+
 (async()=>{
   const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'});
   try {
@@ -173,6 +240,7 @@ function completeRun() {
     assert.equal(calls.at(-1).method,'POST');
     assert.deepEqual(calls.at(-1).data,{date,tier:1,player});
     assert(!JSON.stringify(calls).includes('PRIVATE-DO-NOT-SEND'));
+    await distribution(browser);
     assert.deepEqual(errors,[]);
     console.log('Ranked mobile, UTC links, archive replay, seed restrictions, recovery and private rank reads passed.');
   } finally { await browser.close() }

@@ -23,6 +23,7 @@ The tests use Node.js, Playwright and an installed copy of Chrome or Edge. None 
 From the repository root, if Playwright isn’t already available, install it locally with `npm install --no-save --package-lock=false playwright`. Keep local dependencies out of commits.
 
 ```sh
+node dev/tests/injuries.cjs
 node dev/tests/monitor.cjs
 node dev/tests/header.cjs
 node dev/tests/countdown.cjs
@@ -51,4 +52,4 @@ Keep the author’s introduction and personal writing intact. A standalone `--` 
 
 Add each release to the top of [CHANGELOG.md](../CHANGELOG.md) and update its version links. Include the date, a short summary and a link to the GitHub release. Keep longer notes under the same entry. Do not create separate release notes files.
 
-Increment the patch number for every published update, including small refinements. The release after v0.9.10 is v0.9.11. Keep published tags and downloads intact.
+Increment the patch number for every published update, including small refinements. The release after v0.9.11 is v0.9.12. Keep published tags and downloads intact.
